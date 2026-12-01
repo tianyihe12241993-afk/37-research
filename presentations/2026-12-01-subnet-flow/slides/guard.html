@@ -1,0 +1,25 @@
+<section id="guard">
+<p class="eyebrow">게이밍 방지</p>
+<h2 class="title">외우기·베끼기·잡음 뺏기를 설계로 막는다</h2>
+<table class="tbl rise" style="--i:1">
+<tr><th style="width:28%">장치</th><th style="width:27%">막는 것</th><th style="width:45%">남는 한계</th></tr>
+<tr><td>마감 이후 게시분만 출제</td><td>공개된 레지스트리 판정 외우기</td><td>회차 길이가 공급에 묶인다 (무작위 정상 1,050개 ≈ 9일)</td></tr>
+<tr><td>채점 중 네트워크 차단</td><td>평판 DB·이름 조회</td><td>해시 목록은 이미지에 넣어 올 수 있다 (5만 개 ≈ 1.6MB)</td></tr>
+<tr><td>보류 생성기</td><td>출제자 문체 외우기</td><td>생성기를 여럿 만드는 비용</td></tr>
+<tr><td>commit-reveal (타임락)</td><td>남의 제출 베끼기</td><td>순위가 오래 안정적이면 효과가 약하다</td></tr>
+<tr><td>짝 부트스트랩 교체</td><td>잡음으로 왕좌 뺏기</td><td>계열당 50개면 재현율 폭 ±11%p</td></tr>
+<tr><td>야생 이식 격차 감사</td><td>심은 항목에만 과적합</td><td>야생 사례가 적다 (F6은 미확인)</td></tr>
+</table>
+<div class="fill"></div>
+<div class="card-t rise" style="--i:2"><p class="lead-ink">성공 지표는 1위 점수가 아니라, 심은 항목과 보류 생성기·야생 항목의 점수 격차다 (G4)</p></div>
+<div class="foot"><p class="foot-l">스킬 검사 서브넷 · 내부 토론용 · 2026-12-01</p><p class="foot-r pg"></p></div>
+<aside>출제자 문체 위험은 실재한다. MaliciousSkillBench를 출처가 겹치지 않게 나누자 macro-F1이 0.932에서 0.665로 떨어졌다 (arXiv 2608.19901) [확인]. BIV는 합성 0.98 대 실제 0.68 [확인].
+
+마감 이후 게시분: 갱신 시각만으로는 신선도를 입증하지 못한다. 최초 공개 시각 근거와 내용 다이제스트를 남기고, 이전 공개본·미러와 중복을 뺀다 [추론].
+
+수치: 9일, 1.6MB, ±11%p는 모두 [추론] 계산이다. commit-reveal 한계는 비텐서 문서(Validating) [확인]을 우리 왕좌 방식에 적용한 [추론]이다.
+
+성공 지표 문장은 DESIGN_KO §5의 [추론]이다. BIV 수치는 bundle/08-risks.md.
+
+근거: bundle/04-tasks.md §7.</aside>
+</section>

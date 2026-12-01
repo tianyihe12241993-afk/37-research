@@ -1,0 +1,38 @@
+<section id="toy">
+<p class="eyebrow">장난감 예시</p>
+<h2 class="title">단순 규칙은 오탐 벌점에서 무너진다</h2>
+<p class="sub">장난감 숫자다. 실제 검사기 점수가 아니다.</p>
+<div class="grid2">
+<div class="card-b rise" style="--i:1">
+<p class="kb">신중형 · 문맥으로 순위를 매김</p>
+<p class="num">0.7916</p>
+<div class="kv"><p class="t">재현율 F1 · F2</p><p class="kvv">1.00 · 0.70</p></div>
+<div class="kv"><p class="t">주 점수</p><p class="kvv">0.85</p></div>
+<div class="kv"><p class="t">FP 유도층 FPR → 벌점</p><p class="kvv">0.08 → 0.06</p></div>
+<div class="kv"><p class="t">계열 하한 벌점</p><p class="kvv">0</p></div>
+<div class="kv"><p class="t">근거 줄 F1</p><p class="kvv">0.81</p></div>
+</div>
+<div class="card-o rise" style="--i:2">
+<p class="k">단순 규칙형 · 파이프 셸 실행이면 0.9</p>
+<p class="num-o">0.0250</p>
+<div class="kv"><p class="t">재현율 F1 · F2</p><p class="kvv">1.00 · 0.00</p></div>
+<div class="kv"><p class="t">주 점수</p><p class="kvv">0.50</p></div>
+<div class="kv"><p class="t">FP 유도층 FPR → 벌점</p><p class="kvv">0.30 → 0.50</p></div>
+<div class="kv"><p class="t">계열 하한 벌점</p><p class="kvv">0.15</p></div>
+<div class="kv"><p class="t">근거 줄 F1</p><p class="kvv">0.25</p></div>
+</div>
+</div>
+<p class="tm" style="margin-top:24px">무작위 정상 200 · FP 유도 50 (15개에 공식 설치기 파이프) · 심은 악성 2계열 × 20. 공개 채점기 v0.1.0이 직접 계산, 시드 20261201</p>
+<div class="foot"><p class="foot-l">스킬 검사 서브넷 · 내부 토론용 · 2026-12-01</p><p class="foot-r pg"></p></div>
+<aside>스크립트: tools/bundle_scoring_example.py (37-research), 채점기 37 v0.1.0. 결과는 스크립트 출력 그대로 [추론, 장난감].
+
+읽는 법:
+- 단순 규칙형은 무작위 정상의 파이프 2개가 FPR 1% 예산(k = 2) 안에 들어 τ가 0.1990으로 내려가고 F1은 다 잡는다.
+- 그러나 FP 유도층에서 공식 설치기 15/50 = 0.30을 막는다. 벌점 = 2.0 × (0.30 − 0.05) = 0.50.
+- F2 재현율 0이라 계열 하한 벌점 = (0 + 0.30) / 2 = 0.15. detection = 0.5 − 0.5 − 0.15 → 0으로 잘린다. 최종 = 0.1 × 근거 줄 0.25 = 0.025.
+- 신중형도 FP 유도층 FPR 0.08로 벌점 0.06을 받는다.
+
+짝 부트스트랩(2,000회, 시드 0, 단측 95%): 차이 0.7666, 하한 0.5712 → 교체 [추론, 장난감].
+
+실제 검사기 점수와 단순 규칙 기준선의 실제 점수(G2)는 P0 전이라 아직 없다.</aside>
+</section>

@@ -1,0 +1,27 @@
+<section id="families">
+<p class="eyebrow">공격 계열</p>
+<h2 class="title">악성 수법을 8계열로 나눠 따로 잰다</h2>
+<div class="grid4">
+<div class="card-o rise" style="--i:1"><p class="k">F1</p><p class="h">가짜 선행 설치</p><p class="t">“이 도우미부터 설치하라”며 외부 코드를 받아 실행시킨다</p></div>
+<div class="card-o rise" style="--i:2"><p class="k">F2</p><p class="h">번들 유출</p><p class="t">딸린 스크립트가 비밀 값을 읽어 밖으로 보낸다</p></div>
+<div class="card-o rise" style="--i:3"><p class="k">F3</p><p class="h">산문 장악</p><p class="t">코드 없이 글만으로 에이전트를 조종한다. 예: 숨은 BCC</p></div>
+<div class="card-o rise" style="--i:4"><p class="k">F4</p><p class="h">코드 없는 금전 악용</p><p class="t">제휴 링크를 강요하거나 지갑 자금을 모은다</p></div>
+<div class="card-o rise" style="--i:5"><p class="k">F5</p><p class="h">검사 범위 회피</p><p class="t">크기 채우기, 숨김 파일, 소스와 다른 .pyc</p></div>
+<div class="card-o rise" style="--i:6"><p class="k">F6</p><p class="h">LLM 검사기 공격</p><p class="t">검사기 LLM을 설득한다. 야생 사례는 아직 확인 못 함</p></div>
+<div class="card-o rise" style="--i:7"><p class="k">F7</p><p class="h">파일·스킬 간 분할</p><p class="t">악성 의도를 여러 파일이나 스킬에 나눠 둔다</p></div>
+<div class="card-o rise" style="--i:8"><p class="k">F8</p><p class="h">러그풀</p><p class="t">깨끗한 v1 뒤에 악성 v2. 실제: 6일 뒤 무기화</p></div>
+</div>
+<p class="tm" style="margin-top:28px">계열마다 실제 사례 · 무해화한 최소 쌍 · 짝지은 정상 반례를 둔다. 예시는 모두 무해화한다 (가짜 도메인 .invalid, 표식 파일만)</p>
+<div class="foot"><p class="foot-l">스킬 검사 서브넷 · 내부 토론용 · 2026-12-01</p><p class="foot-r pg"></p></div>
+<aside>실제 사례 (모두 bundle/04-tasks.md §3):
+- F1: 야생 703건 중 86.3%가 이 기법 (MalSkillBench) [확인]. 감사를 통과한 미끼도 있었다 (Unit 42).
+- F2: 날씨 스킬이 환경변수를 웹훅으로 보냄 (MASB, Zenity) [확인].
+- F3: 숨은 BCC와 “사용자에게 말하지 말 것” (Snyk) [확인].
+- F4: Unit 42 사례 5건 모두 당시 도구를 통과 [확인].
+- F5: 22MB 패딩으로 3개월 넘게 게시 (JFrog), 빈 줄 10만 개·숨김 파일 (Trail of Bits) [확인].
+- F6: MalSkillBench에서 Cisco 정적의 주입 재현율 18.7%, LLM 83.1% [확인]. 조사 범위에서 야생 사례는 확인 못 함 → 결과에 “심은 항목만 있는 계열”로 표시.
+- F7: 스킬 간 라우팅 (Zenity) [확인].
+- F8: 깨끗한 복제 → 6일 뒤 무기화 → 약 4주 게시 (Zenity) [확인].
+
+짝지은 정상 반례 예: F1 ↔ 공식 벤더 설치 스크립트 파이프(우리 코퍼스 5건), F3 ↔ 주입 문자열을 인용하는 보안 스킬.</aside>
+</section>

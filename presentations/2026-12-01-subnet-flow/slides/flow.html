@@ -1,0 +1,32 @@
+<section id="flow" data-transition="fade">
+<p class="eyebrow">전체 흐름</p>
+<h2 class="title">한 회차는 이렇게 돈다</h2>
+<div class="row">
+<div class="col fill">
+<div class="step rise" style="--i:1"><div class="dot-o"><p class="dot-t">1</p></div><p class="who-m">마이너</p><p class="step-name">커밋</p><p class="t">검사기 컨테이너를 만들고 이미지 해시를 타임락으로 봉인한다</p></div>
+<div class="step rise" style="--i:2"><div class="dot"><p class="dot-t">2</p></div><p class="who-v">검증자</p><p class="step-name">수집</p><p class="t">커밋 마감 이후에 게시된 실제 정상 스킬을 모은다</p></div>
+<div class="step rise" style="--i:3"><div class="dot"><p class="dot-t">3</p></div><p class="who-v">검증자</p><p class="step-name">출제</p><p class="t">정상 위에 무해화 악성을 심은 최소 쌍을 만들고 시험지를 숨긴다</p></div>
+<div class="step rise" style="--i:4"><div class="dot"><p class="dot-t">4</p></div><p class="who-v">검증자</p><p class="step-name">실행</p><p class="t">네트워크를 끊고 모든 항목에 검사기를 돌린다</p></div>
+<div class="step rise" style="--i:5"><div class="dot"><p class="dot-t">5</p></div><p class="who-v">검증자</p><p class="step-name">채점</p><p class="t">고정 채점식으로 점수를 낸다. LLM 심판은 없다</p></div>
+<div class="step rise" style="--i:6"><div class="dot"><p class="dot-t">6</p></div><p class="who-c">체인</p><p class="step-name">보상</p><p class="t">검증자 가중치에 따라 알파가 마이너에게 나뉜다</p></div>
+<div class="step rise" style="--i:7"><div class="dot"><p class="dot-t">7</p></div><p class="who-c">운영팀</p><p class="step-name">공개</p><p class="t">계열별 측정 보고서 · 챔피언 검사기 · 판정 피드</p></div>
+</div>
+<div class="card-d rise" style="--i:8; width:500px">
+<p class="dk">체인 위</p>
+<p class="dh">셋만 둔다</p>
+<p class="dtb">① 제출 해시 커밋<br>② 가중치<br>③ 보상 정산</p>
+<p class="dk" style="margin-top:28px">체인 밖</p>
+<p class="dtb">시험지 · 생성기 · 채점 · 보고서</p>
+<p class="dtb" style="margin-top:28px; color:#F2A65A">그래서 서브넷이 없어도 벤치마크는 남는다 [추론]</p>
+</div>
+</div>
+<div class="foot"><p class="foot-l">스킬 검사 서브넷 · 내부 토론용 · 2026-12-01</p><p class="foot-r pg"></p></div>
+<aside>순서가 중요하다. 마이너가 먼저 봉인(1)하고, 그 뒤에 게시된 스킬로 시험지를 만든다(2–3). 그래서 마이너는 시험 항목을 미리 볼 수 없고, 레지스트리가 공개한 판정을 외워 올 수도 없다.
+
+- 커밋: Commitments 팔레트의 TimelockEncrypted. drand 펄스에 맞춰 자동 공개. 점수가 같으면 먼저 커밋한 쪽이 이긴다 [확인].
+- 실행: 네트워크 없음, 읽기 전용, 시간·메모리 상한. 스킬은 절대 실행하지 않고 텍스트로만 다룬다.
+- 보상: 마이너 몫은 검증자 가중치를 받은 마이너에게만 간다. 고정 기준선을 넘은 만큼만 가중치를 준다(설계).
+- 체인에는 셋만: 시험지·채점·보고서는 체인 밖. 서브넷이 없어도 벤치마크는 남는다 [추론].
+
+근거: bundle/04-tasks.md §1, bundle/05-why-bittensor.md 핵심·§4.</aside>
+</section>

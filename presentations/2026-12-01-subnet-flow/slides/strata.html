@@ -1,0 +1,36 @@
+<section id="strata">
+<p class="eyebrow">시험지</p>
+<h2 class="title">시험지는 네 층으로 짠다</h2>
+<div class="bar rise" style="--i:1">
+<div class="seg s1" style="flex:1050"><p>1,050</p></div>
+<div class="seg s2" style="flex:1050"><p>1,050</p></div>
+<div class="seg s3" style="flex:900"><p>900</p></div>
+<div class="seg s4" style="flex:400"><p>400</p></div>
+</div>
+<div class="seglabs rise" style="--i:2">
+<p class="seglab" style="flex:1050">무작위 정상</p>
+<p class="seglab" style="flex:1050">FP 유도 정상</p>
+<p class="seglab" style="flex:900">정상 변형</p>
+<p class="seglab" style="flex:400">심은 악성</p>
+</div>
+<table class="tbl rise" style="--i:3; margin-top:32px">
+<tr><th style="width:22%">층</th><th style="width:18%">크기</th><th style="width:60%">하는 일</th></tr>
+<tr><td>무작위 정상</td><td>1,050+</td><td>FPR 1% 임계값을 정한다. 임계값 보정에는 이 층만 쓴다</td></tr>
+<tr><td>FP 유도 정상</td><td>1,050</td><td>의심스러워 보이는 정상. FPR을 따로 재고 5%를 넘으면 벌점</td></tr>
+<tr><td>정상 변형</td><td>900</td><td>포장·패딩 같은 회피 기법을 정상에 적용. “고쳐졌으면 악성” 지름길을 막는다</td></tr>
+<tr><td>심은 악성</td><td>8계열 × 50 = 400</td><td>최소 쌍. 계열별 재현율을 잰다</td></tr>
+</table>
+<p class="tm" style="margin-top:24px">한 회차 고유 3,400개 (최소 쌍의 정상 짝이 정상층에 없으면 최대 3,800개). 잡음 폭: FPR 1% ±0.6%p, 계열당 50개에서 재현율 0.8 ±11%p [추론]</p>
+<div class="foot"><p class="foot-l">스킬 검사 서브넷 · 내부 토론용 · 2026-12-01</p><p class="foot-r pg"></p></div>
+<aside>층은 시험지 안에서 역할이 다른 묶음이다. 숫자는 설계 출발점이다 [추론].
+
+- 무작위 정상: 실제 흐름에서 무작위로 뽑은 정상. 여기서만 FPR 1% 임계값을 정한다.
+- FP 유도 정상: 위험해 보이지만 정상인 스킬(공식 설치 스크립트 파이프, 지갑·결제 도구, 주입 문자열을 인용하는 보안 스킬 등 7범주). 우리 1,471개 중 42.3%가 의심 특징을 하나 이상 가졌다 [확인].
+- 정상 변형: 공격자가 쓰는 포장을 정상에도 그대로 씌운다. 포장만으로 Cisco 정상 FP가 2%→30%가 됐다 [확인].
+- 심은 악성: 8계열 × 50쌍.
+- 야생 이식(소수)은 따로 보고한다.
+
+잡음 폭이 넓다는 점을 숨기지 않는다. 그래서 왕좌 교체는 짝 부트스트랩 하한 > 0일 때만 한다.
+
+근거: bundle/04-tasks.md §2, §6, DESIGN_KO §3-1.</aside>
+</section>

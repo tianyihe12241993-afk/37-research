@@ -1,0 +1,32 @@
+<section id="phases">
+<p class="eyebrow">만드는 순서</p>
+<h2 class="title">되돌릴 수 있는 관문을 먼저, 등록은 마지막에</h2>
+<table class="tbl rise" style="--i:1">
+<tr><th style="width:21%">단계</th><th style="width:45%">하는 일</th><th style="width:22%">관문</th><th style="width:12%">되돌림</th></tr>
+<tr><td>P0 벤치마크 v0</td><td>생성기 v0 · 기준선 실행 · 채점 · 격리 점검</td><td>G1–G3 + 격리</td><td>예</td></tr>
+<tr><td>P1 블라인드 2회차</td><td>외부 저자 초대 · 마감 후 신규 항목</td><td>G4–G6</td><td>예</td></tr>
+<tr><td>P2 유료 파일럿</td><td>레지스트리·기업·업체 한 곳 (P1과 병행)</td><td>G8</td><td>예</td></tr>
+<tr><td>P3 로컬넷</td><td>검증자 파이프라인 · 타임락 · 연습 키트</td><td>두 검증자 일치</td><td>예</td></tr>
+<tr><td>P4 테스트넷</td><td>τ1 등록 · 독립 검증자 실행 · 레드팀 주간</td><td>G7</td><td>예</td></tr>
+<tr class="tbl-hl"><td><b>P5 메인넷 등록</b></td><td>락 견적 τ195.154, 환불 불가</td><td>G1–G9 + 결정</td><td><b>아니오</b></td></tr>
+<tr><td>P6 첫 8주</td><td>주간 보고 · 규칙 변경 공지 · 복사·누출 감시</td><td>G9 중단 규칙</td><td>—</td></tr>
+<tr><td>P7 12개월</td><td>소유권 조건 · 키·위임 통제 검토</td><td>—</td><td>—</td></tr>
+</table>
+<p class="tm" style="margin-top:24px">기간은 모두 추정 [추론]. 등록마다 락 가격이 두 배가 되므로 날짜가 아니라 조회값을 보고 정한다.</p>
+<div class="foot"><p class="foot-l">스킬 검사 서브넷 · 내부 토론용 · 2026-12-01</p><p class="foot-r pg"></p></div>
+<aside>되돌릴 수 없는 단계는 P5 하나뿐이다. 그래서 무료·오프라인 관문(P0–P4)을 먼저 다 넘는다.
+
+대략 기간 [추론]: P0 2주, P1 회차 1–2주 × 2, P2 P1과 병행, P3 2–3주, P4 2–4주, P5 하루, P6 8주.
+
+P5 시점 규칙:
+- 마이너가 없는 동안 보상을 태우면 MinerBurned 벌점 → P1·P4 참가자가 올 준비가 됐을 때 등록 [추론].
+- P4 진입: 반복해서 유효 제출하는 외부 마이너 + 소유자 외 독립 검증자. 두 검증자 가중치가 같다는 것만으로는 독립 실행 증명이 안 된다 [추론].
+- 등록은 네트워크 전체에서 7,200블록에 한 번, 등록마다 락 가격 두 배 [확인].
+- 락 견적 τ195.154는 12-01 조회값. 테스트넷 τ1.000 [확인].
+
+P7: 1년 뒤 eligible alpha의 18%를 넘는 확신 락 보유자가 소유권을 가져갈 수 있다 [확인] → 조건과 키·위임 통제는 P5 전에 검토.
+
+지금 상태: P0 미착수 (사용자 12-01 “아직은 아니야”).
+
+근거: bundle/07-dev-flow.md §1.</aside>
+</section>

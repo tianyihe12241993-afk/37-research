@@ -1,0 +1,34 @@
+<section id="gates" class="alt">
+<p class="eyebrow">관문</p>
+<h2 class="title">아홉 관문을 모두 넘어야 등록한다</h2>
+<div class="grid3">
+<div class="card-s rise" style="--i:1"><p class="k">G1 · P0</p><p class="h">변별력</p><p class="t">검사기끼리 점수로 구별되는가</p></div>
+<div class="card-s rise" style="--i:2"><p class="k">G2 · P0</p><p class="h">난이도</p><p class="t">단순 규칙이 기준선·상한보다 낮은가</p></div>
+<div class="card-s rise" style="--i:3"><p class="k">G3 · P0, P3</p><p class="h">결정성</p><p class="t">두 기계에서 출력·점수가 같은가</p></div>
+<div class="card-s rise" style="--i:4"><p class="k">G4 · P1</p><p class="h">출제자 격차</p><p class="t">심은 항목 대 보류·야생 점수 차</p></div>
+<div class="card-s rise" style="--i:5"><p class="k">G5 · P1</p><p class="h">블라인드 상승</p><p class="t">최고 참가자가 기준선을 이기는가</p></div>
+<div class="card-s rise" style="--i:6"><p class="k">G6 · P1</p><p class="h">라벨 잡음·비용</p><p class="t">정상층 오염 건수, 사람 판정 시간</p></div>
+<div class="card-s rise" style="--i:7"><p class="k">G7 · P4</p><p class="h">누출</p><p class="t">레드팀 주간의 미해결 고위험 목록</p></div>
+<div class="card-s rise" style="--i:8"><p class="k">G8 · P2</p><p class="h">구매자</p><p class="t">유료 계약 또는 서면 의향 1곳 이상</p></div>
+<div class="card-s rise" style="--i:9"><p class="k">G9 · P5 직전</p><p class="h">경제 계산</p><p class="t">락 견적·가격 가정·운영비·중단 규칙</p></div>
+</div>
+<p class="tb rise" style="--i:10; margin-top:28px"><b class="ho">G8 예외</b> · 구매자 없이 등록하려면 사용자의 명시 결정과 승인자·비용 상한·중단 조건이 있어야 한다</p>
+<div class="foot"><p class="foot-l">스킬 검사 서브넷 · 내부 토론용 · 2026-12-01</p><p class="foot-r pg"></p></div>
+<aside>판정 방법·담당은 모두 우리 제안 [추론]. 정의는 보고서 §2.9.
+
+카드 풀이: G1 = 도구 쌍 짝 부트스트랩 하한. G3 = 두 기계 출력·점수 바이트 비교. G4 = 심은 항목 대 보류 생성기·야생 이식. G5 = 새 항목에서 최고 참가자 대 최고 기준선, 짝 부트스트랩 하한 > 0. G6 = 회차당 사람 판정 시간. G7 = 시험 범위 + 미해결 고위험 목록.
+
+실패하면 돌아갈 곳:
+- G1 → 시험 설계(층·계열·채점 파라미터)
+- G2 → 생성기 흔적 제거, G1도 다시
+- G3 → 원인별: 마이너 출력, 실행기·하니스, 채점기
+- G4/G6 → 생성기 다양화·보류 생성기·야생 이식 / 층 축소·회차 연장·검수 절차
+- G5 → 2회차 모두 실패하면 벤치마크만 유지, 등록 안 함 (Codex 권고)
+- G7 → 미해결 고위험 수정, 메인넷 보류
+- G8 → 등록 안 함 (예외는 아래)
+- G9 → 기다린다
+
+G4 목표치는 G1 측정 뒤에 정한다. G9에는 면역 만료(432,000블록 ≈ 60일) 시 정리 조건도 들어간다.
+
+근거: bundle/07-dev-flow.md §4, §6.</aside>
+</section>

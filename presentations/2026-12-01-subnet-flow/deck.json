@@ -1,0 +1,21 @@
+{
+  "v": 5,
+  "createdOnFiles": {"v": 1, "at": "2026-12-01T14:58:17Z"},
+  "lists": "css",
+  "format": {"v": 1, "shared": ["project/deck.css"]},
+  "title": "스킬 검사 서브넷 전체 흐름",
+  "cover": "cover",
+  "order": ["cover", "answer", "terms", "problem", "gap", "mission", "flow", "miner", "strata", "families", "pair", "score", "toy", "guard", "supply", "loop", "expand", "market", "bittensor", "emission", "phases", "gates", "risks", "status", "decide", "end"],
+  "sections": {
+    "s1": {"description": "왜 필요한가: 문제, 비어 있는 자리, 사명", "start": "cover"},
+    "s2": {"description": "한 회차가 도는 방식: 마이너, 시험지, 계열, 채점", "start": "flow"},
+    "s3": {"description": "오래 가는 법: 과제 공급, 확장, 마케팅", "start": "supply"},
+    "s4": {"description": "왜 비텐서이고 보상은 어떻게 흐르나", "start": "bittensor"},
+    "s5": {"description": "만드는 순서, 위험, 지금 상태, 결정할 것", "start": "phases"}
+  },
+  "faces": {
+    "ibm-plex-sans-kr": {"family": "IBM Plex Sans KR", "href": "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap"},
+    "jetbrains-mono": {"family": "JetBrains Mono", "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap"}
+  },
+  "designSystems": []
+}

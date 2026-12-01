@@ -1,0 +1,43 @@
+<section id="emission" class="alt">
+<p class="eyebrow">보상 흐름</p>
+<h2 class="title">서브넷 몫은 알파 가격에서 나온다</h2>
+<p class="sub">Taoflow가 아니다 · 체인 소스 get_shares() 판독 [확인, 소스]</p>
+<div class="row rise" style="--i:1; gap:14px; align-items:stretch">
+<div class="card-s fill"><p class="k">①</p><p class="h">가격 EMA 비중</p><p class="t">알파 가격 EMA를 전체 합으로 나눈 값</p></div>
+<p class="h" style="align-self:center">→</p>
+<div class="card-s fill"><p class="k">②</p><p class="h">× (1 − 소각률)</p><p class="t">마이너 몫을 태운 만큼 깎인다</p></div>
+<p class="h" style="align-self:center">→</p>
+<div class="card-s fill"><p class="k">③</p><p class="h">재정규화</p><p class="t">다시 합으로 나눈다. 이것이 s</p></div>
+<p class="h" style="align-self:center">→</p>
+<div class="card-s fill"><p class="k">④</p><p class="h">게이트</p><p class="t">s/(1+(θ/s)³)<br>θ = 32위의 몫</p></div>
+<p class="h" style="align-self:center">→</p>
+<div class="card-s fill"><p class="k">⑤</p><p class="h">재정규화</p><p class="t">최종 몫</p></div>
+</div>
+<div class="fill"></div>
+<div class="grid2">
+<div class="card-b rise" style="--i:2">
+<p class="h">서브넷 안</p>
+<p class="item-t">블록당 최대 1 알파, 발행량이 늘면 반감</p>
+<p class="item-t">마이너 41 · 검증자·스테이커 41 · 소유자 18 (기본값)</p>
+<p class="item-t">360블록(약 72분)마다 정산, 마감일 없음</p>
+</div>
+<div class="card-o rise" style="--i:3">
+<p class="h">주의</p>
+<p class="item-t">새 서브넷 EMA는 0에서 약 4주에 걸쳐 오른다 (생후 7일 0.6%, 17일 2.5%)</p>
+<p class="item-t">마이너 없이 보상을 태우면 ②에서 몫이 깎인다</p>
+<p class="item-t">“마케팅이 가격을 움직인다”는 [추론]이다</p>
+</div>
+</div>
+<div class="foot"><p class="foot-l">스킬 검사 서브넷 · 내부 토론용 · 2026-12-01</p><p class="foot-r pg"></p></div>
+<aside>두 층이다. 네트워크 전체에서 이 서브넷이 TAO를 얼마나 받는지(위 ①–⑤)와, 서브넷 안에서 알파를 어떻게 나누는지(왼쪽 아래).
+
+①–⑤: pallets/subtensor/src/coinbase/subnet_emissions.rs의 get_shares, apply_emission_gate. 지수 3 = DefaultEmissionGateExponent. θ는 360블록마다 다시 계산. 순위로 자르는 것이 아니라 θ보다 한참 작은 몫을 연속으로 깎는다 [확인, 소스].
+
+정정: 이전 노트의 “순 TAO 유입(Taoflow)이 몫을 정한다”는 옛 규칙이라 틀렸다. get_shares_flow()는 남아 있지만 호출되지 않는다 [확인].
+
+서브넷 안 분배: 소유자는 체인 범위 안에서 비율을 바꿀 수 있다 (마이너 33% 이상, 검증자 50% 이하). 마이너 사이 분배는 검증자 가중치(Yuma 합의). 지급 가치는 알파 가격에 달려 보장되지 않는다.
+
+EMA 상승: EMAPriceHalvingBlocks 약 4주. 7일 0.6%, 17일 2.5%는 관측값 [확인]. 루트는 서브넷 TAO 발행을 끌 수 있다 (11-23 SN110, SN82 꺼짐) [확인].
+
+근거: bundle/05-why-bittensor.md §2.</aside>
+</section>

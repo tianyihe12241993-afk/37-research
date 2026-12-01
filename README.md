@@ -27,7 +27,8 @@
 | `STATE.md` | 작업 재개용 상태 (맨 위 블록부터) |
 | `design/` | 설계 v0 (`DESIGN_KO.md`), 검사기 상세 |
 | `reports/`, `research_notes/` | deep-research 보고서와 조사원 원본 노트 |
-| `notes/` | 작업 노트 (실측 K, 설계 참고 L, Codex 공동조사·검토 M·O, 정정 기록 N 등) |
+| `notes/` | 작업 노트 (실측 K, 설계 참고 L, Codex 공동조사·검토 M·O, 정정 기록 N, 벤치마크 첫 생각 T 등) |
+| `presentations/` | 발표 덱 원본. `2026-12-01-subnet-flow/` = 서브넷 전체 흐름 26장 (내부 토론용, Slides 아티팩트 링크는 그 폴더 README) |
 | `data/benign/` | 정상 스킬 1,471개 (git에는 `MANIFEST.csv`만) |
 | `tools/` | 수집·스캔 스크립트, `out/`에 결과 요약 |
 | `ref/` | subtensor 소스 (git 제외) |

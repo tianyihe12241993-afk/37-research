@@ -1,0 +1,24 @@
+<section id="decide">
+<p class="eyebrow">토론할 결정</p>
+<h2 class="title">정해야 할 여덟 가지</h2>
+<div class="grid2" style="column-gap:48px">
+<div class="col">
+<div class="line-row rise" style="--i:1"><p class="k lab-s" style="width:56px">1</p><div class="fill"><p class="h">마이너가 쓸 모델</p><p class="t">추천: 검증자가 고정 공개 8B급 + 토큰 상한</p></div></div>
+<div class="line-row rise" style="--i:2"><p class="k lab-s" style="width:56px">2</p><div class="fill"><p class="h">ClawHub 본문 수집</p><p class="t">추천: 격리, 절대 실행 안 함, 텍스트로만</p></div></div>
+<div class="line-row rise" style="--i:3"><p class="k lab-s" style="width:56px">3</p><div class="fill"><p class="h">우승 코드 공개 시점</p><p class="t">추천: 왕좌에서 내려온 뒤</p></div></div>
+<div class="line-row-last rise" style="--i:4"><p class="k lab-s" style="width:56px">4</p><div class="fill"><p class="h">유료 기준선 · LLM GPU 비용</p><p class="t">무료 정적 기준선은 지금 가능. 유료는 허락 필요</p></div></div>
+</div>
+<div class="col">
+<div class="line-row rise" style="--i:5"><p class="k lab-s" style="width:56px">5</p><div class="fill"><p class="h">G8 예외 등록 여부</p><p class="t">원칙은 G1–G9 모두. 예외면 승인자·상한·중단 조건</p></div></div>
+<div class="line-row rise" style="--i:6"><p class="k lab-s" style="width:56px">6</p><div class="fill"><p class="h">P0 규모</p><p class="t">3계열 × 50쌍 (개발 흐름) 대 8계열 × 30쌍 (벤치마크 제안)</p></div></div>
+<div class="line-row rise" style="--i:7"><p class="k lab-s" style="width:56px">7</p><div class="fill"><p class="h">채점 미정 4건</p><p class="t">도전자 선발 분리 · 묶음 재표집 · 무효 출력 · 라벨 검수 표본</p></div></div>
+<div class="line-row-last rise" style="--i:8"><p class="k lab-s" style="width:56px">8</p><div class="fill"><p class="h">이름</p><p class="t">지금은 임시 이름 sn37</p></div></div>
+</div>
+</div>
+<div class="foot"><p class="foot-l">스킬 검사 서브넷 · 내부 토론용 · 2026-12-01</p><p class="foot-r pg"></p></div>
+<aside>1–4는 DESIGN_KO §7, 5와 8은 bundle/07-dev-flow.md 핵심, 6은 bundle/07 핵심(F1–F3 × 50쌍)과 notes/T_benchmark_design_idea_20261201.md(8계열 × 30쌍, 악성 약 240 + 짝 240 [추론])의 충돌, 7은 공개 채점기 docs/scoring.md의 미정 항목.
+
+1 근거: 프론티어 LLM이 정적 검사기를 크게 앞선다(81% 대 32%, 작은 표본 [2차]). 소형 모델로도 경쟁이 성립한다는 근거: Gemma4 E4B 기반 F1 0.905. 비용은 검증자 GPU, 측정 안 함 [추론].
+2 이유: 채점의 핵심(마감 후 게시 정상)이 여기서 나오지만 악성이 섞여 있다. 지금까지는 “악성 표본을 내려받지 않는다” 규칙 때문에 받지 않았다.
+6: 8계열 × 30이면 계열당 재현율 잡음 폭이 50개보다 넓다. 어느 쪽이든 P0는 사용자 결정 전까지 시작하지 않는다.</aside>
+</section>

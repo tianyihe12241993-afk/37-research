@@ -1,5 +1,24 @@
 # J Mercury "miners run live deployments" subnet idea — research state
 
+## COMPACT-SAFE RESUME 2026-12-01T15:13Z (deck DONE, saving to hub)
+User latest words (verbatim): "아직은 아니야. 우선 발표물같은게 필요해. 피피티부터 우선 만들어보자. 전체 서브넷흐름에 대해서 말이야. 그래야 리해하기 쉽고 또 토론도 하지. 아직 다른건 진행하지 말고 연구단계야. 이런 연구내용들은 다 리써치허브에 넣으라."
+=> RESEARCH STAGE ONLY. Do NOT start P0, generators, runner, or public-repo changes.
+DONE: Korean 26-slide deck https://claude.ai/artifact/1ns4L1wwNdqRHYArdbjVCH (v12; private until user shares). All 26 slides fit 1920x1080 by headless-Firefox measure (gates fixed from +43px; --mono now falls back to IBM Plex Sans KR so Hangul in mono labels renders). Approximation: type page CSS may differ.
+SAVED (uncommitted at 15:13Z): presentations/2026-12-01-subnet-flow/ (deck.json, deck.css, slides/*.html x26, README.md, fit_check.py); notes/T_benchmark_design_idea_20261201.md (my 14:50Z answer verbatim + open P0-scale conflict: 07 핵심 F1–F3 x 50 vs idea 8 x 30).
+PENDING: decide.html aside edit (07 핵심 ref) copied to scratchpad but NOT yet republished to the artifact; README rows for presentations/ + note T; commit+push; memory pointer; Korean reply (link, private until shared, what was saved, 8 discussion items).
+Temp: /home/dev/deckcheck-tmp (my render harness + pngs) -> delete after commit.
+Nothing running in background.
+
+## COMPACT-SAFE RESUME 2026-12-01T15:02Z (deck in progress)
+User latest words (verbatim): "아직은 아니야. 우선 발표물같은게 필요해. 피피티부터 우선 만들어보자. 전체 서브넷흐름에 대해서 말이야. 그래야 리해하기 쉽고 또 토론도 하지. 아직 다른건 진행하지 말고 연구단계야. 이런 연구내용들은 다 리써치허브에 넣으라."
+=> RESEARCH STAGE ONLY. Do NOT start P0, generators, runner, or public-repo changes.
+IN PROGRESS: Korean 26-slide deck (Slides artifact) https://claude.ai/artifact/1ns4L1wwNdqRHYArdbjVCH
+  source files: /tmp/claude-1000/-home-dev/9433d626-8d27-45be-ab82-c41ac70c40ab/scratchpad/deck-flow/project/ (deck.json, deck.css, slides/<id>.html)
+  [15:04Z] published: deck.json, deck.css, cover answer terms problem gap mission flow. Written not yet published: miner strata families. Remaining to write: pair score toy guard supply loop expand market bittensor emission phases gates risks status decide end (content plan: bundle 04 §2-8, 05 §1-3, 07 §1/§4, 08 §1, 09 §3-5, 10 §1; classes in deck.css).
+  publish rule: same url + root=<scratchpad>/deck-flow, file_path one new file, files the others.
+NEXT: finish slides -> copy deck source to presentations/2026-12-01-subnet-flow/ -> write notes/T_benchmark_design_idea_20261201.md (my earlier benchmark answer verbatim, status "연구 단계, 미착수"; note conflict: bundle 07 P0 = F1-F3 x 50 pairs vs my idea 8 families x 30 pairs) -> README index rows -> commit+push -> memory pointer -> reply to user in Korean with link (private until shared).
+Nothing running in background.
+
 ## COMPACT-SAFE RESUME 2026-12-01T14:12Z
 User latest words: unchanged (bundle request + marketing/task follow-up; verbatim in 12:52Z block).
 DONE: bundle 00-10 + sources.md complete, Codex-reviewed, all fixes applied and reviewed by me; pushed d450583 (fixes), 892275e (codex note + triage + README 공개본 규칙). Titles of 00/02 scoped by me. Checks: 0 missing relative links; banned phrases only in correction/don't-say rows; EmissionBarRank default 32 (source; on-chain not queried); K confirms 16 unanimous blocks all vendor.
