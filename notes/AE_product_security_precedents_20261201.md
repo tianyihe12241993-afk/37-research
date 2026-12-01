@@ -44,7 +44,7 @@
 - **skills.sh (Vercel)**: Gen Agent Trust Hub, Socket, Snyk의 감사 결과를 스킬 페이지마다 공개한다. 6만 개 이상의 스킬이 대상이고, `skills@1.4.0`부터는 설치 전에 보여 준다(2026-02-17) [확인]. 예: socket-scan 스킬 페이지는 **Pass/SAFE**이면서 COMMAND_EXECUTION, EXTERNAL_DOWNLOADS, INDIRECT_PROMPT_INJECTION 항목을 함께 단다. 기능은 "셸 실행, 로컬 파일 읽기, Socket API와 통신" 수준으로 설명한다. **파일·줄 근거는 없고, 무엇을 어디로 보내는지도 적지 않는다** [확인]. 결국 "안전 판정 + 기능 목록"을 나란히 보이는 형태가 이미 있다.
 - **ClawHub + VirusTotal Code Insight**: Gemini 기반 LLM이 SKILL.md와 거기서 참조하는 스크립트를 읽는다. 외부 다운로드, 민감 데이터 접근, 네트워크 동작, 위험한 지시를 본다. 판정: benign이면 자동 승인, suspicious면 경고, malicious면 다운로드 차단. 결과와 VT 보고서 링크를 스킬 페이지와 버전 이력에 공개하고 매일 다시 검사한다 [확인 openclaw.ai 블로그]. 오탐 이의 제기는 이메일로 받는다 [확인].
 - **Invariant/Snyk mcp-scan "toxic flow analysis"**: 도구마다 신뢰 수준, 민감도, 유출 출구 가능성을 붙이고 위험한 도구 순서를 찾는다(lethal trifecta = 신뢰할 수 없는 지시 + 민감 데이터 + 유출 경로) [확인]. 기능 속성으로 위험을 조합하는 방식이고, 악성인지 아닌지를 가르는 이분법이 아니다.
-- **"Context Matters" (Holzbauer 외, arXiv 2603.16572)**: 스킬 238,180개를 모았다. 마켓 검사기는 **최대 46.8%를 악성으로** 분류했다. 스킬이 속한 GitHub 저장소와 맞는지 보고 나니 **0.52%만 의심으로 남았다**. "existing scanners can substantially overestimate maliciousness when repository context is ignored" [확인 초록]. 우리 손 검사의 "벤더 키를 벤더 API로 보냈는데 SECRET_EXFIL CRITICAL" 사례가 바로 이 유형이다 [추론].
+- **"Context Matters" (Holzbauer 외, arXiv 2603.16572)**: 스킬 238,180개를 모았다. 마켓 검사기는 **최대 46.8%를 악성으로** 분류했다. 스킬이 속한 GitHub 저장소와 맞는지 보고 나니 **0.52%만 의심으로 남았다**. (정정, 메인 세션 16:5xZ: 0.52%는 검사기가 걸러낸 2,887개 중 15개다. 238,180개 전체 대비가 아니므로 46.8%와 분모가 다르다 [N 정정 3].) "existing scanners can substantially overestimate maliciousness when repository context is ignored" [확인 초록]. 우리 손 검사의 "벤더 키를 벤더 API로 보냈는데 SECRET_EXFIL CRITICAL" 사례가 바로 이 유형이다 [추론].
 - 참고 규모: "Agent Skills in the Wild"(arXiv 2601.10338)는 31,132개를 분석했다. 스크립트가 든 스킬은 지시만 있는 스킬보다 취약 확률이 2.12배다(OR) [검색]. "Malicious Agent Skills in the Wild"(2602.06547)는 98,380개 중 157개를 행동으로 악성 확인했다 [검색].
 
 **Winnow가 빌릴 것** [추론]
@@ -145,7 +145,7 @@
 
 ## 종합
 
-**(a) 기능 설명.** 선례는 하나같이 "악성 여부"와 "무엇을 할 수 있나"를 나눈다. Socket(net/fs/shell/env), Chrome 경고문, MCP 힌트, ClawHub requires가 모두 그렇다. 공개가 실제와 맞는지는 꾸민 데이터 트래픽(16%가 위반)과 동적 분석(81%가 불일치)으로 이미 측정됐다. 따라서 Winnow는 `capabilities[]`를 계약에 넣고 **"신고와 실제가 맞나"를 채점 축으로** 만들 수 있다. 저장소 맥락만 넣어도 악성 플래그가 46.8%에서 0.52%로 줄었다는 결과가 있다. 이는 우리 30건 중 20건이 순수 오탐, 10건이 기능 오분류였던 것과 같은 방향이다.
+**(a) 기능 설명.** 선례는 하나같이 "악성 여부"와 "무엇을 할 수 있나"를 나눈다. Socket(net/fs/shell/env), Chrome 경고문, MCP 힌트, ClawHub requires가 모두 그렇다. 공개가 실제와 맞는지는 꾸민 데이터 트래픽(16%가 위반)과 동적 분석(81%가 불일치)으로 이미 측정됐다. 따라서 Winnow는 `capabilities[]`를 계약에 넣고 **"신고와 실제가 맞나"를 채점 축으로** 만들 수 있다. 저장소 맥락을 보니 검사기 플래그 2,887개 중 15개(0.52%)만 의심으로 남았다는 결과가 있다(46.8%와 분모가 다름, N 정정 3). 이는 우리 30건 중 20건이 순수 오탐, 10건이 기능 오분류였던 것과 같은 방향이다.
 
 **(b) 근거 줄의 쓸모.** 업계의 쓸모 정의는 "본 뒤 행동했나"(Tricorder effective FP 10% 미만)다. 위치가 맞는지가 아니다. 학계의 설명 유용성 연구는 4~17명 규모로 작고, 정확도와 시간을 A/B로 잰다(60→77%). 반대 근거도 있다. 경고를 보는 사람은 17%, 이해하는 사람은 3%다. 근거 줄이 도움이 되는지는 **5~8명 패널 A/B로 먼저 확인할 가정**이다.
 
