@@ -5,7 +5,7 @@ User latest words (verbatim): "https://github.com/tianyihe12241993-afk/37.git ์
 LAYOUT (map: /home/dev/work/37/README_LOCAL.md): /home/dev/work/37/{37 (public, ENGLISH ONLY), 37-web (public, ENGLISH ONLY), research (this folder, local git, NO remote, Korean OK)}; old path /home/dev/work/jm-subnet-research = symlink here.
 KEYS: ~/.ssh/github_37 + github_37web, ssh aliases github-37 / github-37web. 2026-12-01T12:25Z: both `ssh -T` = Permission denied -> user must add each .pub as WRITE deploy key. Then push main + tag v0.1.0.
 DONE 12:36Z: scaffold both repos v0.1.0 local (37: 11 commits, 119 tests pass, tag v0.1.0; 37-web: 7 commits, tag v0.1.0); Hangul check 0 hits incl. commit msgs; I reviewed metrics.py + docs (no secrets, semantics as spec). User saw 'invalid key' on GitHub -> resent keys without comment; waiting for user to add keys, then push both.
-PUSHED 12:41Z: both repos main + tag v0.1.0 (37 main 2c85d88, 37-web main 57c8b72); deploy keys authenticate with write. CI result on GitHub not yet checked (no gh on box).
+PUSHED 12:41Z: both repos main + tag v0.1.0 (37 main 2c85d88, 37-web main 57c8b72); deploy keys authenticate with write. CI 12:41Z: 37 tag-run success (same commit as main; main run was still in progress at fetch), 37-web both runs success. Only annotation: Node20 deprecation for checkout@v4/setup-python@v5 (harmless).
 NEXT: confirm CI green; then DESIGN ยง7 four decisions (user), then free prototype. Every repo change: branch-free main, conventional commit, CHANGELOG [Unreleased], tag on release.
 
 ## COMPACT-SAFE RESUME 2026-12-01T10:12Z (context 65%)
