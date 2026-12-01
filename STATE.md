@@ -1,5 +1,11 @@
 # J Mercury "miners run live deployments" subnet idea — research state
 
+## COMPACT-SAFE RESUME 2026-12-01T13:49Z
+User latest words (verbatim, unchanged since 12:52Z block): bundle request "이제부터는 구현에 앞서 실지 가능성연구 … 서브넷 개발한다할때 흐름을 어떻게 잡아야 할지도 연구해서 달라." + "중요한건 서브넷이 오래 유지하자면 마케팅이 잘되고, 과제가 실지로 쓸만하고 많아야 한다. 이걸 어떻게 찾을지 연구 잘하라. 마케팅은 엑스타 페이스북에서 한다고 생각하고해보자."
+DONE: report (cf6ae27); spec notes/R_bundle_outline_20261201.md (now incl. 09/10 key messages); bundle/00-08 written by 3 workers, reviewed by me, pushed 141ce76 (04 toy scoring via sn37 scorer: careful 0.7916 vs naive curl|sh 0.0250, bootstrap LB 0.5712; script tools/bundle_scoring_example.py, run with tools/venv_cisco). New notes: research_notes/.../task_expansion.md (ranked: plugins > repo agent-config/hooks > package MCP (2nd mechanism) > Open VSX AI ext > n8n; ChatGPT apps drop) and marketing_playbook_deep.md (X summoned-only replies $0.010, URL $0.20, pay-per-use commercial-use doubt -> ask X support before bot; Meta: scanner ads OK, miner-recruit ads need permission; 90-day plan). I verified in source: MAX_MECHANISM_COUNT_PER_SUBNET=16, DefaultMaxMechanismCount=2.
+RUNNING (opus-worker bg, launched 2026-12-01T13:49Z): W-D bundle/09-task-supply.md; W-E bundle/10-marketing.md.
+NEXT: review 09/10 -> sources.md (script: extract links per chapter, dedupe) + README bundle TOC check -> Codex adversarial review of bundle (inline content; companion task --background --fresh --prompt-file) -> fix -> commit+push 37-research -> memory pointer -> short Korean answer (paths, order P0..P5, mission sentence, key weaknesses, open decisions DESIGN §7 x4 + G8 + name).
+
 ## COMPACT-SAFE RESUME 2026-12-01T13:39Z
 User latest words: same as 12:52Z block below (bundle request + "마케팅이 잘되고, 과제가 실지로 쓸만하고 많아야 … 엑스타 페이스북").
 DONE 2026-12-01T13:39Z: report reports/스킬 검사 서브넷 타당성 연구.md reviewed by me (all 376 lines; consistent with corrections) + committed cf6ae27.
