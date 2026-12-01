@@ -1,5 +1,12 @@
 # J Mercury "miners run live deployments" subnet idea — research state
 
+## COMPACT-SAFE RESUME 2026-12-01T12:52Z
+User latest words (verbatim): "이제부터는 구현에 앞서 실지 가능성연구, 과제 연구 실례로 무엇을 과제로 줄지 등등... 그리고 아무래도 사람들한테 우점에 대해서 설명해야할거고 이 서브넷읠 사명에대해서도 구체적으로 설명해야하고 등등...그런거 리써치묶음으로 만들어서 로컬에서 우선 연구 구체적으로 하자. 우선 처음부터 다시 시작하자. 즉 이 서브넷의 가능성, 왜 존재하며, 무엇을 연구, 왜 비텐소인가 등등. https://github.com/tianyihe12241993-afk/37-research.git연구내용은 비공개레포에 저장. 연구는 조선말로 해도 괜찮다. 실지로 후에 대시보드에도 연구내용 첨부등이 필요하기 때문에 이작업부터 해야하고 또 나도 팀,고객들등에게 설명해야한다. 그리고 서브넷 개발한다할때 흐름을 어떻게 잡아야 할지도 연구해서 달라."
+LAYOUT CHANGE 2026-12-01T12:52Z: /home/dev/work/37/research RENAMED -> /home/dev/work/37/37-research (this folder; origin git@github-37research:tianyihe12241993-afk/37-research.git, PRIVATE). jm-subnet-research symlink -> here. DESIGN_KO.md now design/; early idea docs now archive/early-ideas/. README.md = bundle TOC (bundle/00..08 + sources).
+KEY: ~/.ssh/github_37research (alias github-37research) given to user; push after user adds it.
+RUNNING: deep-research "스킬 검사 서브넷 타당성 연구" (I am coordinator): 6 researchers -> research_notes/스킬 검사 서브넷 타당성 연구/{bittensor_fit,test_labs_analogy,dev_flow,feasibility_data,task_examples,stakeholders_messaging}.md. Codex co-research task-mx4p3l6x-ngxtvf (same questions, independent) -> save to notes/P_codex_bundle_coresearch_20261201.md.
+NEXT: report writer -> reports/스킬 검사 서브넷 타당성 연구.md (earlier: reports/에이전트 스킬 보안 문헌과 시장.md + its notes); then write bundle/00..08 (Korean) from report + prior notes + Codex; Codex adversarial review of bundle; push to 37-research; short Korean answer.
+
 ## COMPACT-SAFE RESUME 2026-12-01T12:25Z
 User latest words (verbatim): "https://github.com/tianyihe12241993-afk/37.git 이 기트하브에 이제부터 서브넷레포를 만들고 창조하자. 규정은 레포안에 쓰이는 내용은 절대로 조선어 쓰지말고 영어만, 연구는 우리 로컬에 있는 홀더들에 저장하면서 조선어로 해도 괜찮다. 시작버젼이고 이제부터 계속 업데이트 해야하므로 버젼관리깨끗하게 하면서. https://github.com/tianyihe12241993-afk/37-web.git 여기에는 서브넷관련 대시보드를넣자. 로컬구조 확실하게 똑바로 잡고 헛갈리거나 연구결과들 읾지않게 바로 하자. 우선 기트허브에 키부터 붙이자."
 LAYOUT (map: /home/dev/work/37/README_LOCAL.md): /home/dev/work/37/{37 (public, ENGLISH ONLY), 37-web (public, ENGLISH ONLY), research (this folder, local git, NO remote, Korean OK)}; old path /home/dev/work/jm-subnet-research = symlink here.

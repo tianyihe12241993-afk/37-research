@@ -10,3 +10,5 @@ tools/home_scan/
 .claude/
 __pycache__/
 *.pyc
+# keep Codex prompt files local
+.claude/
