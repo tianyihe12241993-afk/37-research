@@ -1,0 +1,12 @@
+# Local-only research history. Never pushed anywhere (no remote).
+# Large or third-party material stays on disk but out of git.
+data/benign/*
+!data/benign/MANIFEST.csv
+ref/
+tools/venv_*/
+tools/.uvcache/
+tools/out/scans/
+tools/home_scan/
+.claude/
+__pycache__/
+*.pyc

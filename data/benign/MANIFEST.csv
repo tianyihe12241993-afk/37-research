@@ -1,0 +1,23 @@
+source_dir,repo_url,commit_sha,commit_date_utc,category,license_spdx_github_api,license_note,stars_2026-12-01,skill_md_dirs,unique_skills,in_corpus,disk_mb
+ComposioHQ__awesome-claude-skills,https://github.com/ComposioHQ/awesome-claude-skills,be2a406907dbc61b73e6827ded415c96139d13a2,2026-07-24T13:18:01+05:30,community,,no repo LICENSE; README badge Apache-2.0; 4 copied Anthropic skills carry 'All rights reserved',80752,864,858,150,20.2
+K-Dense-AI__scientific-agent-skills,https://github.com/K-Dense-AI/scientific-agent-skills,4c84072e38c381581b8217a314211d24cc20a4d3,2026-11-30T09:18:38Z,community,MIT,MIT; repo renamed from claude-scientific-skills,59130,177,177,150,521.0
+NVIDIA__skills,https://github.com/NVIDIA/skills,b3d4dff4fb18e563b35a736b7b8638917f6e1975,2026-12-01T12:05:14+05:30,official,Apache-2.0,,4248,649,622,150,166.6
+alirezarezvani__claude-skills,https://github.com/alirezarezvani/claude-skills,b0f2dfc1c27038155a910f7bc045d68b6e583a93,2026-11-30T06:14:50+01:00,community,MIT,,30735,501,473,150,70.2
+anthropics__claude-plugins-official,https://github.com/anthropics/claude-plugins-official,d9e78ca5fbf5333a08959c6a0f0ae8cdda83c938,2026-11-30T17:16:56-08:00,official,Apache-2.0,,48836,62,60,60,31.6
+anthropics__skills,https://github.com/anthropics/skills,e4bb5d960d87126ff3b3a8af1a104b7db67560ba,2026-11-16T09:22:47-05:00,official,,no repo LICENSE; per-skill LICENSE.txt (18 Apache-2.0),202976,20,20,20,16.8
+callstackincubator__agent-skills,https://github.com/callstackincubator/agent-skills,59e9d17446a248b21d86f078fcd0bd2d36db1ca4,2026-10-08T21:06:38+02:00,official,MIT,,1724,13,13,13,21.9
+cloudflare__skills,https://github.com/cloudflare/skills,ff191de7d903788eceaf516a514ae7d3b56b924a,2026-11-24T09:10:12-08:00,official,Apache-2.0,,3551,24,24,24,2.1
+expo__skills,https://github.com/expo/skills,7d742fe8982af529bcf0cb7dbeedf8d03c66cd3e,2026-11-30T22:58:17+01:00,official,MIT,,4272,26,26,26,8.9
+getsentry__skills,https://github.com/getsentry/skills,a582c51ee29d0f35e6ac321340796f77d43da733,2026-11-14T19:38:57Z,official,Apache-2.0,,1217,31,31,31,2.1
+github__awesome-copilot,https://github.com/github/awesome-copilot,c6c7ee0fccacd621aa968a4aa2a486caafe6e794,2026-12-01T11:24:37+11:00,official,MIT,,41722,487,487,150,264.9
+huggingface__skills,https://github.com/huggingface/skills,aafb3adfb80951cc90836cc6fd17bb345aa49eef,2026-11-26T15:52:29Z,official,Apache-2.0,,11439,20,20,20,2.6
+mattpocock__skills,https://github.com/mattpocock/skills,fe3b143d813e0d9f0b22531e4e4c5f239745d643,2026-11-30T22:42:01Z,community,MIT,,336677,40,40,40,2.3
+microsoft__skills,https://github.com/microsoft/skills,47eb3888eb42aef074fcb617931bf6e5934e45d9,2026-11-20T09:31:05-08:00,official,MIT,,3285,215,214,150,57.7
+obra__superpowers,https://github.com/obra/superpowers,22f0b463e7a5e579904dd6211a520321035526f7,2026-11-03T14:17:07-08:00,community,MIT,,331161,15,15,15,3.2
+openai__skills,https://github.com/openai/skills,49f948faa9258a0c61caceaf225e179651397431,2026-06-23T19:36:12-07:00,official,,"no repo LICENSE; per-skill LICENSE.txt (31 Apache-2.0, 4 Notion copyright, 1 MIT, others)",29248,44,44,44,8.8
+remotion-dev__skills,https://github.com/remotion-dev/skills,10b5cd071dbddba63e0cf14f651a0dea529eae53,2026-11-30T16:04:41+01:00,official,,no license stated (all rights reserved by default),8511,14,14,14,2.5
+supabase__agent-skills,https://github.com/supabase/agent-skills,c9be0e931b7930f7d02126d04774d904c381e7d7,2026-10-02T14:34:48+02:00,official,MIT,,3171,2,2,2,0.7
+trailofbits__skills,https://github.com/trailofbits/skills,149d7b21f4067765b82e67029730b42d228ef4b4,2026-11-12T12:48:47-05:00,official,CC-BY-SA-4.0,CC-BY-SA-4.0 (share-alike),8567,99,99,99,20.2
+vercel-labs__agent-skills,https://github.com/vercel-labs/agent-skills,5a37a6329fbad3666c3207392a6a7c0110e92efb,2026-11-20T11:19:46-08:00,official,,no LICENSE file; README says MIT,35268,9,9,9,9.6
+vercel-labs__skills,https://github.com/vercel-labs/skills,6de9f49a6025650df82d05dabae7a0a5c3f254ad,2026-12-01T17:02:03+09:00,official,MIT,,41540,5,4,4,3.4
+wshobson__agents,https://github.com/wshobson/agents,c96b5f6552dba32e4492307493ee613581430715,2026-11-24T09:32:25-05:00,community,MIT,,43098,185,185,150,17.1

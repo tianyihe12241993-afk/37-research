@@ -1,0 +1,7 @@
+W3 (data+baseline worker) resume note, written 2026-12-01T09:38:23Z
+Running: background chain 'run_scans.py cisco 8 && run_scans.py skillspector 8' -> out/scans/<tool>/, log out/run_scans.log
+Done: 22 repos cloned (data/benign, MANIFEST.csv), corpus index skills_all.jsonl (1471 in corpus, 3437 unique),
+      features out/skill_features.jsonl + out/stats.txt, scans skillshield/skillfrisk/skillguardcli complete.
+Next: wait cisco+skillspector, python3 -I analyze_scans.py, hand-check 30 (sample_flags.py <tool> N), write notes/K_data_baseline_20261201.md
+2026-12-01T09:47:44Z: cisco done (7.5% gate). skillspector restarted at 4 parallel (load ~20), bg; report draft at notes/K_data_baseline_20261201.md has SECTION_4_PLACEHOLDER to fill
+2026-12-01T10:09:09Z: ALL DONE; report written

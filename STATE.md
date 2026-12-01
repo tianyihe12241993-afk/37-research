@@ -1,0 +1,201 @@
+# J Mercury "miners run live deployments" subnet idea — research state
+
+## COMPACT-SAFE RESUME 2026-12-01T10:12Z (context 65%)
+User latest words (verbatim): 1) "좋아.아이디어는 동의해. 그런데 중요한건 이제부터 마이너,밸리데이터 설계, 실지 자료들, 우리가 해결하고있는 실지 문제들, 이런것들 정확히 수집해서 분석해서 정확한 방향을 잡는거야. 스킬들 오동원에서 필요한자료들 적재하고 깊이 연구진행하라." 2) "우리한테 있는 클로드 스킬리용해서 자료조사 하라는거였다." 3) "우리한테 그리고 코덱스 있으니까 같이 리뷰ㅜ하라고 하던가 조사 같이하라고 하라.그리고 정확히 하는지 첵크하라."
+RUNNING: nothing.
+DONE: reports/에이전트 스킬 보안 문헌과 시장.md (deep-research + 2 correction rounds); DESIGN_KO.md; notes/K (W3: 1,471 benign, 5 scanners FP 3.3–26.6%, any 38.4%), N (corrections 1–21), O (Codex review).
+DECISIONS TAKEN (mine, in DESIGN): threshold on RANDOM benign stratum; hard-neg FPR separate penalty; differentiator = hidden/fresh/refreshed test set; malicious items self-written inert; public malicious datasets reference-only (licenses).
+OPEN (user, DESIGN §7): 1 model for miners (rec: validator-hosted fixed open ~8B + token cap); 2 download ClawHub real data (has malicious; rec: allow, quarantine, never execute); 3 winner-code publish timing (rec: after dethroned); 4 paid baselines need OK.
+NEXT: final Korean answer delivered 10:12Z; on user word -> free prototype (planted generator v0 3 families x 50 minimal pairs, scorer v0, run 5 free scanners).
+
+## COMPACT-SAFE RESUME 2026-12-01T09:55Z
+User words (verbatim): see 09:35Z block below (3 messages: design/data/real problem deep research; use OUR Claude skills; use Codex too and CHECK accuracy).
+DONE: deep-research report reports/에이전트 스킬 보안 문헌과 시장.md (VT-retired fixes applied by me); spot-checks (signals dataset, 2601.10338) PASS/fixed;
+  DESIGN_KO.md draft (§7 = 4 user decisions). SKILL_SCANNER_DETAIL_KO.md wording fixed.
+RUNNING: Codex review task-mx4it17b-jvs8ri -> waiter b12lfc9qh -> notes/O_codex_review_20261201.md; W3 opus-worker aa6ab3e9a0f6c0e64 (SkillSpector scan) -> notes/K §4.
+NEXT: read O_codex_review -> fix report + DESIGN -> Codex-vs-Claude table -> patch W3 §4 numbers into DESIGN §1 -> Korean answer (short, sources list).
+
+## COMPACT-SAFE RESUME 2026-12-01T09:35Z (context 60%)
+Latest user words (verbatim, in order):
+ 1) "좋아.아이디어는 동의해. 그런데 중요한건 이제부터 마이너,밸리데이터 설계, 실지 자료들, 우리가 해결하고있는 실지 문제들, 이런것들 정확히 수집해서 분석해서 정확한 방향을 잡는거야. 스킬들 오동원에서 필요한자료들 적재하고 깊이 연구진행하라."
+ 2) "우리한테 있는 클로드 스킬리용해서 자료조사 하라는거였다."
+ 3) "우리한테 그리고 코덱스 있으니까 같이 리뷰ㅜ하라고 하던가 조사 같이하라고 하라.그리고 정확히 하는지 첵크하라."
+RUNNING (all write into this workspace):
+ - deep-research skill (I am coordinator; must NOT read researcher.md/report-writer.md, must not research/write myself during it):
+   ALL 5 researchers DONE (incidents: Snyk numbers confirmed; Zenity skills.sh typosquat 1.7M installs 07-11..08-02 found by RUNNING skills; no victim/$ counts anywhere). Report writer launched ~09:5xZ. -> research_notes/에이전트 스킬 보안 문헌과 시장/
+   DONE: datasets_taxonomy.md; detection_evasion.md (09:36Z: held-out collapse F1 .93->.665; LLM modes 26-55% benign FP; adaptive evasion beats all; score = recall@FPR<=1% + per-category floor; >=1,500 benign).
+   defenses_platforms.md DONE: ClawHub ClawScan aggregates VT+SkillSpector+Tencent AIG (GPT-5.5 verdict); skills.sh audits by Gen/Socket/Snyk (capability labels, disagree); no one runs dynamic sandbox; integration slots = ClawHub scanner inputs, skills.sh partner auditor, JFrog/Cloudsmith registries.
+   vendors_buyers_pain.md DONE (SOBERING): scanners mostly FREE (SkillSpector 28.4k stars, Cisco, Snyk agent-scan); Anthropic scans in Enterprise free;
+   NO one pays for standalone skill scanning (money only inside suites); frontier LLM 81% vs best static 32% (small skillscan.sh bench);
+   Trail of Bits: scanning can't reliably detect. Ecosystem 1M skills/280M installs (Anthropic, Oct 2026). Possible edge = adversarial loop dataset + consensus verdict. Skill path: /home/dev/.claude/skills/synced/432b12bb-a5dd-4a60-8d8e-366e7ff90fe5_bcf72ede-2abd-4f07-ad73-d53617d230cc/deep-research
+   After all 4 land: (optional one extra round) then spawn ONE general-purpose report writer (format in skill step 6) ->
+   reports/에이전트 스킬 보안 문헌과 시장.md ; question = skill-malware literature+datasets+detection+incidents+defenses+vendors/buyers/gap
+   for designing a Bittensor skill-scanner subnet; earlier research: none. Then deliver 3-5 sentence summary.
+ - W3 opus-worker (data+baseline) -> notes/K_data_baseline_20261201.md + data/benign/ + tools/
+ - Codex task-mx4hy5za-jyb237 (independent co-research + 13 claim checks); bg waiter bmyjr66nx notifies on finish;
+   read with: node $(ls -d /home/dev/.claude/plugins/cache/openai-codex/codex/*/scripts/codex-companion.mjs|sort -V|tail -1) result task-mx4hy5za-jyb237
+09:42Z CODEX co-research DONE -> notes/M_codex_coresearch_20261201.md (11/13 confirmed). Disagreement resolved by me:
+  ClawHub RETIRED VirusTotal in v0.26.0 (2026-11-12) -> Claude defenses note outdated. Log: notes/N_corrections_20261201.md.
+DONE+CHECKED: W4 notes/L_design_refs_20261201.md (lock math verified).
+THEN: Codex adversarial accuracy review of report+notes (read-only task, user asked), my own spot-checks, Codex-vs-Claude
+  disagreement table, then DESIGN_KO.md (miner/validator design, data plan, real problem, direction) + Korean answer.
+Constraints: Korean replies, short; no paid/LLM API by us; no curl/wget; no malicious downloads; shared box.
+
+## RESUME 2026-12-01T09:25Z — SKILL-SCANNER DEEP RESEARCH (user agreed the idea)
+User verbatim: "좋아.아이디어는 동의해. 그런데 중요한건 이제부터 마이너,밸리데이터 설계, 실지 자료들, 우리가 해결하고있는 실지 문제들,
+이런것들 정확히 수집해서 분석해서 정확한 방향을 잡는거야. 스킬들 오동원에서 필요한자료들 적재하고 깊이 연구진행하라."
+('오동원' read as: gather from skill sources, all tools mobilised.)
+Launched 4 opus-workers (background):
+- W1 literature -> notes/I_literature_20261201.md (all 2026 skill-malware papers: datasets, taxonomy, base rates, metrics, evasion)
+- W2 problem+market -> notes/J_problem_market_20261201.md (incidents, marketplace defenses, vendors, buyers, pricing, gaps)
+- W3 data+baseline -> notes/K_data_baseline_20261201.md + data/benign/ (benign corpus <=5GB, stats, free static scanners FP run; NO malicious downloads, NO LLM)
+- W4 subnet design refs -> notes/L_design_refs_20261201.md (ORO/Ridges/Bitsec/RedTeam/Hone/sundae_bar/Bitts mechanics + lessons)
+09:29Z USER CORRECTION: '오동원' = "use OUR Claude skills for the research". STOPPED W1+W2 (no partial files).
+  Ran skill anthropic-skills:deep-research: 5 researchers -> research_notes/에이전트 스킬 보안 문헌과 시장/
+  (datasets_taxonomy, detection_evasion, incidents, defenses_platforms, vendors_buyers_pain); then report writer ->
+  reports/에이전트 스킬 보안 문헌과 시장.md. W3 (data+baseline) and W4 (design refs) keep running.
+09:30Z USER: "codex too — review or research together, and CHECK it is accurate" (explicit ask => Codex OK for this research;
+  standing rule otherwise: no unasked red team). Codex task-mx4hy5za-jyb237 (read-only, config default gpt-6.2-sol xhigh) =
+  independent co-research + verify 13 claims (prompt .claude/tmp/codex-research-prompt.txt). Get: node <companion> result <id>.
+  AFTER Claude notes+report land: (1) Codex adversarial accuracy review of notes/report, (2) my own spot-check of key numbers,
+  (3) compare Codex vs Claude, list disagreements.
+09:35Z W4 DONE -> notes/L_design_refs_20261201.md (7 subnets + 15 lessons + owner economics). Spot-check by me: lock formula
+  2*last - last*t/14400 reproduces chain burn_cost 213.64 exactly; next slot ~164.2; floor tau1 ~12-04 12Z if nobody registers
+  (inference); owner cut 18.0%. Accepted. NOTES-tagged claims (our notes) not re-checked by worker.
+09:35Z R1 datasets_taxonomy DONE: real malicious 0.1-0.6% (157/98,380; 400/150,108; 206/67,453 ClawHub 2026-05-31 GPT-labelled);
+  fake-prerequisite dropper = 86% of real samples; PI-only rare 1.7-10%; scanners flag 24-67% benign; SkillSpector flags 32.7% of
+  ClawHub-'clean'. Best benign pool: HF OpenClaw/clawhub-security-signals (MIT, 67,453). License traps: SkillTrustBench NC,
+  MalSkillBench academic-only. TO SPOT-CHECK: clawhub-security-signals exists+MIT; 32.7% figure.
+NEXT (main): after all land -> check, then write DESIGN_KO.md (miner/validator design, data plan, real problem, direction) and answer in Korean.
+Rules for workers: no paid/LLM calls, no curl/wget, untrusted downloads never executed, no malicious samples, shared box.
+
+## RESUME 2026-12-01T08:42Z — user (verbatim): "크립토에이젼트는 정확히 어띠에 쓸수 있는가? 그런 서브넷들 현재 있지 않나? 그리고 한가지 아이디어가 있는데 클로드나 우프에이아잉를 비릇한 것들의 스킬묶음이 인기가 아닌가? 그것을 개발하는 경쟁 붙이는건 어떤지 그런식으로여러가지방법으로 생각해보라"
+- = (1) concrete uses of crypto agents + do such subnets exist already; (2) user idea: competition to build SKILL bundles
+  (Claude/OpenAI skills); think of more ideas "in that style" from many angles.
+- Context guard hit 64% -> this note. Running: nothing. Files so far: VERDICT_KO, IDEAS_KO, IDEA1_DETAIL_KO, DEPLOY_KO,
+  IDEAS2_KO (A QA tester rec, B crypto safety), notes E/F/G/H.
+- Known: F map says 121 sundae_bar = "enterprise skill bundles" 0.0 TAO/day MB 1.00 -> check before answering.
+- FOUND: SN121 sundae_bar already = SKILL.md competition (enterprise briefs; skill_use 30 + scenario 30 + LLM rubric 30 + novelty 10;
+  #1 50%; 100% burn between challenges; 0.0 TAO/day rank 127). Crypto-agent subnets: 39 Kokoah TEE agent track, 79 MVTRX, 89 InfiniteQuant,
+  41 Almanac agent track; signals: 8 Vanta 180.6, 7 Tensorader, 50 Synth.
+- 08:43Z WROTE IDEAS3_KO.md + answered: crypto agents = trading/yield (crowded, revenue unverified) -> B down;
+  skill-bundle idea exists as SN121 sundae_bar (0 TAO/day, LLM judge 30%); RECOMMEND 'skill security scanner' (real benign
+  skills + planted malicious; precision/recall; Snyk 36.8% flawed / 76 malicious) then merge w/ uplift-verified skill track.
+  Ranking: 1 skill scanner, 2 QA tester, 3 uplift skills, 4 crypto safety. Running: nothing.
+- 08:56Z user asked: are skills ours or real? -> wrote SKILL_SCANNER_DETAIL_KO.md: real public benign (200) + hard-benign (40)
+  + our canary-malicious (60, ClawHavoc prerequisites / code exfil / hidden injection / delayed / typosquat; fake keys + fake server;
+  ground truth by real agent run). Baseline = NVIDIA SkillSpector (free). NEXT free test: 50 benign + 10 canary vs SkillSpector/skillguard
+  (if all caught -> drop idea). Not started; needs user word.
+- 09:04Z user: 'fakes are easy to catch?' -> half right; hard part = false positives at 0.16% base rate (MaliciousSkillBench 62.4% FP,
+  Cisco 40/60 FP) + hidden payloads (SkillCloak >90% bypass of 8 scanners). Appended section 7 to SKILL_SCANNER_DETAIL_KO.md.
+  Revised free test: 500 real benign + 10 canary (half hidden) vs SkillSpector. Not started.
+- 09:17Z user: 'concept good; no such subnet on Bittensor?' -> CONFIRMED none: 12-01 SubnetIdentitiesV3 (126 of 132) keyword grep
+  + web search. Nearest: 60 Bitsec code exploits 0.1, 61 RedTeam sec programming 9.4 (fast-follow risk: Innerworks adds challenges,
+  already LLM-reviews PROMPT_INJECTION), 23 Trishool jailbreak 0.0, 121 sundae_bar builds skills 0.0. Off-chain: TITAN, Talos (hackathon/testnet).
+- (done) few targeted searches (skills popularity + malicious skills; crypto agent uses + non-Bittensor players),
+  write IDEAS3_KO.md, answer in Korean.
+
+## RESUME 2026-12-01T08:4xZ — user: "딱히 업무에이젼트가 아니여도 되는데... 다름 방향은 없겠나? 내가 업부,회계에 대해서 아직 잘몰라서 그래. 과제를 잘 리해하지 못하겠다. 실례로 마이너들을 위한 전체 회사 가상회사를 어떻게 꾸리고 등등..어떻게 실지 회사에 빗스하렉 꾸리겠는지.. 마케팅은 어떻게 하겠는지 듣등.."
+- New criterion from user: team must UNDERSTAND the domain + world must be buildable.
+- WROTE IDEAS2_KO.md. Principle: copy the real thing + plant traps (don't invent whole worlds).
+  A = AI QA tester (real open-source web apps + injected bugs / reverted historical fix commits; score = replay repro
+  steps: bug shows on buggy build, not on clean). Empty on chain (identity grep). Market: Momentic $15M A etc.
+  B = crypto agent safety (mainnet fork + scam tokens/phishing approvals/prompt injection; score = balances).
+  Recommend A first, B second. Free next step: 1 app + 10 bugs + replay scorer, human-validated.
+- Running: nothing.
+
+## RESUME 2026-12-01T08:0xZ — user: "기업 업무 도와주는 에이젼트를 만들었다고 하자.. 실지로 그걸 회사에 쓰는게 목적이겠지? 그럼 에이젼트를 회사에 어떻게 맞추어서 넣겠는가? 회사팀과 결정하ㅣ야 하나? 이에 대해 연구하라."
+- opus-worker launched (background) -> notes/H_agent_deployment_20261201.md: vendor playbooks (Sierra ADLC, Decagon AOP,
+  Fin, FDE model, Agentforce/Copilot), accounting onboarding + QBO/Xero/NetSuite integration + AICPA/7216/liability,
+  pilot failure reasons (MIT NANDA, Gartner), how Bittensor agent subnets ship to customers.
+- My design thread (main): make "company profile" (policies, CoA, approval limits, past books) an INPUT of every
+  subnet task so the winning agent is configurable by design; deployment = build that profile for a real company.
+- 08:2xZ H landed (spot-checked MS BC Payables Agent = drafts only, never posts). WROTE DEPLOY_KO.md: yes decide with
+  company team (5-6 decisions: first workflow, approval limits, access, exception owner, stage gates, profile gaps);
+  3 layers connect / company profile / trust ladder (history replay -> shadow -> draft+approve -> low-risk auto);
+  subnet design feedback: profile as task input, confidence+evidence scoring, correction events, risky-action tests.
+  WATCH: ORO README "teach AI to run safe and profitable autonomous businesses", SMB Bench, YC F26 -> possible overlap.
+
+## RESUME 2026-12-01T07:5xZ — user: "1번에 대해서 좀더 구체적으로 설명해보라. 실지로 그런게 유용하겠는지... 그리고 교육과 관련한 에이젼트는 어떤지? 그것도 생각해보라. 회계,재무업무에서 가짜회사라고 했는데 어떤 과제를 실지로 제출한다는건지?"
+- WROTE IDEA1_DETAIL_KO.md: miners submit AGENT CODE (not answers); concrete Maple Street Bakery task w/ 7 planted traps.
+- CORRECTION told to user: "sell via JM SMB channel" is weak — QuickBooks/Xero already ship categorization/reconciliation
+  agents; real product = exception handling for bookkeeping firms + independent benchmark (none found) + RL envs for labs.
+- Education: story 5 but scoring weak (LLM student sims sycophantic, ETH 2026-05), RCT effects mixed (Khanmigo ~0.14 SD,
+  Ghana -0.04), buyers weak -> 14 vs #1 22; best edu variant = teacher tools (calibrated practice generator / grading).
+- Running: nothing.
+
+## RESUME 2026-12-01T07:02Z — user: "비안도 아직 약한거같애. 우선 최근 서브넷들 조사들좀 해보고 실지로 슬만한 가치가 있는 아이디어좀 내놓아보라. 나는 오로같은 에이젼트를 생각하댔는데.. 오로는 단순히 쇼핑만이지만 그보다 좀더 다른분야의 에이젼트를 여러가지 각도에서 생각해볼수도 있고..모델트레이닝이나 다른것도.."
+- = B (SMB front desk) still weak. Research recent subnets, then propose genuinely valuable ideas: ORO-like agents in
+  other domains, from many angles; model training or other also OK.
+- 3 opus-workers launched 07:01Z (background): E recent subnets -> notes/E_recent_subnets_20261201.md;
+  F competition map (taken vs EMPTY domains, failure lessons) -> notes/F_competition_map_20261201.md;
+  G outside paid demand + verifiable benchmarks -> notes/G_agent_demand_20261201.md.
+- 07:3xZ all 3 landed. Spot-check: identity keyword grep confirms EMPTY customer support / spreadsheets / legal / medical.
+- WROTE IDEAS_KO.md: 7 ideas scored; RECOMMEND #1 "AI back-office (accounting/finance ops) agent" ORO-style
+  (fake company per round, final-ledger deterministic scoring, no user sim); revenue: SMB service via JM channel +
+  sell worlds as RL envs to labs (Epoch: enterprise workflows = growth). #2 RL-env forge as later track.
+- NEXT (on user word): world generator v0 + 20 tasks + scorer (free). Baseline agent run = paid, needs user word.
+- (old) NEXT: when all 3 land, spot-check, then write IDEAS_KO.md (ideas scored on: hard problem / cheap fair scoring /
+  buyer-or-story / empty on chain / our edge) and answer the user in Korean.
+
+## RESUME 2026-12-01T06:43Z — user: "그런거 생성은 그런데 기본은 이 서브넷아이디어가 실지료 좋은가 하는거다. 써브넷하나창조하려고 연구중인데 그리 종은생각이 안떠올라서 ㅡㄱ래.."
+- = core question: is the J Mercury subnet idea actually GOOD? (they are researching to create a subnet; no good idea yet)
+- My verdict (answered): good business, mediocre subnet as-is (intelligence not the bottleneck; weak staker narrative;
+  revenue << emissions: rank~30 = 33 tau/day ~$6.1k/day at $185.57 vs 50 clients x $300 = $15k/mo). Criteria table; options:
+  A keep JM as business, no subnet yet; B JM -> "AI front desk" (inquiry/booking/quote agent, ORO-style sim callers);
+  C "agent environment factory" (RL gyms; competitor check needed); D keep mining. Offered deeper research on B + C.
+- Wrote VERDICT_KO.md. Free chain checks: business-service subnets all 0 tau/day (47,121,71,69,87); RL-env crowded
+  (120 Affine 181.6, 5 Hone 53.8, 11 TrajectoryRL 28.5, 81, 119); ORO 68.4 rank 15 (block 9,625,102, In+Excess).
+- Running: nothing. NEXT on user word: research ORO economics + outside AI-receptionist market (free).
+
+## RESUME 2026-12-01T06:24Z — user follow-up: tasks = company requirements? agent researches/downloads itself? feasible?
+## competitive vs ORO? what do we lack? multiple creative options
+- WROTE TASK_DESIGN_KO.md: two layers (fixed JM standard + UI kit = company requirements; task input = customer situation
+  in a FAKE local web, ORO-style: renamed tools per round, owner w/ question budget, mid-episode changes, traps, pass/fail).
+  Options: 1 local-web builder, 2 month-of-webmaster (core), 3 prospect hunter (sales), 4 builder vs auditor, 5 owner
+  interview, 6 production replay (always). Recommend 1+2 main track, 3 second, 6 from day one. Lacks: world generator
+  (biggest), owner sim, photo pool, kit API, sandbox+proxies, baseline agent, real calibration, inference budget, ops.
+- ORO facts used: research/r1119 rules + ENV_FACTS (race pass rates 0.06-0.48; r28 validator pair spread mean .02 max .21).
+- USER latest (verbatim, 12-01 ~06:15Z): "나도 경쟁은 에이젼트 같은게 좋다고 생각은했어. 그러니까 우리가 마이너들을 평가할때 주는  과제는 어떤거나? 회사의 요구가 되여야 하나? 실례로 배치는 어떻게 하고 안에 무엇을 놓고 무슨 기능있어야 하고 등등... 그럼 에이젼트는 그에맞게 자체로 빚는다? 그러니까 회사 웹싸이트를 빚어내는 에이젼트? 그럼 혼자서 필요한 자료들두 찾아봐야 하고 자료 다운로드도 해야하고 등등.. 맞나? 그러한 에이젼트빚는게 가능하나? 충분히 경쟁력이 있다고 생각하나? 실례로15번서브넷 오로도 쇼핑에이젼트 빚는다. 이렇게 생각했을 때  우리한테 부족한점은 뭐고 어떻게 해야 실지로 과제가 쓸만하고, 마이너들이 경쟁력있고., 평가가 공정하고 실지로 쓸모있는 제품이 될수 있겠는가? 좀 창조적으로 생각하면서 여러가지 안을 제시해보라."
+- Running: NOTHING (chain-refresh worker finished). No paid calls made. Files: REPORT2_KO.md, TASK_DESIGN_KO.md, notes/D_refresh_20261201.md.
+- NEXT: answer user in Korean; offer English team page.
+
+## RESUME 2026-12-01T06:10Z — user: "제이머큐리 서브넷 아이디어 다시 연구/다시 생각해보라"
+- Re-think written: REPORT2_KO.md (draft). Thesis: Build v1 saturates (M=1.0 easy, rank = LLM judge lottery, synthetic
+  outputs useless) -> "AI webmaster AGENT" competition: miners submit agent code, validator sandbox runs hidden tasks
+  (build / EDIT = core / diagnose / wire-up E2E with mock inbox+calendar), >=80% deterministic hidden tests, judge vs
+  fixed reference cached by hash; winner agent = company engine for prospect demos (sales) + care edits; no customer
+  data to miners. Comparable: SN26 Pocket, SN62 Ridges, SN15 ORO. Path: bench (free) -> internal agent for sales ->
+  testnet -> mainnet when revenue.
+- opus-worker running chain refresh -> notes/D_refresh_20261201.md (reg cost, new subnets, competitor scan, SN24).
+- 06:14Z D_refresh DONE (spot-checked: SubnetLimit 160, TotalNetworks 132, lock 213.38 tau): cap 128->160 on 11-23
+  (29 free, no pruning till full), lock falling 262->160->157->131, now 213 -> ~164 next slot 12-02 00:12Z; top-48 gate;
+  Pocket 53 tau/day at 15 d; no local-business competitor (closest SN47 Optia, 0 emission). REPORT2_KO.md 6.1 filled.
+- NEXT: answer user (Korean, short), offer an English team version/page in one line.
+
+## RESUME 2026-11-23T06:14Z
+- USER (verbatim, 06:1xZ): "사실은 제이커큐리는 내가 이전부터 우리팀과 서브넷으로 발전시키려던 내용이였다. 그래서 이머신에서 오래전부터 작업해왔고. 그런데 24서브넷에서 비슷한걸한다. 샌드복스에 ㅁ무엇을 넣는지는 모르겠지만 우리도 그런식으로 마이너들이 브이피에스를 창조해서 거기에 써브넷을 띄우면 그걸평가하는 방법으로 운영되는 써브넷을 새롭게 만들수 있다고 생각한다. 어떻게 생각하나? 깊이 좀 연구해보라. 물론중요한건 실지고객이고 현재 열심히 찾고있는중이다."
+- Reading: "써브넷을 띄우면" most likely = deploy the service/site (miners host + operate a live deployment, validators judge the live thing). Cover the variant "miners = hosting capacity" too. State the interpretation in the answer.
+- Existing: jmecury public repo /home/dev/work/jmecury (Build challenge = zip static site scored offline; Diagnose proposed); plan jm-local/docs/plan-v2 (jm-local READ ONLY). Do NOT commit research into the PUBLIC jmecury repo.
+- 3 opus-workers launched 06:13Z (notes -> notes/A_sn24.md, B_landscape.md, C_market.md): A SN24 internals/economics, B comparable subnets + subnet launch cost/rules, C market pricing (service vs hosting layer).
+- NEXT: read 3 notes critically -> write REPORT_KO.md (opinion + design sketch + risks + customer-first path) -> answer user in Korean.
+- 06:2xZ C_market DONE (notes/C_market.md): hosting ~$0-7/mo; sandboxes $0.05/vCPU-h (E2B >$100M ARR claim); DFY local $97-599/mo (agencies 1.5k+); decentralized hosting thin (Akash $253k Q1-26 lease rev, Fleek hosting shut 2026-01-31). Waiting A, B.
+- 06:3xZ A_sn24 DONE: single validator uid36 (owner, 29.5% emission ~19.9 tau/day to owner coldkey), all control plane centralized/private, workloads fixed, static free, sandbox price unpublished, weights flat/rotating (top1 ~1%, median 0.41 a/day). Waiting B.
+- 06:3xZ B_landscape DONE; REPORT_KO.md WRITTEN (verdict: live evaluation yes; miners-as-hosting no; artifact -> validator sandbox E2E; customers first; reg ~262-273 tau non-refundable, 128 full, 60d immunity, EMA-price emission). NEXT: answer user (Korean summary + path), offer page in one line.
+- 09:52Z REPORT DONE -> reports/에이전트 스킬 보안 문헌과 시장.md (52 KB). Fixed by me: 4 stale "ClawHub uses VirusTotal" lines (now: retired v0.26.0), SkillSpector pipeline role "unverified after v0.26.0", kappa 0.045–0.082. Backup of pre-fix copy in session scratchpad.
+  Spot-checks (web-fetch, PRIMARY paper/card): clawhub-security-signals MIT (card metadata; paper says inherited from ClawHub), 206/41,743/25,504 CONFIRMED, GPT-5.5 silver, human labels not released, splits incl eval_holdout, SkillSpector on 32.7% of clean CONFIRMED (summary-level), 52.8% >=1 scanner CONFIRMED. HF viewer ~66.2k rows vs paper 67,453 (minor).
+  2601.10338: 86.7/82.5 = VULNERABILITY patterns on 200-skill hand-labelled sample; 26.1% >=1 vuln; no confirmed-malicious count. SKILL_SCANNER_DETAIL_KO.md wording FIXED.
+- 09:51Z CODEX adversarial accuracy review RUNNING: task-mx4ioh35-wf9qh6 (prompt .claude/tmp/codex-review-prompt.txt) -> save to notes/O_codex_review_20261201.md when done.
+- W3 (aa6ab3e9a0f6c0e64) still running (SkillSpector scan).
+- NEXT: Codex review -> fix report -> W3 numbers -> DESIGN_KO.md -> Korean answer w/ sources.
+- 09:54Z DESIGN_KO.md DRAFT written (sections 0-9; decisions for user in §7: model, ClawHub download, code-publish timing, paid baseline). Patch §1/§4 with W3 final numbers and O_codex_review verdicts when they land.
+- 09:55Z Codex review #1 failed (sandbox could not read files). Relaunched with report INLINED: task-mx4it17b-jvs8ri (prompt .claude/tmp/codex-review-prompt2.txt); background waiter b12lfc9qh writes notes/O_codex_review_20261201.md.
+- 10:05Z Codex review DONE -> notes/O_codex_review_20261201.md (25 claims: many SCOPE/WRONG). I re-checked the design-changing ones by web-fetch -> N_corrections Round 2 items 6–21
+  (key: ClawHub = ClawScan final + SkillSpector/A.I.G evidence + .pyc reject [my round-1 "LLM only" overcorrected]; SkillScreen already has recall–FPR curves;
+  MalSkillBench 4,000 benign; repeat-run variability measured; tiny paid offers exist; AgenticSkills executes; skills.sh 5 partners, audit after 1st install).
+- 10:07Z DESIGN_KO.md patched: threshold on RANDOM benign stratum only, hard-neg FPR separate penalty; differentiator = hidden/fresh/refreshed test, not the metric; market/platform rows fixed.
+- 10:07Z opus-worker applying Round-2 corrections to the report (background; backup scratchpad/report_before_round2.md). Verify its edit list when done.
+- 10:09Z W3 DONE -> notes/K_data_baseline_20261201.md. I recomputed from tools/out/per_skill_verdicts.json: SS 12.8, Cisco 7.5, SkillShield 26.6, skillfrisk 17.3, skillguard-cli 3.3; any 38.4%; all five 16; SS-or-Cisco 16.2%. NVIDIA suppression files: 109 files / ~601 '- ' entries by my count (W3 said 645/125). Patched DESIGN §1.
+- 10:11Z REPORT round-2 corrections DONE by worker (edit list checked; 6 tables OK; VT never current). I fixed leftovers: victims "찾지 못했다", VT cell 82->81%, 25,504 = verdict category not a review queue, "no registry publishes own-gate error rates vs verified labels".
+- ALL DELIVERABLES READY: reports/에이전트 스킬 보안 문헌과 시장.md ; DESIGN_KO.md (§7 = 4 user decisions) ; notes/K (W3), N (corrections), O (Codex review).
+  NEXT on user word: answer §7 decisions -> build free prototype (planted generator v0 3 families x 50 minimal pairs, scorer v0, run 5 free scanners).

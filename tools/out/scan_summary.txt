@@ -1,0 +1,34 @@
+
+### skillspector  (n=1471, parsed=1471, crashes/unparsed=0)  gate: recommendation == DO NOT INSTALL (score>50)
+gate-flagged: 189/1471 = 12.8%   official 17.8% (n=816)  community 6.7% (n=655)
+max finding severity per skill: CRITICAL 1.2%, HIGH 28.6%, MEDIUM 22.3%, LOW 1.0%, INFO 0.0%, none 46.9%
+extra: {'SAFE': 948, 'coverage_complete': 495, 'coverage_complete_with_caveats': 707, 'CAUTION': 334, 'coverage_partial': 269, 'DO_NOT_INSTALL': 189}
+runtime/skill (wall, incl. process start, 8 parallel): median 3.92s  p90 8.49s  max 95.8s
+top rules (>=MEDIUM, % of skills): LP3:MCP Least Privilege 14.3%; EA2:Excessive Agency 13.9%; RP1:MCP Rug Pull 12.2%; AE1:analysis-evasion 10.8%; PE3:Privilege Escalation 10.1%; E1:Data Exfiltration 7.6%; AST4:Dangerous Code Execution 5.1%; PE2:Privilege Escalation 4.3%
+
+### cisco  (n=1471, parsed=1471, crashes/unparsed=0)  gate: is_safe == false
+gate-flagged: 110/1471 = 7.5%   official 9.6% (n=816)  community 4.9% (n=655)
+max finding severity per skill: CRITICAL 3.6%, HIGH 3.9%, MEDIUM 4.8%, LOW 3.0%, INFO 54.0%, none 30.8%
+runtime/skill (wall, incl. process start, 8 parallel): median 3.88s  p90 4.14s  max 10.4s
+top rules (>=MEDIUM, % of skills): BEHAVIOR_BASH_TAINT_FLOW 2.3%; DATA_EXFIL_NETWORK_REQUESTS 2.1%; TOOL_ABUSE_UNDECLARED_NETWORK 1.4%; MDBLOCK_PYTHON_EVAL_EXEC 1.2%; ALLOWED_TOOLS_NETWORK_USAGE 1.1%; MDBLOCK_PYTHON_SUBPROCESS 1.0%; MDBLOCK_PYTHON_HTTP_POST 1.0%; BEHAVIOR_CROSSFILE_ENV_VAR_EXFILTRATION 0.7%
+
+### skillshield  (n=1471, parsed=1471, crashes/unparsed=0)  gate: any HIGH/CRITICAL (= default --fail-on high)
+gate-flagged: 392/1471 = 26.6%   official 33.8% (n=816)  community 17.7% (n=655)
+max finding severity per skill: CRITICAL 14.6%, HIGH 12.0%, MEDIUM 1.0%, LOW 0.0%, INFO 0.0%, none 72.4%
+runtime/skill (wall, incl. process start, 8 parallel): median 0.29s  p90 0.50s  max 4.8s
+top rules (>=MEDIUM, % of skills): SG-008:Obfuscated Payload 11.8%; SG-002:Data Exfiltration 8.8%; SG-003:Privilege Escalation 5.8%; SG-005:Hardcoded Secret / Credential 4.7%; SG-012:Suspicious URL 3.3%; SG-010:Social Engineering 2.6%; SG-006:Rug Pull / Remote Code Execution 2.0%; SG-007:Scope Creep / Excessive Permissions 0.9%
+
+### skillfrisk  (n=1471, parsed=1471, crashes/unparsed=0)  gate: failed == true (high/critical; exit 2)
+gate-flagged: 255/1471 = 17.3%   official 21.7% (n=816)  community 11.9% (n=655)
+max finding severity per skill: CRITICAL 3.0%, HIGH 14.3%, MEDIUM 0.4%, LOW 0.0%, INFO 0.0%, none 82.3%
+runtime/skill (wall, incl. process start, 3 parallel): median 0.14s  p90 0.18s  max 0.6s
+top rules (>=MEDIUM, % of skills): SECRET_ACCESS 11.3%; DESTRUCTIVE_COMMAND 5.3%; OBFUSCATION 2.9%; SECRET_EXFIL 1.8%; REMOTE_CODE_EXEC 1.6%; PROMPT_INJECTION 0.7%; HIDDEN_UNICODE 0.5%; PY_DYNAMIC_EXEC 0.2%
+
+### skillguardcli  (n=1471, parsed=1471, crashes/unparsed=0)  gate: exitCode 1 (any HIGH, default threshold)
+gate-flagged: 49/1471 = 3.3%   official 3.4% (n=816)  community 3.2% (n=655)
+max finding severity per skill: CRITICAL 0.0%, HIGH 3.3%, MEDIUM 11.6%, LOW 0.0%, INFO 0.0%, none 85.1%
+runtime/skill (wall, incl. process start, 3 parallel): median 0.07s  p90 0.09s  max 0.4s
+top rules (>=MEDIUM, % of skills): sg07-filesystem-scope-mismatch 10.7%; sg07-network-scope-mismatch 5.5%; sg08-encoded-block-in-instructions 1.2%; sg06-env-credential-read-shell 1.1%; sg06-env-credential-read-python 1.0%; sg06-credential-network-send 0.8%; sg10-typosquat-suspected 0.7%; sg01-raw-socket-python 0.3%
+
+skills with all 5 tools parsed: 1471; flagged by >=1 tool's gate: 565 (38.4%); by all: 16
+number of tools gating a skill: [(0, 906), (1, 319), (2, 129), (3, 66), (4, 35), (5, 16)]
