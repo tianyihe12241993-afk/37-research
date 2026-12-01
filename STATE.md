@@ -1,5 +1,13 @@
 # J Mercury "miners run live deployments" subnet idea — research state
 
+## COMPACT-SAFE RESUME 2026-12-01T15:34Z (name = Winnow; A done; C running)
+User latest words (verbatim): "가보구 그래. 실례로 현재까지 공식연구결과나 그런데 없던가 그런 새로운거. 그리고 우리서브넷 이름부터 달아야돼겠다." + AskUserQuestion answer: name = "Winnow (추천)".
+=> B1 confirmed: "our own" = hard-to-copy assets, esp. NEW things not in official/published research so far (TODO B4 novelty check).
+=> SUBNET NAME = **Winnow** (candidates + conflict checks in notes/X_name_candidates_20261201.md). Public repos 37/37-web NOT renamed: ask separately (outward-facing). Rename "sn37" in research docs/deck at deck v2.
+DONE this block: notes/W_own_assets (B2-B3 draft), notes/X_name_candidates, notes/V_sn61_overlap_archetypes (worker, A1-A3), notes/Y_flow_alternatives (A4-A5: options 0 current / 1 live verdict feed + delayed truth / 2 miner-vs-miner arena / 3 measurement lab where miners supply items+labels; comparison table; cross-cutting leak: planted line = diff vs public original, so post-deadline base + network-off are load-bearing; candidate own asset "behaviour-verified labels" via honeypot agent sandbox, novelty unverified).
+RUNNING: opus-worker C1-C4 public benchmarks -> notes/U_public_benchmarks_20261201.md (no downloads, no curl/wget).
+NEXT: when U lands: check it, then B4 novelty check (per W/Y candidate + behaviour-verified labels: in published research?), C4 conclusion, then D idea draft v1 (design/IDEA_V1_KO.md + SVG workflow figures), E, F, G, deck v2 (rename to Winnow). Decide nothing; options 0-3 are for the user.
+
 ## COMPACT-SAFE RESUME 2026-12-01T15:21Z (new user direction: SN61 overlap, own content, benchmark research, draft v1)
 User latest words (verbatim): "피피티는 봤다. 아직은 결정하지 말고 우선 내가 생각나는것들부터 하자. 필요한것들은 투두리트트에 넣으라.
 1. 우선 너므 61번서브넷 레드팀 따라가는거 같다. 흐름이 똑같으면 안될거같애.
