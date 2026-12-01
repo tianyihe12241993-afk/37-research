@@ -4,7 +4,7 @@
 User latest words (verbatim): "https://github.com/tianyihe12241993-afk/37.git 이 기트하브에 이제부터 서브넷레포를 만들고 창조하자. 규정은 레포안에 쓰이는 내용은 절대로 조선어 쓰지말고 영어만, 연구는 우리 로컬에 있는 홀더들에 저장하면서 조선어로 해도 괜찮다. 시작버젼이고 이제부터 계속 업데이트 해야하므로 버젼관리깨끗하게 하면서. https://github.com/tianyihe12241993-afk/37-web.git 여기에는 서브넷관련 대시보드를넣자. 로컬구조 확실하게 똑바로 잡고 헛갈리거나 연구결과들 읾지않게 바로 하자. 우선 기트허브에 키부터 붙이자."
 LAYOUT (map: /home/dev/work/37/README_LOCAL.md): /home/dev/work/37/{37 (public, ENGLISH ONLY), 37-web (public, ENGLISH ONLY), research (this folder, local git, NO remote, Korean OK)}; old path /home/dev/work/jm-subnet-research = symlink here.
 KEYS: ~/.ssh/github_37 + github_37web, ssh aliases github-37 / github-37web. 2026-12-01T12:25Z: both `ssh -T` = Permission denied -> user must add each .pub as WRITE deploy key. Then push main + tag v0.1.0.
-RUNNING: opus-worker scaffolding both repos v0.1.0 locally (package placeholder sn37, MIT, Hangul guard hook+CI, docs from DESIGN_KO, scoring/metrics.py + tests, 37-web static dashboard w/ example data banner). No push.
+DONE 12:36Z: scaffold both repos v0.1.0 local (37: 11 commits, 119 tests pass, tag v0.1.0; 37-web: 7 commits, tag v0.1.0); Hangul check 0 hits incl. commit msgs; I reviewed metrics.py + docs (no secrets, semantics as spec). User saw 'invalid key' on GitHub -> resent keys without comment; waiting for user to add keys, then push both.
 NEXT: review worker output (English-only, no validator secrets, scoring semantics), then push after keys work. Still open: DESIGN §7 four decisions, then free prototype.
 
 ## COMPACT-SAFE RESUME 2026-12-01T10:12Z (context 65%)
