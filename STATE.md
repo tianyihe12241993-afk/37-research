@@ -1,5 +1,15 @@
 # J Mercury "miners run live deployments" subnet idea — research state
 
+## COMPACT-SAFE RESUME 2026-12-01T13:39Z
+User latest words: same as 12:52Z block below (bundle request + "마케팅이 잘되고, 과제가 실지로 쓸만하고 많아야 … 엑스타 페이스북").
+DONE 2026-12-01T13:39Z: report reports/스킬 검사 서브넷 타당성 연구.md reviewed by me (all 376 lines; consistent with corrections) + committed cf6ae27.
+SPEC: notes/R_bundle_outline_20261201.md = my per-chapter key messages + style rules for bundle/.
+RUNNING (opus-worker, background, launched ~13:40Z):
+  - R1 task_expansion -> research_notes/스킬 검사 서브넷 타당성 연구/task_expansion.md (adjacent artifact types: MCP, plugins, hooks, rule files, IDE ext, GPT apps, n8n; buyers; technique feeds; multi-mechanism)
+  - R2 marketing_playbook_deep -> same folder (X bot rules, security-brand growth cases, subnet launch on X, FB groups/ads, disclosure, benchmarks, first-90-days)
+  - W-A bundle/00,01,02,06 · W-B bundle/03,05,08 · W-C bundle/04,07 (+ tools/bundle_scoring_example.py using sn37 scorer)
+NEXT: when R1+R2 land -> worker writes bundle/09, 10, sources.md; I review all chapters; Codex adversarial review of bundle (inline content); fix; commit+push 37-research; update README_LOCAL (bundle 00-10); memory pointer; short Korean answer to user.
+
 ## COMPACT-SAFE RESUME 2026-12-01T12:52Z
 User latest words (verbatim): "이제부터는 구현에 앞서 실지 가능성연구, 과제 연구 실례로 무엇을 과제로 줄지 등등... 그리고 아무래도 사람들한테 우점에 대해서 설명해야할거고 이 서브넷읠 사명에대해서도 구체적으로 설명해야하고 등등...그런거 리써치묶음으로 만들어서 로컬에서 우선 연구 구체적으로 하자. 우선 처음부터 다시 시작하자. 즉 이 서브넷의 가능성, 왜 존재하며, 무엇을 연구, 왜 비텐소인가 등등. https://github.com/tianyihe12241993-afk/37-research.git연구내용은 비공개레포에 저장. 연구는 조선말로 해도 괜찮다. 실지로 후에 대시보드에도 연구내용 첨부등이 필요하기 때문에 이작업부터 해야하고 또 나도 팀,고객들등에게 설명해야한다. 그리고 서브넷 개발한다할때 흐름을 어떻게 잡아야 할지도 연구해서 달라."
 User follow-up (verbatim): "중요한건 서브넷이 오래 유지하자면 마케팅이 잘되고, 과제가 실지로 쓸만하고 많아야 한다. 이걸 어떻게 찾을지 연구 잘하라. 마케팅은 엑스타 페이스북에서 한다고 생각하고해보자."
