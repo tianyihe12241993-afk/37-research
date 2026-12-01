@@ -1,5 +1,11 @@
 # J Mercury "miners run live deployments" subnet idea — research state
 
+## COMPACT-SAFE RESUME 2026-12-01T14:07Z
+User latest words: unchanged (bundle request + marketing/task follow-up; see 12:52Z block).
+DONE: Codex review result saved notes/S_codex_bundle_review_20261201.md with my triage on top (40 findings; verified 1,2,3,15,18 true; 6 partly wrong; 14 unverified 403). README got "공개본 규칙". Shared fix rules .claude/tmp/fix_common.md (canonical wordings A–L).
+RUNNING (opus-worker bg, launched 14:07Z): fix W1 = 03/04/07/08; W2 = 00/01/02/05/06; W3 = 09/10. Each edits only its files, no commit.
+NEXT: review each worker diff (git diff bundle/) -> rebuild sources.md (python3 tools/build_sources.py bundle > bundle/sources.md) -> link check -> commit+push -> memory pointer -> short Korean answer.
+
 ## COMPACT-SAFE RESUME 2026-12-01T13:56Z
 User latest words: same as 13:49Z block (bundle request + marketing/task follow-up), verbatim below in 12:52Z block.
 DONE 13:56Z: bundle 00-10 + sources.md all written and reviewed by me; pushed a25d792 (09, 10, sources.md, tools/build_sources.py). 10 fixes by me: sample posts re-cut to X length (URL=23; 275/267/280), "0 real risks" -> "0 malicious" (K: 0 malicious / 10 benign-risky / 20 FA), post 2 renamed False Alarm (no recall data yet), 09<->10 linked. All relative links in bundle exist (0 missing). sources.md: 181 external links in 9 topic groups + 24 internal; regenerate: python3 tools/build_sources.py bundle > bundle/sources.md.
