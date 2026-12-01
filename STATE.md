@@ -1,5 +1,16 @@
 # J Mercury "miners run live deployments" subnet idea — research state
 
+## COMPACT-SAFE RESUME 2026-12-01T15:21Z (new user direction: SN61 overlap, own content, benchmark research, draft v1)
+User latest words (verbatim): "피피티는 봤다. 아직은 결정하지 말고 우선 내가 생각나는것들부터 하자. 필요한것들은 투두리트트에 넣으라.
+1. 우선 너므 61번서브넷 레드팀 따라가는거 같다. 흐름이 똑같으면 안될거같애.
+2. 아이디어말고도 우리만의 어떠한 다른 내용이 더 있어야한다.
+3. 특히 벤치마크연구가 중요하고 공개사례에서 찾을수 있는지를 확정정확히 하고 없으면 우리가 만들어야한다 . 그래야 밸리데이터들이 정확히 일할수 있다.
+4. 워크흘로 보여주는 그림이라든지 그런것도 만들고 좀 더 디테일하게 전체과정을 한번 다시 생각해보. 우선은 아이디어 초판이 완성되여야 하고 그다음에는 여러가지 리스크들과 가능성들 따져봐야 하고 필요한게 뭔지도 알아야한다. 서브넷등록공정 전 공정까지 우선 초판으로 마무리해야한다."
+=> Still RESEARCH STAGE; do NOT decide the deck's 8 items; no P0/implementation/public-repo changes.
+TODO list = 37-research/TODO.md (A SN61 overlap, B own content, C benchmark research, D idea draft v1 + workflow figures, E risks/possibilities, F needs, G pre-registration process draft). Order: A,B,C -> D -> E -> F -> G.
+PLAN: launch opus-worker research: (1) C1-C4 public benchmark/dataset + public incident cases per family, exact, no downloads of samples/payloads, no curl/wget -> notes/U_public_benchmarks_20261201.md; (2) A1-A3 SN61 flow + subnet mechanism archetypes from local workspaces -> notes/V_sn61_overlap_archetypes_20261201.md. Main session then writes A4-A5 options, B, D draft v1 (design/IDEA_V1_KO.md + SVG workflow figures), E, F, G, deck v2.
+Differentiation ideas (mine, not decided): two-sided red/blue (miners also supply sanitized evasive items; dual-use risk), live verdict feed with delayed ground truth + hidden canaries, benchmark-contribution track, customer traffic + indistinguishable audit items.
+
 ## COMPACT-SAFE RESUME 2026-12-01T15:13Z (deck DONE, saving to hub)
 User latest words (verbatim): "아직은 아니야. 우선 발표물같은게 필요해. 피피티부터 우선 만들어보자. 전체 서브넷흐름에 대해서 말이야. 그래야 리해하기 쉽고 또 토론도 하지. 아직 다른건 진행하지 말고 연구단계야. 이런 연구내용들은 다 리써치허브에 넣으라."
 => RESEARCH STAGE ONLY. Do NOT start P0, generators, runner, or public-repo changes.
