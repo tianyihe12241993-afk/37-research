@@ -1,5 +1,12 @@
 # J Mercury "miners run live deployments" subnet idea — research state
 
+## COMPACT-SAFE RESUME 2026-12-01T12:25Z
+User latest words (verbatim): "https://github.com/tianyihe12241993-afk/37.git 이 기트하브에 이제부터 서브넷레포를 만들고 창조하자. 규정은 레포안에 쓰이는 내용은 절대로 조선어 쓰지말고 영어만, 연구는 우리 로컬에 있는 홀더들에 저장하면서 조선어로 해도 괜찮다. 시작버젼이고 이제부터 계속 업데이트 해야하므로 버젼관리깨끗하게 하면서. https://github.com/tianyihe12241993-afk/37-web.git 여기에는 서브넷관련 대시보드를넣자. 로컬구조 확실하게 똑바로 잡고 헛갈리거나 연구결과들 읾지않게 바로 하자. 우선 기트허브에 키부터 붙이자."
+LAYOUT (map: /home/dev/work/37/README_LOCAL.md): /home/dev/work/37/{37 (public, ENGLISH ONLY), 37-web (public, ENGLISH ONLY), research (this folder, local git, NO remote, Korean OK)}; old path /home/dev/work/jm-subnet-research = symlink here.
+KEYS: ~/.ssh/github_37 + github_37web, ssh aliases github-37 / github-37web. 2026-12-01T12:25Z: both `ssh -T` = Permission denied -> user must add each .pub as WRITE deploy key. Then push main + tag v0.1.0.
+RUNNING: opus-worker scaffolding both repos v0.1.0 locally (package placeholder sn37, MIT, Hangul guard hook+CI, docs from DESIGN_KO, scoring/metrics.py + tests, 37-web static dashboard w/ example data banner). No push.
+NEXT: review worker output (English-only, no validator secrets, scoring semantics), then push after keys work. Still open: DESIGN §7 four decisions, then free prototype.
+
 ## COMPACT-SAFE RESUME 2026-12-01T10:12Z (context 65%)
 User latest words (verbatim): 1) "좋아.아이디어는 동의해. 그런데 중요한건 이제부터 마이너,밸리데이터 설계, 실지 자료들, 우리가 해결하고있는 실지 문제들, 이런것들 정확히 수집해서 분석해서 정확한 방향을 잡는거야. 스킬들 오동원에서 필요한자료들 적재하고 깊이 연구진행하라." 2) "우리한테 있는 클로드 스킬리용해서 자료조사 하라는거였다." 3) "우리한테 그리고 코덱스 있으니까 같이 리뷰ㅜ하라고 하던가 조사 같이하라고 하라.그리고 정확히 하는지 첵크하라."
 RUNNING: nothing.
