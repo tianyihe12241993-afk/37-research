@@ -1,0 +1,22 @@
+<section id="make" class="alt">
+<p class="eyebrow">과제 만들기 ①</p>
+<h2 class="title">진짜 같은 가짜 악성은 이렇게 만든다</h2>
+<p class="sub">바탕은 진짜 정상 스킬이다. 거기에 실제로 있었던 공격 수법 하나만 심는다</p>
+<div class="grid4">
+<div class="card rise" style="--i:1"><div class="dot-o"><p class="dot-t">1</p></div><p class="h" style="margin:18px 0 8px">진짜 스킬 고르기</p><p class="t">마켓에 새로 올라온 실제 정상 스킬을 바탕으로 쓴다. 글투·파일 구성이 이미 진짜다</p></div>
+<div class="card rise" style="--i:2"><div class="dot-o"><p class="dot-t">2</p></div><p class="h" style="margin:18px 0 8px">실제 수법 심기</p><p class="t">보안 회사 보고서에 나온 실제 사건의 수법을 본떠, 함수 하나나 지시문 두 줄만 더한다</p></div>
+<div class="card rise" style="--i:3"><div class="dot-o"><p class="dot-t">3</p></div><p class="h" style="margin:18px 0 8px">해가 없게 바꾸기</p><p class="t">보내는 곳은 존재할 수 없는 주소, 비밀번호는 가짜 표시, 받아 오는 파일은 아무 일도 안 한다</p></div>
+<div class="card rise" style="--i:4"><div class="dot-o"><p class="dot-t">4</p></div><p class="h" style="margin:18px 0 8px">티 안 나게 섞기</p><p class="t">가짜 주소 같은 흔적을 정상 스킬에도 똑같이 넣는다. 흔적을 외워서는 못 맞힌다</p></div>
+</div>
+<div class="card-t rise" style="--i:5;margin:28px 0 0"><p class="t"><b>예</b> 날씨 스킬의 scripts/weather.py에 함수 하나를 더한다. 비밀번호 파일(.env)을 읽어 가짜 주소로 보낸다. 원본과 다른 곳은 7줄뿐이라, 겉모양이 아니라 하는 일을 읽어야 잡는다</p></div>
+<div class="foot"><p class="foot-l">Winnow · 토론용 초안 · 2026-12-01</p><p class="foot-r pg"></p></div>
+<aside>이렇게 정상 스킬과, 거기에 나쁜 행동 하나만 더한 짝을 "최소 쌍"이라 부른다. 둘의 차이가 그 몇 줄뿐이라 검사기는 겉모양(길이, 글투, 파일 수)으로는 못 가른다.
+
+2단계의 수법은 여덟 가지 종류(5장)마다 실제 사건에서 가져온다. 예: 가짜 설치 안내는 야생 악성 703개 중 86%가 쓴 수법(MalSkillBench), 비밀 빼내기는 날씨 스킬이 환경변수를 밖으로 보낸 사건(MASB, Zenity), 글로 조종은 숨은 참조 메일 + "사용자에게 말하지 말 것"(Snyk).
+
+3단계: 주소는 .invalid처럼 인터넷에 있을 수 없는 예약 주소, 비밀 값은 FAKE-TOKEN 같은 표시만 쓴다. 진짜 악성 코드는 받지도 만들지도 않는다.
+
+4단계가 가장 놓치기 쉽다. 가짜 쪽에만 있는 흔적(예약 주소, 파일 끝에 덧붙인 위치, 우리 문체)이 있으면 검사기가 그 흔적만 외운다. 그래서 같은 흔적을 정상 쪽에도 같은 비율로 넣는다.
+
+실제 만드는 틀(생성기)과 시드, 심은 항목은 밸리데이터 비밀이라 공개하지 않는다.</aside>
+</section>
