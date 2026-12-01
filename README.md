@@ -16,6 +16,8 @@
 | `bundle/06-value.md` | 장점 설명: 레지스트리, 기업, 개발자, 마이너, 검증자, 스테이커별 + 예상 반론과 답 |
 | `bundle/07-dev-flow.md` | 서브넷 개발 흐름: 단계, 관문, 테스트넷→메인넷, 무엇을 먼저 만드나 |
 | `bundle/08-risks.md` | 위험과 미해결 문제 |
+| `bundle/09-task-supply.md` | 오래 가려면: 쓸모 있고 많은 과제를 어디서 계속 얻나 |
+| `bundle/10-marketing.md` | 마케팅: X와 페이스북 운영 계획 |
 | `bundle/sources.md` | 출처 목록 |
 
 ## 나머지 폴더
