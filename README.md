@@ -24,6 +24,7 @@
 
 | 경로 | 내용 |
 |---|---|
+| `exports/winnow-research-all-in-one.md` | **전체 묶음 한 파일**: 결론 요약 + 정정 사항 + 모든 연구 문서 + 통합 출처. 다시 만들기: `python3 tools/build_all_in_one.py . exports/front_KO.md exports/winnow-research-all-in-one.md` |
 | `STATE.md` | 작업 재개용 상태 (맨 위 블록부터) |
 | `design/` | 설계 v0 (`DESIGN_KO.md`), 검사기 상세 |
 | `reports/`, `research_notes/` | deep-research 보고서와 조사원 원본 노트 |
