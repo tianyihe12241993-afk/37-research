@@ -1,0 +1,30 @@
+<section id="skills" class="alt">
+<p class="eyebrow">어떤 에이전트의 스킬인가</p>
+<h2 class="title">스킬은 한 형식이고, 주요 에이전트가 거의 다 읽는다</h2>
+<div class="grid2">
+<div class="card-o rise" style="--i:1"><p class="k">형식의 주인 [확인]</p>
+<p class="item-t"><b>2025-10-16</b> Anthropic이 Claude에 처음 도입</p>
+<p class="item-t"><b>2025-12-18</b> 공개 표준으로 발표 (agentskills.io)</p>
+<p class="item-t"><b>2026-10-22</b> 리눅스재단 산하 AAIF에 기증</p>
+<p class="num-o" style="margin:16px 0 4px">46</p>
+<p class="t">표준 사이트의 공식 채택 목록. Anthropic 자체 집계로는 70개+ 플랫폼, 게시 100만 개</p></div>
+<div class="card-b rise" style="--i:2"><p class="kb">지원 에이전트와 시작 시점</p>
+<p class="item-t">· Claude 앱 · Claude Code · API — 2025-10</p>
+<p class="item-t">· OpenAI Codex · ChatGPT — 2025-12 무렵</p>
+<p class="item-t">· GitHub Copilot · VS Code — 2025-12-18</p>
+<p class="item-t">· Cursor — 2026-01-22 · Gemini CLI — 2026-01</p>
+<p class="item-t">· OpenClaw (ClawHub 레지스트리) — 처음부터</p>
+<p class="item-t">· Kiro(AWS) · Goose · OpenCode · Amp · Junie 등</p></div>
+</div>
+<div class="card-t rise" style="--i:3;margin:24px 0 0"><p class="tb"><b>그래서</b> 같은 스킬 폴더가 여러 에이전트에서 그대로 돈다. 시험지와 검사기 하나가 여러 에이전트·레지스트리를 덮는다</p></div>
+<div class="foot"><p class="foot-l">Winnow · 토론용 초안 · 2026-12-01</p><p class="foot-r pg"></p></div>
+<aside>질문에 대한 답: 특정 회사 것이 아니다. Anthropic이 만든 형식이지만 지금은 리눅스재단 프로젝트(AAIF)가 관리하는 공개 표준이고, Claude·GPT(Codex/ChatGPT)·Copilot·Cursor·Gemini CLI·OpenClaw 등이 모두 읽는다.
+
+이식성 근거: Copilot은 Claude 경로(.claude/skills)를 자동으로 읽는다(GitHub 변경기록 2025-12-18). Codex·Kiro·OpenClaw·Gemini CLI는 공통 경로 .agents/skills를 읽는다. Vercel: 스킬은 에이전트마다 다시 쓰지 않고 배포·설치된다. skills.sh 하나가 20개 에이전트에 설치한다.
+
+주의: 에이전트별 확장 필드가 있다(Claude allowed-tools, OpenClaw metadata.openclaw, Amp mcpServers, 플러그인 훅). 검사기는 공통 핵심과 확장 필드를 함께 읽어야 한다(추론).
+
+등급: 날짜·46개·기증은 원문 확인(12-01 재확인). 70개+·100만·2.8억은 Anthropic 자체 발표. Codex 시작 시점은 2025-12-12 Simon Willison 글로 추정. Windsurf는 공식 목록에 없고 문서가 Devin으로 옮겨져 상태 불분명. openai/skills 저장소는 폐기 표시, Plugins 저장소로 이동.
+
+근거: 37-research notes/AG §1–2.</aside>
+</section>

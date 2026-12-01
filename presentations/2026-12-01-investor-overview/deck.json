@@ -1,0 +1,21 @@
+{
+  "v": 5,
+  "createdOnFiles": {"v": 1, "at": "2026-12-01T17:17:59Z"},
+  "lists": "css",
+  "format": {"v": 1, "shared": ["project/deck.css"]},
+  "title": "Winnow 서브넷 구상 (투자자·개발자 토론용)",
+  "cover": "cover",
+  "order": ["cover", "answer", "skills", "problem", "gap", "idea", "how", "diff", "premises", "success", "strategy", "trust", "plan", "market", "money", "needs", "risks", "ask"],
+  "sections": {
+    "s1": {"description": "왜: 스킬이란 무엇이고 어떤 문제가 비어 있나", "start": "cover"},
+    "s2": {"description": "무엇을: Winnow 구상, 도는 방식, 다른 서브넷과 다른 점", "start": "idea"},
+    "s3": {"description": "될 조건: 전제, 성공 기준, 연구 먼저 전략", "start": "premises"},
+    "s4": {"description": "어떻게: 개발 순서, 알리기, 돈의 흐름", "start": "plan"},
+    "s5": {"description": "필요한 것, 위험, 토론할 질문", "start": "needs"}
+  },
+  "faces": {
+    "ibm-plex-sans-kr": {"family": "IBM Plex Sans KR", "href": "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap"},
+    "jetbrains-mono": {"family": "JetBrains Mono", "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap"}
+  },
+  "designSystems": []
+}
