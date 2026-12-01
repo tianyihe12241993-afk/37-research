@@ -1,5 +1,12 @@
 # J Mercury "miners run live deployments" subnet idea — research state
 
+## COMPACT-SAFE RESUME 2026-12-01T15:34Z (U landed; writing C4 + B4 novelty)
+User latest words (verbatim): "가보구 그래. 실례로 현재까지 공식연구결과나 그런데 없던가 그런 새로운거. 그리고 우리서브넷 이름부터 달아야돼겠다." + name answer "Winnow (추천)". Last reply to user (~15:33Z) gave options 0-3 table + asked: rename public repos 37/37-web now or after draft? (no answer yet).
+RUNNING: nothing (both workers done).
+U (worker, checked by me, NOT yet committed): notes/U_public_benchmarks_20261201.md. Answer: public data CANNOT be the hidden validator test (all public; registry APIs expose verdicts; no line spans in any malicious-skill detection set, MalSkillBench withheld _evidence.json; F4-F8 1-2 wild cases; wild samples carry live payloads). Usable as (a) generator seeds/technique catalogue, (b) public miner dev set (MaliciousSkillBench source confound: macro-F1 0.932 random -> 0.665 source-disjoint). Wild skill cases per family: F1 3, F2 6, F3 6, F4 2, F5 1, F6a 0 (3 non-skill), F6b 0 standalone, F7 1, F8 1.
+B4 novelty searches (~15:34Z, mine): minimal pairs NOT new -> SkillsMetric 2608.08468 (199 payloads injected into real benign hosts at varying positions), LatentTriad 2611.05088 (2,915 source-matched malicious-benign pairs); behaviour-verified labels NOT new -> MalSkillBench runtime-verified (Docker/strace), SkillSentry 2608.03485 honey worlds, SkillHarm/AgentTrap deterministic judges => CORRECT Y §3 + tell user. NOT FOUND: line-level evidence ground truth for scanners; continuously refreshed HIDDEN scanner benchmark (Claw-Eval-Live refreshes quarterly but for agent tasks; SkillTrustBench leaderboard static); longitudinal scanner measurement (2606.18198 only iterates attacks vs scanner feedback).
+NEXT: write notes/Z_c4_novelty_20261201.md (C4 conclusion + build-method draft + B4 table), fix Y §3, tick TODO C1-C4/B4, commit U+Z+Y, reply user (Korean, short, correction stated plainly), then D idea draft v1 + SVG workflow figures.
+
 ## COMPACT-SAFE RESUME 2026-12-01T15:34Z (name = Winnow; A done; C running)
 User latest words (verbatim): "가보구 그래. 실례로 현재까지 공식연구결과나 그런데 없던가 그런 새로운거. 그리고 우리서브넷 이름부터 달아야돼겠다." + AskUserQuestion answer: name = "Winnow (추천)".
 => B1 confirmed: "our own" = hard-to-copy assets, esp. NEW things not in official/published research so far (TODO B4 novelty check).
