@@ -1,0 +1,25 @@
+<section id="agents">
+<p class="eyebrow">어느 에이전트의 스킬인가</p>
+<h2 class="title">형식은 하나, 진열대는 여러 개</h2>
+<div class="grid2">
+<div class="card-o rise" style="--i:1"><p class="k">Claude 스킬, OpenAI 스킬이 따로 있어 보이는 이유</p>
+<p class="item-t">· 회사마다 스킬을 모아 두는 곳이 다르다 (Anthropic 저장소, OpenAI 플러그인 저장소, ClawHub, skills.sh)</p>
+<p class="item-t">· 설치 폴더 이름이 다르다 (.claude/skills, .agents/skills)</p>
+<p class="item-t">· 회사마다 덧붙이는 설정 칸이 조금 있다</p>
+<p class="item-t"><b>· 그러나 SKILL.md 형식은 같은 공개 표준이다.</b> Claude와 OpenAI 문서 둘 다 그렇게 쓴다 [확인]</p></div>
+<div class="card-b rise" style="--i:2"><p class="kb">같은 형식을 읽는 에이전트</p>
+<p class="item-t">Claude · ChatGPT·Codex · GitHub Copilot · Cursor · Gemini CLI · OpenClaw · Kiro · Goose …</p>
+<p class="num" style="margin:16px 0 4px">46개</p>
+<p class="t">스킬 표준 공식 사이트에 "지원한다"고 이름이 올라간 에이전트 프로그램 수 [확인]</p>
+<p class="t" style="margin:16px 0 0">표준은 Anthropic이 만들었고, 2026-10에 리눅스재단 쪽 단체로 넘겼다 [확인]</p></div>
+</div>
+<div class="card-t rise" style="--i:3;margin:28px 0 0"><p class="tb"><b>그래서</b> 검사기 하나로 모든 에이전트의 스킬을 검사할 수 있다. 회사마다 덧붙인 칸만 함께 읽으면 된다</p></div>
+<div class="foot"><p class="foot-l">Winnow · 토론용 초안 · 2026-12-01</p><p class="foot-r pg"></p></div>
+<aside>원문 확인(12-01): Claude Code 문서 "Claude Code skills follow the Agent Skills open standard". OpenAI 문서 "Skills build on the open agent skills standard". GitHub Copilot은 Claude 폴더(.claude/skills)를 그대로 읽는다.
+
+차이: Claude Code는 설정 칸을 더 쓴다(예: 어느 모델로 돌릴지, 훅). OpenAI는 선택 파일 agents/openai.yaml(화면 표시·도구 의존)을 더 쓴다. 다른 에이전트는 모르는 칸을 무시한다.
+
+OpenAI의 openai/skills 저장소는 지금 "폐기" 표시이고 OpenAI 플러그인 저장소로 옮겨 갔다.
+
+46개는 agentskills.io의 공식 목록 파일을 센 값이다. Anthropic은 자체 발표에서 "70개 이상 플랫폼"이라고 한다. 세는 방식이 다르다.</aside>
+</section>

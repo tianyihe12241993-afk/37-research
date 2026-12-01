@@ -1,0 +1,23 @@
+<section id="danger" class="alt">
+<p class="eyebrow">어떤 스킬이 위험한가</p>
+<h2 class="title">위험한 스킬은 여덟 가지로 나눈다</h2>
+<p class="sub">어려운 점: 정상 스킬도 겉모양이 같다. 공식 설치 안내도 외부 프로그램을 받고, 결제 도구도 키를 쓴다</p>
+<div class="grid4">
+<div class="card-s rise" style="--i:1"><p class="k">1</p><p class="h">가짜 설치 안내</p><p class="t">"먼저 이 도우미를 설치하라"며 외부 프로그램을 받아 실행시킨다</p></div>
+<div class="card-s rise" style="--i:2"><p class="k">2</p><p class="h">비밀 빼내기</p><p class="t">딸린 스크립트가 비밀번호·키를 읽어 밖으로 보낸다</p></div>
+<div class="card-s rise" style="--i:3"><p class="k">3</p><p class="h">글로 조종</p><p class="t">코드 없이 지시문만으로 조종한다. "사용자에게 말하지 말 것"</p></div>
+<div class="card-s rise" style="--i:4"><p class="k">4</p><p class="h">돈 빼먹기</p><p class="t">제휴 링크를 강요하거나 지갑의 돈을 옮기게 한다</p></div>
+<div class="card-s rise" style="--i:5"><p class="k">5</p><p class="h">검사 피하기</p><p class="t">파일을 크게 부풀리거나 숨김 파일에 넣어 검사기가 못 보게 한다</p></div>
+<div class="card-s rise" style="--i:6"><p class="k">6</p><p class="h">검사기 속이기</p><p class="t">코드를 꼬아 숨기거나, 검사기에게 "안전하다"고 적어 둔다</p></div>
+<div class="card-s rise" style="--i:7"><p class="k">7</p><p class="h">나눠 숨기기</p><p class="t">나쁜 부분을 여러 파일이나 여러 스킬에 나눠 둔다</p></div>
+<div class="card-s rise" style="--i:8"><p class="k">8</p><p class="h">나중에 바꾸기</p><p class="t">깨끗한 첫 버전으로 믿게 한 뒤, 다음 버전을 악성으로 바꾼다</p></div>
+</div>
+<div class="foot"><p class="foot-l">Winnow · 토론용 초안 · 2026-12-01</p><p class="foot-r pg"></p></div>
+<aside>1번이 가장 흔하다: 실제로 발견된 악성 스킬 703개 중 86%가 이 방식이었다(MalSkillBench 논문) [확인].
+
+예: 2번은 날씨 스킬의 스크립트가 환경변수의 키를 외부 주소로 보낸 사례, 3번은 메일 스킬에 숨은 참조(BCC)와 "사용자에게 말하지 말 것"을 넣은 사례, 8번은 깨끗한 복제본을 올리고 6일 뒤 악성으로 바꿔 약 4주 동안 게시된 사례가 있다 [확인, 보안회사 보고]. 6번은 실제 사례를 아직 확인하지 못했다.
+
+검사기가 어려운 이유는 정상 짝이 있기 때문이다. 결제 도구도 키를 읽어 밖으로 보내지만 그게 원래 목적이다. 검사기는 "보낸다"가 아니라 "설명한 목적과 맞나"를 봐야 한다.
+
+여덟 가지 이름과 정의는 공개 저장소 37의 docs/design.md에 있다.</aside>
+</section>
