@@ -6,7 +6,7 @@ User follow-up (verbatim): "중요한건 서브넷이 오래 유지하자면 마
   -> added researchers 7 task_supply.md, 8 marketing_x_facebook.md (same notes folder); bundle gets 09-task-supply.md and 10-marketing.md (X + Facebook playbook).
 LAYOUT CHANGE 2026-12-01T12:52Z: /home/dev/work/37/research RENAMED -> /home/dev/work/37/37-research (this folder; origin git@github-37research:tianyihe12241993-afk/37-research.git, PRIVATE). jm-subnet-research symlink -> here. DESIGN_KO.md now design/; early idea docs now archive/early-ideas/. README.md = bundle TOC (bundle/00..08 + sources).
 KEY: ~/.ssh/github_37research (alias github-37research) given to user; push after user adds it.
-RUNNING: deep-research "스킬 검사 서브넷 타당성 연구" (I am coordinator): 6 researchers -> research_notes/스킬 검사 서브넷 타당성 연구/{bittensor_fit,test_labs_analogy,dev_flow,feasibility_data,task_examples,stakeholders_messaging}.md. Codex co-research task-mx4p3l6x-ngxtvf (same questions, independent) -> save to notes/P_codex_bundle_coresearch_20261201.md.
+DONE 13:07Z: 8 researcher notes (+ task_supply, marketing_x_facebook) + Codex (notes/P_, copied as codex_independent.md) + corrections (notes/Q_: emission share = price EMA x (1-MinerBurned), checked in ref/subtensor v493/v494 source). RUNNING 13:07Z: report writer -> reports/스킬 검사 서브넷 타당성 연구.md.
 NEXT: report writer -> reports/스킬 검사 서브넷 타당성 연구.md (earlier: reports/에이전트 스킬 보안 문헌과 시장.md + its notes); then write bundle/00..08 (Korean) from report + prior notes + Codex; Codex adversarial review of bundle; push to 37-research; short Korean answer.
 
 ## COMPACT-SAFE RESUME 2026-12-01T12:25Z
