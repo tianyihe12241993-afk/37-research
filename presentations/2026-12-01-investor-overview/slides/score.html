@@ -1,20 +1,20 @@
 <section id="score" class="alt">
 <p class="eyebrow">무엇을 잘해야 이기나</p>
 <h2 class="title">악성은 잡고, 정상은 막지 않아야 이긴다</h2>
-<div class="grid2">
+<div class="grid2 grow">
 <div class="card-o rise" style="--i:1"><p class="k">점수 매기는 법</p>
-<p class="item-t">· 정상 스킬은 100개 중 1개 이하만 막아야 한다</p>
-<p class="item-t">· 그 조건에서 가짜 악성을 얼마나 많이 잡나 (여덟 종류별로)</p>
-<p class="item-t">· 나쁜 줄을 정확히 짚었나</p>
-<p class="item-t">· 한 종류를 통째로 놓치면 감점</p></div>
+<div class="spread-list"><p class="item">· 정상 스킬은 100개 중 1개 이하만 막아야 한다</p>
+<p class="item">· 그 조건에서 가짜 악성을 얼마나 많이 잡나 (여덟 종류별로)</p>
+<p class="item">· 나쁜 줄을 정확히 짚었나</p>
+<p class="item">· 한 종류를 통째로 놓치면 감점</p></div></div>
 <div class="card-b rise" style="--i:2"><p class="kb">공정하게 재는 법</p>
-<p class="item-t">· 채점 계산식은 공개한다. AI 심판은 쓰지 않는다</p>
-<p class="item-t">· 지난 경기 과제는 나중에 공개한다</p>
-<p class="item-t">· 다른 사람이 만든 과제로 순위를 다시 잰다</p>
-<p class="item-t">· "악성"이라는 말은 사람이 확인한 것에만 쓴다</p></div>
+<div class="spread-list"><p class="item">· 채점 계산식은 공개한다. AI 심판은 쓰지 않는다</p>
+<p class="item">· 지난 경기 과제는 나중에 공개한다</p>
+<p class="item">· 다른 사람이 만든 과제로 순위를 다시 잰다</p>
+<p class="item">· "악성"이라는 말은 사람이 확인한 것에만 쓴다</p></div></div>
 </div>
 <div class="card-t rise" style="--i:3;margin:28px 0 0"><p class="tb"><b>그래서</b> "curl이 있으면 악성" 같은 단순 규칙으로는 못 이긴다. 헷갈리는 정상까지 막아서 감점된다</p></div>
-<div class="foot"><p class="foot-l">Winnow · 토론용 초안 · 2026-12-01</p><p class="foot-r pg"></p></div>
+<div class="foot"><p class="foot-l">Winnow · 2026-12-01</p><p class="foot-r pg"></p></div>
 <aside>점수 계산식은 공개 저장소 37의 docs/scoring.md에 있다. 같은 출력이면 누가 돌려도 같은 점수가 나온다.
 
 장난감 계산: 단순 규칙("curl | sh가 있으면 악성")은 가짜 설치 안내는 다 잡지만, 헷갈리는 정상 중 공식 설치 안내도 다 막아 감점받고, 비밀 빼내기처럼 그 모양이 없는 종류는 하나도 못 잡아 또 감점받는다. 최종 점수 0.025 [추론, 장난감 예시].

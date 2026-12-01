@@ -11,7 +11,7 @@
       "project/deck.css"
     ]
   },
-  "title": "Winnow: 악성 스킬 검사기를 만드는 서브넷 (토론용)",
+  "title": "Winnow: 악성 스킬 검사기를 만드는 서브넷",
   "cover": "cover",
   "order": [
     "cover",
@@ -25,11 +25,7 @@
     "make",
     "realcheck",
     "score",
-    "diff",
-    "conditions",
-    "plan",
-    "needs",
-    "ask"
+    "diff"
   ],
   "sections": {
     "s1": {
@@ -39,10 +35,6 @@
     "s2": {
       "description": "무엇을 만드나: 검사기, 경기, 과제 만들기, 점수, 다른 서브넷과 다른 점",
       "start": "product"
-    },
-    "s3": {
-      "description": "될 조건, 개발 순서, 필요한 것, 질문",
-      "start": "conditions"
     }
   },
   "faces": {
