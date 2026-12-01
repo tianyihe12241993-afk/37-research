@@ -1,5 +1,11 @@
 # J Mercury "miners run live deployments" subnet idea — research state
 
+## COMPACT-SAFE RESUME 2026-12-01T14:12Z
+User latest words (verbatim, unchanged since 12:52Z): "이제부터는 구현에 앞서 실지 가능성연구, 과제 연구 실례로 무엇을 과제로 줄지 등등... (bundle request, full text in 12:52Z block)" + "중요한건 서브넷이 오래 유지하자면 마케팅이 잘되고, 과제가 실지로 쓸만하고 많아야 한다. 이걸 어떻게 찾을지 연구 잘하라. 마케팅은 엑스타 페이스북에서 한다고 생각하고해보자."
+DONE: Codex review + my triage pushed 892275e (notes/S_codex_bundle_review_20261201.md). Fix workers W1 (03/04/07/08) and W3 (09/10) FINISHED, reviewed by me: tau text now (k+1)-th (matches metrics.py), costs rescaled 3,400–3,800 items (checked arithmetic), 07 gates P0=G1–G3+isolation, P1=G4–G6, G8 principle + user-decision exception, X posts 276/276/280 (recounted by me), disclosure = registry private report -> coordinated publish. Uncommitted edits in bundle/ (03,04,07,08,09,10).
+RUNNING: W2 opus-worker fixing 00/01/02/05/06 (canonical A–L in .claude/tmp/fix_common.md).
+NEXT: review W2 diff -> python3 tools/build_sources.py bundle > bundle/sources.md -> relative link check -> commit+push (msg: "bundle: apply codex review fixes") -> memory pointer -> short Korean final answer: bundle paths; order P0..P5 (only P5 irreversible, G1–G9 first); mission sentence; weaknesses (no buyer, owner holds test set, label noise, supply yield unproven, EMA/halving); task loop + expansion (skills -> plugins/hooks -> MCP 2nd mechanism, each proven separately); X research brand + manual posting until X answers 2 questions, FB builder groups, miner recruitment via Bittensor channels; open decisions DESIGN §7 x4 + G8 exception + name + 4 open scoring items. Follow-up (public repo 37): miner-interface "From phase 2"->"input v2", F7/F8 layout, invalid-output rule.
+
 ## COMPACT-SAFE RESUME 2026-12-01T14:07Z
 User latest words: unchanged (bundle request + marketing/task follow-up; see 12:52Z block).
 DONE: Codex review result saved notes/S_codex_bundle_review_20261201.md with my triage on top (40 findings; verified 1,2,3,15,18 true; 6 partly wrong; 14 unverified 403). README got "공개본 규칙". Shared fix rules .claude/tmp/fix_common.md (canonical wordings A–L).

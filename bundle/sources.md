@@ -4,7 +4,7 @@
 
 **읽는 법**: 각 줄은 `링크 — 인용한 장 · 인용 문장의 근거 등급`이다. 등급은 그 링크가 나온 문장(또는 표 행)에 붙은 표시를 기계적으로 읽은 것이라, 한 링크가 여러 등급으로 인용되면 모두 적는다. 등급 뜻: [확인] 원문 확인 / [2차] 2차 보도 / [추론] 우리 계산·추론. 링크 본문은 각 장에서 다시 확인한다.
 
-외부 링크 181개, 내부 문서 24개.
+외부 링크 183개, 내부 문서 24개.
 
 ## 비텐서·체인·서브넷 경제 (36)
 
@@ -45,10 +45,11 @@
 - [StepSecurity](https://www.stepsecurity.io/blog/bittensor-wallet-4-0-2-compromised-on-pypi---backdoor-exfiltrates-private-keys) — 10장 · [2차]
 - [The Block](https://www.theblock.co/post/303547/bittensor-exploit) — 10장 · [2차]
 
-## 스킬 생태계·레지스트리·에이전트 플랫폼 (25)
+## 스킬 생태계·레지스트리·에이전트 플랫폼 (26)
 
 - [ClawHub API](https://docs.openclaw.ai/clawhub/http-api) — 00, 01, 03, 08, 09장 · [확인]/[추론]
 - [v0.26.0](https://github.com/openclaw/clawhub/releases/tag/v0.26.0) — 00, 02, 09장 · [확인]
+- [OpenAI](https://openai.com/index/openai-to-acquire-promptfoo/) — 00, 02장 · [확인]
 - [OpenClaw](https://openclaw.ai/blog/virustotal-partnership) — 00, 02, 06장 · [확인]
 - [Anthropic](https://www.anthropic.com/news/donating-agent-skills-to-the-agentic-ai-foundation) — 00, 02장 · [2차]
 - [Claude Code](https://code.claude.com/docs/en/plugins/security) — 02, 06장 · [확인]
@@ -59,6 +60,7 @@
 - [skills.sh](https://skills.sh/) — 02장 · [확인]
 - [Vercel](https://vercel.com/changelog/automated-security-audits-now-available-for-skills-sh) — 02장 · [확인]
 - [skills.sh audits](https://www.skills.sh/audits) — 02, 03장 · [확인]
+- [skills.sh API](https://www.skills.sh/docs/api) — 02, 09장 · [확인]
 - [ClawHub Trends](https://clawhubtrends.com/) — 03, 08, 09장 · [2차]
 - [AUP](https://docs.openclaw.ai/clawhub/acceptable-usage) — 03, 08, 09장 · [확인]
 - [skill-format](https://docs.openclaw.ai/clawhub/skill-format) — 03장 · [확인]
@@ -71,7 +73,6 @@
 - [GitHub AUP](https://docs.github.com/en/site-policy/acceptable-use-policies/github-acceptable-use-policies) — 08장 · 등급 표시 없음
 - [plugins reference](https://code.claude.com/docs/en/plugins-reference) — 09장 · [2차]
 - [OpenAI](https://openai.com/index/developers-can-now-submit-apps-to-chatgpt/) — 09장 · [2차]
-- [skills.sh API](https://www.skills.sh/docs/api) — 09장 · [확인]
 
 ## 과제 확장 대상 (MCP·확장·워크플로) (9)
 
@@ -85,13 +86,12 @@
 - [Apideck](https://www.apideck.com/blog/mcp-server-directories) — 09장 · [2차]
 - [약관](https://www.nuget.org/policies/Terms) — 09장 · [확인]
 
-## 사고·위협 보고 (35)
+## 사고·위협 보고 (34)
 
 - [Zenity](https://labs.zenity.io/post/attackers-target-agents-via-the-skill-supply-chain) — 00, 02, 04장 · [확인]
 - [Snyk](https://snyk.io/news/snyk-acquires-invariant-labs-to-accelerate-agentic-ai-security-innovation) — 00, 02장 · [확인]
 - [Koi/PANW](https://www.paloaltonetworks.com/blog/?p=373131) — 00, 02, 03장 · [확인]
 - [PANW](https://www.paloaltonetworks.com/company/press/2026/palo-alto-networks-completes-acquisition-of-koi-to-secure-the-agentic-endpoint) — 00, 02장 · [확인]
-- [TechCrunch](https://www.techcrunch.com/2026/03/09/openai-acquires-promptfoo-to-secure-its-ai-agents/) — 00, 02장 · [확인]
 - [Trail of Bits](https://blog.trailofbits.com/2026/06/03/the-sorry-state-of-skill-distribution/) — 01, 02, 04장 · [확인]
 - [VirusTotal](https://blog.virustotal.com/2016/05/) — 01, 06장 · [확인]
 - [CyberScoop](https://cyberscoop.com/proofpoint-acuvity-deal-agentic-ai-security/) — 02장 · [확인]
@@ -118,7 +118,7 @@
 - [Endor](https://www.endorlabs.com/learn/n8mare-on-auth-street-supply-chain-attack-targets-n8n-ecosystem) — 09장 · [2차]
 - [StepSecurity](https://www.stepsecurity.io/blog/mini-shai-hulud-is-back-a-self-spreading-supply-chain-attack-hits-the-npm-ecosystem) — 09장 · [2차]
 - [Checkmarx](https://checkmarx.com/zero-post/npm-stylus-outage-review-2025-07/) — 10장 · [확인]
-- [Socket](https://socket.dev/blog/north-korea-contagious-interview-campaign-338-malicious-npm-packages) — 10장 · [확인]
+- [Socket](https://socket.dev/blog/north-korea-contagious-interview-campaign-338-malicious-npm-packages) — 10장 · [추론]
 - [Socket](https://socket.dev/blog/osv-withdraws-157-malware-reports) — 10장 · [확인]
 - [Startup Fortune](https://startupfortune.com/bankr-bots-return-to-x-after-suspension-exposes-how-fragile-cryptos-social-layer-really-is/) — 10장 · [2차]
 - [THN](https://thehackernews.com/2026/02/researchers-find-341-malicious-clawhub.html) — 10장 · [확인]
@@ -149,11 +149,12 @@
 - [Connor](https://arxiv.org/html/2604.01905) — 09장 · [2차]/[확인]
 - [arXiv 2607.11086](https://arxiv.org/html/2607.11086v1) — 09장 · [확인]
 
-## 보안 업계·평가 기관·표준·도구 (17)
+## 보안 업계·평가 기관·표준·도구 (18)
 
+- [AMTSO 문서 목록](https://www.amtso.org/documents/) — 00, 01, 02, 03, 05, 06, 08장 · [확인]/[추론]
 - [AMTSO 초안](https://www.amtso.org/wp-content/uploads/2026/06/AMTSO-Guidelines-for-Testing-of-Agentic-Security-Products_Proposed-Draft-for-Review.pdf) — 00, 02장 · [확인]
 - [Let's Encrypt](https://letsencrypt.org/about/) — 01장 · [확인]
-- [AMTSO](https://www.amtso.org/standards/) — 01, 05, 06, 08장 · [추론]
+- [AMTSO](https://www.amtso.org/standards/) — 01장 · [확인]
 - [benchmarklist](https://benchmarklist.com/benchmarks/oasb_skills/) — 02장 · [2차]
 - [CSA](https://cloudsecurityalliance.org/press-releases/2026/02/05/cloud-security-alliance-strata-survey-finds-that-enterprises-are-in-time-to-trust-phase-as-they-build-ai-autonomy-foundations) — 02장 · [확인]
 - [AV-TEST](https://www.av-test.org/en/about-the-institute/test-procedures/test-modules-under-windows-usability/) — 03장 · [확인]
@@ -177,13 +178,13 @@
 - [Koyeb](https://www.koyeb.com/docs/hardware/gpu-benchmarks) — 03장 · [추론]
 - [RunPod](https://www.runpod.io/pricing) — 03장 · [추론]
 
-## 마케팅·소셜 플랫폼·광고 정책 (29)
+## 마케팅·소셜 플랫폼·광고 정책 (30)
 
 - [Willison](https://simonwillison.net/2023/May/2/prompt-injection-explained/) — 01장 · [확인]
 - [Meta](https://transparency.meta.com/policies/ad-standards/restricted-goods-services/cryptocurrency-products-and-services) — 06, 10장 · [확인]
 - [Harbor](https://gethrbr.com/blog/claude-md-agents-md-github-study) — 09장 · [2차]
 - [daily.dev](https://app.daily.dev/posts/snyk-finds-prompt-injection-in-36-1467-malicious-payloads-in-a-toxicskills-study-of-agent-skills-s-0bdgmynfg) — 10장 · [2차]
-- [BeInCrypto](https://beincrypto.com/x-lifts-crypto-gambling-ban-paid-promotions) — 10장 · [2차]
+- [BeInCrypto](https://beincrypto.com/x-lifts-crypto-gambling-ban-paid-promotions) — 10장 · [추론]
 - [Hootsuite](https://blog.hootsuite.com/twitter-ads) — 10장 · [2차]
 - [Dataconomy](https://dataconomy.com/2026/03/02/x-lifts-cryptocurrency-and-gambling-bans-for-paid-promotions/) — 10장 · [2차]
 - [개발자 지침](https://docs.x.com/developer-guidelines.md) — 10장 · [확인]
@@ -191,6 +192,7 @@
 - [rate limits](https://docs.x.com/x-api/fundamentals/rate-limits) — 10장 · [추론]
 - [X API 요금](https://docs.x.com/x-api/getting-started/pricing.md) — 10장 · [확인]/[2차]
 - [Manage Posts 가이드](https://docs.x.com/x-api/posts/manage-tweets/integrate.md) — 10장 · [확인]
+- [Meta 심사 안내](https://en-gb.facebook.com/business/ads/review-policy-guidelines) — 10장 · [확인]
 - [Edgar](https://meetedgar.com/blog/social-media-organic-reach-benchmarks) — 10장 · [2차]
 - [Open Terms Archive](https://opentermsarchive.org/en/memos/x-replaces-its-dollar200-entry-level-api-plan-with-a-pay-per-use-model/) — 10장 · [확인]
 - [OpenTweet](https://opentweet.io/how-to/fix-x-api-reply-restriction) — 10장 · [2차]
@@ -218,9 +220,9 @@
 
 묶음이 기대는 원본 노트·보고서다. 외부 출처의 원문 인용과 계산 과정은 여기에 있다.
 
-- [design/DESIGN_KO.md](<../design/DESIGN_KO.md>) — 00, 01, 03, 04, 07, 09장
+- [design/DESIGN_KO.md](<../design/DESIGN_KO.md>) — 00, 01, 03, 04, 05, 07, 09장
 - [notes/B_landscape.md](<../notes/B_landscape.md>) — 03, 05, 08장
-- [notes/F_competition_map_20261201.md](<../notes/F_competition_map_20261201.md>) — 03, 06, 08장
+- [notes/F_competition_map_20261201.md](<../notes/F_competition_map_20261201.md>) — 00, 02, 03, 06, 08장
 - [notes/K_data_baseline_20261201.md](<../notes/K_data_baseline_20261201.md>) — 00, 01, 02, 03, 04, 06, 07, 08, 09, 10장
 - [notes/Q_bundle_corrections_20261201.md](<../notes/Q_bundle_corrections_20261201.md>) — 03, 05, 08장
 - [notes/chain_snapshot_20261201.json](<../notes/chain_snapshot_20261201.json>) — 03장

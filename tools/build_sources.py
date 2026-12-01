@@ -27,7 +27,7 @@ CATS=[
  ('학술 연구·데이터셋', ['arxiv.org','ar5iv.labs.arxiv.org','openreview.net','ijcai.org','huggingface.co','github.com/lawrence3699']),
  ('보안 업계·평가 기관·표준·도구', ['theblock.co/news/regulation/2026-05-13-immufefi','theblock.co/amp/post/301025','amtso.org','av-test.org','av-comparatives.org','selabs.uk','nist.gov','itl.nist.gov','owasp.org','ossf.github.io','raw.githubusercontent.com/ossf','cloudsecurityalliance.org','pypistats.org','pypi.org','github.com','darpa.mil','benchmarklist.com','letsencrypt.org']),
  ('연산·인프라', ['docs.nvidia.com','runpod.io','koyeb.com','e2b.dev','borowiecki.dev']),
- ('마케팅·소셜 플랫폼·광고 정책', ['theblock.co/post/346027','theblock.co/post/374119','docs.x.com','transparency.meta.com','opentweet.io','engadget.com','opentermsarchive.org','thehiveindex.com','meetedgar.com','socialinsider.io','quid.com','blog.hootsuite.com','webfx.com','indiehackers.com','dataconomy.com','beincrypto.com','simonwillison.net','simonw.substack.com','app.daily.dev','ponemonsullivanreport.com','survey.stackoverflow.co','gethrbr.com']),
+ ('마케팅·소셜 플랫폼·광고 정책', ['theblock.co/post/346027','theblock.co/post/374119','docs.x.com','transparency.meta.com','en-gb.facebook.com','opentweet.io','engadget.com','opentermsarchive.org','thehiveindex.com','meetedgar.com','socialinsider.io','quid.com','blog.hootsuite.com','webfx.com','indiehackers.com','dataconomy.com','beincrypto.com','simonwillison.net','simonw.substack.com','app.daily.dev','ponemonsullivanreport.com','survey.stackoverflow.co','gethrbr.com']),
  ('법·규제', ['legislation.gov.uk','caselaw.findlaw.com']),
 ]
 def cat(u):
