@@ -1,5 +1,11 @@
 # J Mercury "miners run live deployments" subnet idea — research state
 
+## COMPACT-SAFE RESUME 2026-12-01T13:56Z
+User latest words: same as 13:49Z block (bundle request + marketing/task follow-up), verbatim below in 12:52Z block.
+DONE 13:56Z: bundle 00-10 + sources.md all written and reviewed by me; pushed a25d792 (09, 10, sources.md, tools/build_sources.py). 10 fixes by me: sample posts re-cut to X length (URL=23; 275/267/280), "0 real risks" -> "0 malicious" (K: 0 malicious / 10 benign-risky / 20 FA), post 2 renamed False Alarm (no recall data yet), 09<->10 linked. All relative links in bundle exist (0 missing). sources.md: 181 external links in 9 topic groups + 24 internal; regenerate: python3 tools/build_sources.py bundle > bundle/sources.md.
+RUNNING: Codex adversarial review task-mx4rf4d8-e1jkhp (launched 13:55Z; prompt .claude/tmp/codex-bundle-review.txt, 160K chars; bg waiter bwjnr8iwj).
+NEXT: codex result -> notes/S_codex_bundle_review_20261201.md -> fix BLOCKER/MAJOR -> rebuild sources -> commit+push -> memory pointer -> short Korean answer (paths, order P0..P5 with only P5 irreversible, mission sentence, weaknesses, task loop + expansion, X/FB plan, open decisions DESIGN §7 x4 + G8 + name).
+
 ## COMPACT-SAFE RESUME 2026-12-01T13:49Z
 User latest words (verbatim, unchanged since 12:52Z block): bundle request "이제부터는 구현에 앞서 실지 가능성연구 … 서브넷 개발한다할때 흐름을 어떻게 잡아야 할지도 연구해서 달라." + "중요한건 서브넷이 오래 유지하자면 마케팅이 잘되고, 과제가 실지로 쓸만하고 많아야 한다. 이걸 어떻게 찾을지 연구 잘하라. 마케팅은 엑스타 페이스북에서 한다고 생각하고해보자."
 DONE: report (cf6ae27); spec notes/R_bundle_outline_20261201.md (now incl. 09/10 key messages); bundle/00-08 written by 3 workers, reviewed by me, pushed 141ce76 (04 toy scoring via sn37 scorer: careful 0.7916 vs naive curl|sh 0.0250, bootstrap LB 0.5712; script tools/bundle_scoring_example.py, run with tools/venv_cisco). New notes: research_notes/.../task_expansion.md (ranked: plugins > repo agent-config/hooks > package MCP (2nd mechanism) > Open VSX AI ext > n8n; ChatGPT apps drop) and marketing_playbook_deep.md (X summoned-only replies $0.010, URL $0.20, pay-per-use commercial-use doubt -> ask X support before bot; Meta: scanner ads OK, miner-recruit ads need permission; 90-day plan). I verified in source: MAX_MECHANISM_COUNT_PER_SUBNET=16, DefaultMaxMechanismCount=2.
