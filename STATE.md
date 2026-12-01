@@ -1,6 +1,14 @@
 # J Mercury "miners run live deployments" subnet idea — research state
 
 ## COMPACT-SAFE RESUME 2026-12-01T14:12Z
+User latest words: unchanged (bundle request + marketing/task follow-up; verbatim in 12:52Z block).
+DONE: bundle 00-10 + sources.md complete, Codex-reviewed, all fixes applied and reviewed by me; pushed d450583 (fixes), 892275e (codex note + triage + README 공개본 규칙). Titles of 00/02 scoped by me. Checks: 0 missing relative links; banned phrases only in correction/don't-say rows; EmissionBarRank default 32 (source; on-chain not queried); K confirms 16 unanimous blocks all vendor.
+RUNNING: nothing.
+OPEN (user decisions): DESIGN §7 x4, G8 exception, name; open scoring items (challenger split, cluster bootstrap, invalid output = risk 0.0 now, label review sampling).
+FOLLOW-UP (public repo 37, not done): miner-interface "From phase 2" -> "input v2"; fix F7/F8 item layout + same layout on benign pairs; Node20 action bumps.
+NEXT: wait for user. English public edition of bundle only when asked (README 공개본 규칙).
+
+## COMPACT-SAFE RESUME 2026-12-01T14:12Z
 User latest words (verbatim, unchanged since 12:52Z): "이제부터는 구현에 앞서 실지 가능성연구, 과제 연구 실례로 무엇을 과제로 줄지 등등... (bundle request, full text in 12:52Z block)" + "중요한건 서브넷이 오래 유지하자면 마케팅이 잘되고, 과제가 실지로 쓸만하고 많아야 한다. 이걸 어떻게 찾을지 연구 잘하라. 마케팅은 엑스타 페이스북에서 한다고 생각하고해보자."
 DONE: Codex review + my triage pushed 892275e (notes/S_codex_bundle_review_20261201.md). Fix workers W1 (03/04/07/08) and W3 (09/10) FINISHED, reviewed by me: tau text now (k+1)-th (matches metrics.py), costs rescaled 3,400–3,800 items (checked arithmetic), 07 gates P0=G1–G3+isolation, P1=G4–G6, G8 principle + user-decision exception, X posts 276/276/280 (recounted by me), disclosure = registry private report -> coordinated publish. Uncommitted edits in bundle/ (03,04,07,08,09,10).
 RUNNING: W2 opus-worker fixing 00/01/02/05/06 (canonical A–L in .claude/tmp/fix_common.md).
