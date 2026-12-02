@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" width="1200" height="640" font-family="IBM Plex Sans KR, Noto Sans KR, sans-serif" role="img" aria-label="한 경기 시간표 (기본안 M3)">
+<title>한 경기 시간표 (기본안 M3)</title>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#555555"/></marker></defs>
+<rect x="0" y="0" width="1200" height="640" fill="#ffffff"/>
+<text x="40" y="48" font-size="24" font-weight="700" fill="#1a1a1a" text-anchor="start">한 경기 시간표 (기본안 M3, 주 1회 예시)</text>
+<text x="40" y="78" font-size="15" font-weight="400" fill="#4a4a4a" text-anchor="start">날짜는 설명용입니다. 실제 일정은 정하지 않았습니다.</text>
+<rect x="40" y="120" width="200" height="150" rx="10" fill="#f0ecfa" stroke="#7559b0" stroke-width="2"/>
+<text x="140.0" y="167.0" font-size="18" font-weight="700" fill="#1a1a1a" text-anchor="middle">동결</text>
+<text x="140.0" y="189.4" font-size="16" font-weight="400" fill="#4a4a4a" text-anchor="middle">0일</text>
+<text x="140.0" y="211.8" font-size="16" font-weight="400" fill="#4a4a4a" text-anchor="middle">지문 고정</text>
+<text x="140.0" y="234.2" font-size="16" font-weight="400" fill="#4a4a4a" text-anchor="middle">모델 목록 · 예산 알림</text>
+<path d="M 240 195 L 270 195" fill="none" stroke="#555555" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="270" y="120" width="200" height="150" rx="10" fill="#e9f5ec" stroke="#3f8a55" stroke-width="2"/>
+<text x="370.0" y="167.0" font-size="18" font-weight="700" fill="#1a1a1a" text-anchor="middle">수집 · 제작</text>
+<text x="370.0" y="189.4" font-size="16" font-weight="400" fill="#4a4a4a" text-anchor="middle">0–5일</text>
+<text x="370.0" y="211.8" font-size="16" font-weight="400" fill="#4a4a4a" text-anchor="middle">마감 뒤 정상 모음</text>
+<text x="370.0" y="234.2" font-size="16" font-weight="400" fill="#4a4a4a" text-anchor="middle">가짜 악성 만들기</text>
+<path d="M 470 195 L 500 195" fill="none" stroke="#555555" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="500" y="120" width="200" height="150" rx="10" fill="#e8f0fb" stroke="#4a74b8" stroke-width="2"/>
+<text x="600.0" y="167.0" font-size="18" font-weight="700" fill="#1a1a1a" text-anchor="middle">돌리기</text>
+<text x="600.0" y="189.4" font-size="16" font-weight="400" fill="#4a4a4a" text-anchor="middle">5–6일</text>
+<text x="600.0" y="211.8" font-size="16" font-weight="400" fill="#4a4a4a" text-anchor="middle">인터넷 끊고 실행</text>
+<text x="600.0" y="234.2" font-size="16" font-weight="400" fill="#4a4a4a" text-anchor="middle">AI 요청 모두 기록</text>
+<path d="M 700 195 L 730 195" fill="none" stroke="#555555" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="730" y="120" width="200" height="150" rx="10" fill="#e9f5ec" stroke="#3f8a55" stroke-width="2"/>
+<text x="830.0" y="167.0" font-size="18" font-weight="700" fill="#1a1a1a" text-anchor="middle">채점</text>
+<text x="830.0" y="189.4" font-size="16" font-weight="400" fill="#4a4a4a" text-anchor="middle">6–7일</text>
+<text x="830.0" y="211.8" font-size="16" font-weight="400" fill="#4a4a4a" text-anchor="middle">계산식 4단계</text>
+<text x="830.0" y="234.2" font-size="16" font-weight="400" fill="#4a4a4a" text-anchor="middle">반올림 점수 공개</text>
+<path d="M 930 195 L 960 195" fill="none" stroke="#555555" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="960" y="120" width="200" height="150" rx="10" fill="#fdf3e1" stroke="#b5822a" stroke-width="2"/>
+<text x="1060.0" y="167.0" font-size="18" font-weight="700" fill="#1a1a1a" text-anchor="middle">보상</text>
+<text x="1060.0" y="189.4" font-size="16" font-weight="400" fill="#4a4a4a" text-anchor="middle">7일</text>
+<text x="1060.0" y="211.8" font-size="16" font-weight="400" fill="#4a4a4a" text-anchor="middle">가중치 올림</text>
+<text x="1060.0" y="234.2" font-size="16" font-weight="400" fill="#4a4a4a" text-anchor="middle">처음엔 상위 여럿</text>
+<rect x="40" y="320" width="200" height="60" rx="10" fill="#f0ecfa" stroke="#7559b0" stroke-width="2"/>
+<text x="140.0" y="355.6" font-size="18" font-weight="700" fill="#1a1a1a" text-anchor="middle">버전 유지</text>
+<rect x="260" y="320" width="900" height="60" rx="10" fill="#f0ecfa" stroke="#7559b0" stroke-width="1.5" stroke-dasharray="6 5"/>
+<text x="280" y="356" font-size="16" font-weight="400" fill="#1a1a1a" text-anchor="start">낸 검사기는 바꾸거나 은퇴할 때까지 다음 경기에도 나갑니다</text>
+<rect x="40" y="395" width="200" height="60" rx="10" fill="#fbeaea" stroke="#b54a4a" stroke-width="2"/>
+<text x="140.0" y="430.6" font-size="18" font-weight="700" fill="#1a1a1a" text-anchor="middle">나중 재채점</text>
+<rect x="260" y="395" width="900" height="60" rx="10" fill="#fbeaea" stroke="#b54a4a" stroke-width="1.5" stroke-dasharray="6 5"/>
+<text x="280" y="431" font-size="16" font-weight="400" fill="#1a1a1a" text-anchor="start">레지스트리가 내린 스킬이 나오면 봉인한 출력으로 다시 채점합니다</text>
+<rect x="40" y="470" width="200" height="60" rx="10" fill="#e9f5ec" stroke="#3f8a55" stroke-width="2"/>
+<text x="140.0" y="505.6" font-size="18" font-weight="700" fill="#1a1a1a" text-anchor="middle">매주 새 수법</text>
+<rect x="260" y="470" width="900" height="60" rx="10" fill="#e9f5ec" stroke="#3f8a55" stroke-width="1.5" stroke-dasharray="6 5"/>
+<text x="280" y="506" font-size="16" font-weight="400" fill="#1a1a1a" text-anchor="start">보안 회사 보고서 → 종류 배정 → 해 없는 가짜 → 다음 경기 숨긴 몫</text>
+<rect x="40" y="545" width="200" height="60" rx="10" fill="#f2f2f2" stroke="#888888" stroke-width="2"/>
+<text x="140.0" y="580.6" font-size="18" font-weight="700" fill="#1a1a1a" text-anchor="middle">매달 외부 감사</text>
+<rect x="260" y="545" width="900" height="60" rx="10" fill="#f2f2f2" stroke="#888888" stroke-width="1.5" stroke-dasharray="6 5"/>
+<text x="280" y="581" font-size="16" font-weight="400" fill="#1a1a1a" text-anchor="start">다른 저자의 세트로 순위를 다시 재고 공개합니다</text>
+</svg>

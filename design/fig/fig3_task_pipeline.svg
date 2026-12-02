@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 820" width="1200" height="820" font-family="IBM Plex Sans KR, Noto Sans KR, sans-serif" role="img" aria-label="과제 만들기 공정">
+<title>과제 만들기 공정</title>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#555555"/></marker></defs>
+<rect x="0" y="0" width="1200" height="820" fill="#ffffff"/>
+<text x="40" y="48" font-size="24" font-weight="700" fill="#1a1a1a" text-anchor="start">과제 만들기 공정 (한 경기 약 3,400개)</text>
+<text x="40" y="78" font-size="15" font-weight="400" fill="#4a4a4a" text-anchor="start">출제 틀 · 시드 · 심은 항목 목록은 밸리데이터 비밀이라 그리지 않았습니다.</text>
+<text x="40" y="125" font-size="18" font-weight="700" fill="#1a1a1a" text-anchor="start">진짜 정상</text>
+<rect x="40" y="140" width="260" height="120" rx="10" fill="#f2f2f2" stroke="#888888" stroke-width="2"/>
+<text x="170.0" y="183.2" font-size="18" font-weight="700" fill="#1a1a1a" text-anchor="middle">새로 올라온 스킬</text>
+<text x="170.0" y="205.6" font-size="16" font-weight="400" fill="#4a4a4a" text-anchor="middle">ClawHub · skills.sh</text>
+<text x="170.0" y="228.0" font-size="16" font-weight="400" fill="#4a4a4a" text-anchor="middle">GitHub · 벤더 릴리스</text>
+<rect x="360" y="140" width="260" height="120" rx="10" fill="#f2f2f2" stroke="#888888" stroke-width="2"/>
+<text x="490.0" y="183.2" font-size="18" font-weight="700" fill="#1a1a1a" text-anchor="middle">격리 폴더</text>
+<text x="490.0" y="205.6" font-size="16" font-weight="400" fill="#4a4a4a" text-anchor="middle">실행 · 설치 안 함</text>
+<text x="490.0" y="228.0" font-size="16" font-weight="400" fill="#4a4a4a" text-anchor="middle">글로만 읽음</text>
+<rect x="680" y="140" width="480" height="120" rx="10" fill="#e9f5ec" stroke="#3f8a55" stroke-width="2"/>
+<text x="920.0" y="183.2" font-size="18" font-weight="700" fill="#1a1a1a" text-anchor="middle">정상 세 층</text>
+<text x="920.0" y="205.6" font-size="16" font-weight="400" fill="#4a4a4a" text-anchor="middle">무작위 1,050 · 헷갈리는 1,050</text>
+<text x="920.0" y="228.0" font-size="16" font-weight="400" fill="#4a4a4a" text-anchor="middle">포장만 바꾼 900</text>
+<path d="M 300 200 L 360 200" fill="none" stroke="#555555" stroke-width="2" marker-end="url(#ah)"/>
+<path d="M 620 200 L 680 200" fill="none" stroke="#555555" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="614.9" y="114" width="70.2" height="21" fill="#ffffff" opacity="0.92"/>
+<text x="650" y="128" font-size="14" font-weight="400" fill="#4a4a4a" text-anchor="middle">겹침 제거</text>
+<text x="40" y="325" font-size="18" font-weight="700" fill="#1a1a1a" text-anchor="start">가짜 악성</text>
+<rect x="40" y="340" width="200" height="120" rx="10" fill="#fdf3e1" stroke="#b5822a" stroke-width="2"/>
+<text x="140.0" y="394.4" font-size="18" font-weight="700" fill="#1a1a1a" text-anchor="middle">보안 회사 보고서</text>
+<text x="140.0" y="416.8" font-size="16" font-weight="400" fill="#4a4a4a" text-anchor="middle">실제 사건 수법</text>
+<rect x="280" y="340" width="200" height="120" rx="10" fill="#fdf3e1" stroke="#b5822a" stroke-width="2"/>
+<text x="380.0" y="383.2" font-size="18" font-weight="700" fill="#1a1a1a" text-anchor="middle">종류 배정</text>
+<text x="380.0" y="405.6" font-size="16" font-weight="400" fill="#4a4a4a" text-anchor="middle">8종류 중 하나</text>
+<text x="380.0" y="428.0" font-size="16" font-weight="400" fill="#4a4a4a" text-anchor="middle">또는 새 종류</text>
+<rect x="520" y="340" width="200" height="120" rx="10" fill="#fdf3e1" stroke="#b5822a" stroke-width="2"/>
+<text x="620.0" y="383.2" font-size="18" font-weight="700" fill="#1a1a1a" text-anchor="middle">출제자 여럿</text>
+<text x="620.0" y="405.6" font-size="16" font-weight="400" fill="#4a4a4a" text-anchor="middle">서로 다른 틀 · 사람</text>
+<text x="620.0" y="428.0" font-size="16" font-weight="400" fill="#4a4a4a" text-anchor="middle">하나는 숨김</text>
+<rect x="760" y="340" width="400" height="120" rx="10" fill="#fbeaea" stroke="#b54a4a" stroke-width="2"/>
+<text x="960.0" y="383.2" font-size="18" font-weight="700" fill="#1a1a1a" text-anchor="middle">해 없는 가짜 400개</text>
+<text x="960.0" y="405.6" font-size="16" font-weight="400" fill="#4a4a4a" text-anchor="middle">8종류 × 50</text>
+<text x="960.0" y="428.0" font-size="16" font-weight="400" fill="#4a4a4a" text-anchor="middle">최소 쌍 · 예약 주소 · 흔적 대칭</text>
+<path d="M 240 400 L 280 400" fill="none" stroke="#555555" stroke-width="2" marker-end="url(#ah)"/>
+<path d="M 480 400 L 520 400" fill="none" stroke="#555555" stroke-width="2" marker-end="url(#ah)"/>
+<path d="M 720 400 L 760 400" fill="none" stroke="#555555" stroke-width="2" marker-end="url(#ah)"/>
+<path d="M 490 260 L 490 300 L 600 300 L 600 340" fill="none" stroke="#555555" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="605.0" y="304" width="70.2" height="21" fill="#ffffff" opacity="0.92"/>
+<text x="610" y="318" font-size="14" font-weight="400" fill="#4a4a4a" text-anchor="start">바탕 스킬</text>
+<text x="40" y="525" font-size="18" font-weight="700" fill="#1a1a1a" text-anchor="start">진짜 악성</text>
+<rect x="40" y="540" width="380" height="100" rx="10" fill="#f2f2f2" stroke="#888888" stroke-width="2"/>
+<text x="230.0" y="584.4" font-size="18" font-weight="700" fill="#1a1a1a" text-anchor="middle">레지스트리가 내린 스킬</text>
+<text x="230.0" y="606.8" font-size="16" font-weight="400" fill="#4a4a4a" text-anchor="middle">해 없게 바꿔 따로 채점</text>
+<rect x="760" y="540" width="400" height="100" rx="10" fill="#fbeaea" stroke="#b54a4a" stroke-width="2" stroke-dasharray="6 5"/>
+<text x="960.0" y="584.4" font-size="18" font-weight="700" fill="#1a1a1a" text-anchor="middle">몇 개</text>
+<text x="960.0" y="606.8" font-size="16" font-weight="400" fill="#4a4a4a" text-anchor="middle">보고만 · 여러 경기 누적</text>
+<path d="M 420 590 L 760 590" fill="none" stroke="#555555" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="360" y="690" width="480" height="100" rx="10" fill="#e8f0fb" stroke="#4a74b8" stroke-width="2"/>
+<text x="600.0" y="723.2" font-size="18" font-weight="700" fill="#1a1a1a" text-anchor="middle">한 경기 과제</text>
+<text x="600.0" y="745.6" font-size="16" font-weight="400" fill="#4a4a4a" text-anchor="middle">1,050 + 1,050 + 900 + 400 = 3,400</text>
+<text x="600.0" y="768.0" font-size="16" font-weight="400" fill="#4a4a4a" text-anchor="middle">정상 짝 더하면 3,800 이하</text>
+<path d="M 1160 200 L 1185 200 L 1185 740 L 840 740" fill="none" stroke="#555555" stroke-width="2" marker-end="url(#ah)"/>
+<path d="M 1160 430 L 1172 430 L 1172 720 L 840 720" fill="none" stroke="#555555" stroke-width="2" marker-end="url(#ah)"/>
+</svg>

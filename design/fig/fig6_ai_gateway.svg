@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" width="1200" height="760" font-family="IBM Plex Sans KR, Noto Sans KR, sans-serif" role="img" aria-label="AI 중계 창구">
+<title>AI 중계 창구</title>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#555555"/></marker></defs>
+<rect x="0" y="0" width="1200" height="760" fill="#ffffff"/>
+<text x="40" y="48" font-size="24" font-weight="700" fill="#1a1a1a" text-anchor="start">AI 중계 창구 (AI는 선택, 규칙만 써도 됨)</text>
+<text x="40" y="78" font-size="15" font-weight="400" fill="#4a4a4a" text-anchor="start">OpenRouter 쪽 설정 이름 · 같은 답 보장 · 기록 여부는 확인하지 않았습니다.</text>
+<rect x="40" y="110" width="760" height="420" rx="14" fill="#fafafa" stroke="#888888" stroke-width="2" stroke-dasharray="8 6"/>
+<text x="60" y="142" font-size="18" font-weight="700" fill="#1a1a1a" text-anchor="start">밸리데이터 내부망 (인터넷 없음)</text>
+<rect x="70" y="170" width="260" height="150" rx="10" fill="#fdf3e1" stroke="#b5822a" stroke-width="2"/>
+<text x="200.0" y="228.2" font-size="18" font-weight="700" fill="#1a1a1a" text-anchor="middle">검사기 컨테이너</text>
+<text x="200.0" y="250.6" font-size="16" font-weight="400" fill="#4a4a4a" text-anchor="middle">인터넷 없음</text>
+<text x="200.0" y="273.0" font-size="16" font-weight="400" fill="#4a4a4a" text-anchor="middle">닿는 곳은 창구 하나</text>
+<rect x="420" y="160" width="350" height="350" rx="10" fill="#e8f0fb" stroke="#4a74b8" stroke-width="2"/>
+<text x="434" y="273.4" font-size="18" font-weight="700" fill="#1a1a1a" text-anchor="start">중계 창구</text>
+<text x="434" y="295.8" font-size="16" font-weight="400" fill="#4a4a4a" text-anchor="start">OpenAI 호환 모양</text>
+<text x="434" y="318.2" font-size="16" font-weight="400" fill="#4a4a4a" text-anchor="start">허용 모델 5–10개 (동결 때)</text>
+<text x="434" y="340.6" font-size="16" font-weight="400" fill="#4a4a4a" text-anchor="start">마이너별 경기 예산</text>
+<text x="434" y="363.0" font-size="16" font-weight="400" fill="#4a4a4a" text-anchor="start">temperature 0 · 고정 시드</text>
+<text x="434" y="385.4" font-size="16" font-weight="400" fill="#4a4a4a" text-anchor="start">요청 · 응답 기록 + 지문</text>
+<text x="434" y="407.8" font-size="16" font-weight="400" fill="#4a4a4a" text-anchor="start">글 생성만, 도구 호출 없음</text>
+<rect x="70" y="380" width="260" height="130" rx="10" fill="#f2f2f2" stroke="#888888" stroke-width="2"/>
+<text x="200.0" y="428.2" font-size="18" font-weight="700" fill="#1a1a1a" text-anchor="middle">AI 없는 길</text>
+<text x="200.0" y="450.6" font-size="16" font-weight="400" fill="#4a4a4a" text-anchor="middle">예산 넘으면 오류</text>
+<text x="200.0" y="473.0" font-size="16" font-weight="400" fill="#4a4a4a" text-anchor="middle">→ 검사기가 넘어감</text>
+<rect x="860" y="160" width="300" height="150" rx="10" fill="#f2f2f2" stroke="#888888" stroke-width="2" stroke-dasharray="6 5"/>
+<text x="1010.0" y="218.2" font-size="18" font-weight="700" fill="#1a1a1a" text-anchor="middle">OpenRouter</text>
+<text x="1010.0" y="240.6" font-size="16" font-weight="400" fill="#4a4a4a" text-anchor="middle">밸리데이터 키</text>
+<text x="1010.0" y="263.0" font-size="16" font-weight="400" fill="#4a4a4a" text-anchor="middle">마이너는 키 없음</text>
+<rect x="860" y="360" width="300" height="150" rx="10" fill="#f2f2f2" stroke="#888888" stroke-width="2" stroke-dasharray="6 5"/>
+<text x="1010.0" y="418.2" font-size="18" font-weight="700" fill="#1a1a1a" text-anchor="middle">모델 회사</text>
+<text x="1010.0" y="440.6" font-size="16" font-weight="400" fill="#4a4a4a" text-anchor="middle">데이터 보관 안 하는 곳만</text>
+<text x="1010.0" y="463.0" font-size="16" font-weight="400" fill="#4a4a4a" text-anchor="middle">(확인 필요)</text>
+<rect x="420" y="600" width="350" height="110" rx="10" fill="#e9f5ec" stroke="#3f8a55" stroke-width="2"/>
+<text x="595.0" y="638.2" font-size="18" font-weight="700" fill="#1a1a1a" text-anchor="middle">채점</text>
+<text x="595.0" y="660.6" font-size="16" font-weight="400" fill="#4a4a4a" text-anchor="middle">기록된 출력으로 채점</text>
+<text x="595.0" y="683.0" font-size="16" font-weight="400" fill="#4a4a4a" text-anchor="middle">같은 기록 → 같은 점수</text>
+<path d="M 330 230 L 420 230" fill="none" stroke="#555555" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="346.9" y="208.0" width="56.2" height="21" fill="#ffffff" opacity="0.92"/>
+<text x="375.0" y="222.0" font-size="14" font-weight="400" fill="#4a4a4a" text-anchor="middle">글 요청</text>
+<path d="M 770 230 L 860 230" fill="none" stroke="#555555" stroke-width="2" marker-end="url(#ah)"/>
+<path d="M 1010 310 L 1010 360" fill="none" stroke="#555555" stroke-width="2" marker-end="url(#ah)"/>
+<path d="M 420 440 L 330 440" fill="none" stroke="#555555" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="339.9" y="418.0" width="70.2" height="21" fill="#ffffff" opacity="0.92"/>
+<text x="375.0" y="432.0" font-size="14" font-weight="400" fill="#4a4a4a" text-anchor="middle">예산 초과</text>
+<path d="M 595 510 L 595 600" fill="none" stroke="#555555" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="600.0" y="546" width="38.0" height="21" fill="#ffffff" opacity="0.92"/>
+<text x="605" y="560" font-size="14" font-weight="400" fill="#4a4a4a" text-anchor="start">기록</text>
+<rect x="860" y="590" width="300" height="130" rx="10" fill="#fbeaea" stroke="#b54a4a" stroke-width="2" stroke-dasharray="6 5"/>
+<text x="1010.0" y="638.2" font-size="18" font-weight="700" fill="#1a1a1a" text-anchor="middle">미결</text>
+<text x="1010.0" y="660.6" font-size="16" font-weight="400" fill="#4a4a4a" text-anchor="middle">누가 내나 · 답 차이</text>
+<text x="1010.0" y="683.0" font-size="16" font-weight="400" fill="#4a4a4a" text-anchor="middle">숨긴 과제 누출</text>
+</svg>

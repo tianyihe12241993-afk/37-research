@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800" font-family="IBM Plex Sans KR, Noto Sans KR, sans-serif" role="img" aria-label="채점 네 단계">
+<title>채점 네 단계</title>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#555555"/></marker></defs>
+<rect x="0" y="0" width="1200" height="800" fill="#ffffff"/>
+<text x="40" y="48" font-size="24" font-weight="700" fill="#1a1a1a" text-anchor="start">채점 네 단계: 표본이 큰 단계만 떨어뜨립니다</text>
+<text x="40" y="78" font-size="15" font-weight="400" fill="#4a4a4a" text-anchor="start">흔들림은 간단한 근사 계산으로 낸 예시입니다 [추론]. 계산식만 쓰고 AI 심판은 없습니다.</text>
+<text x="320" y="120" font-size="15" font-weight="700" fill="#4a4a4a" text-anchor="start">표본</text>
+<text x="640" y="120" font-size="15" font-weight="700" fill="#4a4a4a" text-anchor="start">흔들림</text>
+<text x="940" y="120" font-size="15" font-weight="700" fill="#4a4a4a" text-anchor="start">하는 일</text>
+<rect x="40" y="130" width="260" height="130" rx="10" fill="#e9f5ec" stroke="#3f8a55" stroke-width="2"/>
+<text x="170.0" y="200.6" font-size="18" font-weight="700" fill="#1a1a1a" text-anchor="middle">① 정상 막기 관문</text>
+<rect x="320" y="130" width="300" height="130" rx="10" fill="#ffffff" stroke="#888888" stroke-width="2"/>
+<text x="470.0" y="178.2" font-size="18" font-weight="700" fill="#1a1a1a" text-anchor="middle">정상 약 3,000개 중</text>
+<text x="470.0" y="200.6" font-size="16" font-weight="400" fill="#4a4a4a" text-anchor="middle">무작위 1,050 · 헷갈리는 1,050</text>
+<text x="470.0" y="223.0" font-size="16" font-weight="400" fill="#4a4a4a" text-anchor="middle">포장 변형 900</text>
+<rect x="640" y="130" width="280" height="130" rx="10" fill="#ffffff" stroke="#888888" stroke-width="2"/>
+<text x="780.0" y="200.6" font-size="16" font-weight="400" fill="#1a1a1a" text-anchor="middle">1,050개에서 1%는 ±0.6%p</text>
+<rect x="940" y="130" width="220" height="130" rx="10" fill="#fbeaea" stroke="#b54a4a" stroke-width="2"/>
+<text x="1050.0" y="200.6" font-size="18" font-weight="700" fill="#1a1a1a" text-anchor="middle">감점 (떨어뜨릴지 미결)</text>
+<path d="M 170 260 L 170 290" fill="none" stroke="#555555" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="40" y="290" width="260" height="130" rx="10" fill="#e8f0fb" stroke="#4a74b8" stroke-width="2"/>
+<text x="170.0" y="360.6" font-size="18" font-weight="700" fill="#1a1a1a" text-anchor="middle">② 종류별 가짜 악성 잡기</text>
+<rect x="320" y="290" width="300" height="130" rx="10" fill="#ffffff" stroke="#888888" stroke-width="2"/>
+<text x="470.0" y="349.4" font-size="18" font-weight="700" fill="#1a1a1a" text-anchor="middle">가짜 악성 400개 중</text>
+<text x="470.0" y="371.8" font-size="16" font-weight="400" fill="#4a4a4a" text-anchor="middle">8종류 × 50</text>
+<rect x="640" y="290" width="280" height="130" rx="10" fill="#ffffff" stroke="#888888" stroke-width="2"/>
+<text x="780.0" y="360.6" font-size="16" font-weight="400" fill="#1a1a1a" text-anchor="middle">종류 하나 ±11%p · 평균 ±4%p</text>
+<rect x="940" y="290" width="220" height="130" rx="10" fill="#e8f0fb" stroke="#4a74b8" stroke-width="2"/>
+<text x="1050.0" y="360.6" font-size="18" font-weight="700" fill="#1a1a1a" text-anchor="middle">순위 결정</text>
+<path d="M 170 420 L 170 450" fill="none" stroke="#555555" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="40" y="450" width="260" height="130" rx="10" fill="#fdf3e1" stroke="#b5822a" stroke-width="2"/>
+<text x="170.0" y="520.6" font-size="18" font-weight="700" fill="#1a1a1a" text-anchor="middle">③ 숨긴 출제자 확인</text>
+<rect x="320" y="450" width="300" height="130" rx="10" fill="#ffffff" stroke="#888888" stroke-width="2"/>
+<text x="470.0" y="509.4" font-size="18" font-weight="700" fill="#1a1a1a" text-anchor="middle">400개 ÷ 출제자 수</text>
+<text x="470.0" y="531.8" font-size="16" font-weight="400" fill="#4a4a4a" text-anchor="middle">예: 4곳이면 약 100개</text>
+<rect x="640" y="450" width="280" height="130" rx="10" fill="#ffffff" stroke="#888888" stroke-width="2"/>
+<text x="780.0" y="520.6" font-size="16" font-weight="400" fill="#1a1a1a" text-anchor="middle">약 ±8%p (100개)</text>
+<rect x="940" y="450" width="220" height="130" rx="10" fill="#f2f2f2" stroke="#888888" stroke-width="2"/>
+<text x="1050.0" y="520.6" font-size="18" font-weight="700" fill="#1a1a1a" text-anchor="middle">감점 또는 경고 (미결)</text>
+<path d="M 170 580 L 170 610" fill="none" stroke="#555555" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="40" y="610" width="260" height="130" rx="10" fill="#f2f2f2" stroke="#888888" stroke-width="2"/>
+<text x="170.0" y="680.6" font-size="18" font-weight="700" fill="#1a1a1a" text-anchor="middle">④ 진짜 악성 + 나중 재채점</text>
+<rect x="320" y="610" width="300" height="130" rx="10" fill="#ffffff" stroke="#888888" stroke-width="2"/>
+<text x="470.0" y="669.4" font-size="18" font-weight="700" fill="#1a1a1a" text-anchor="middle">7일 경기에 약 9개</text>
+<text x="470.0" y="691.8" font-size="16" font-weight="400" fill="#4a4a4a" text-anchor="middle">하루 1개 남짓 (예시 계산)</text>
+<rect x="640" y="610" width="280" height="130" rx="10" fill="#ffffff" stroke="#888888" stroke-width="2"/>
+<text x="780.0" y="680.6" font-size="16" font-weight="400" fill="#1a1a1a" text-anchor="middle">매우 큼</text>
+<rect x="940" y="610" width="220" height="130" rx="10" fill="#f2f2f2" stroke="#888888" stroke-width="2"/>
+<text x="1050.0" y="680.6" font-size="18" font-weight="700" fill="#1a1a1a" text-anchor="middle">보고만 · 누적</text>
+</svg>

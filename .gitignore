@@ -12,3 +12,9 @@ __pycache__/
 *.pyc
 # keep Codex prompt files local
 .claude/
+
+# ClawHub download (may contain malicious skills): never in git
+data/clawhub/
+
+# P0 trial generated items + raw outputs (validator secrets; never in git)
+data/p0/

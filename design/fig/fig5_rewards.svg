@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 680" width="1200" height="680" font-family="IBM Plex Sans KR, Noto Sans KR, sans-serif" role="img" aria-label="보상 흐름">
+<title>보상 흐름</title>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#555555"/></marker></defs>
+<rect x="0" y="0" width="1200" height="680" fill="#ffffff"/>
+<text x="40" y="48" font-size="24" font-weight="700" fill="#1a1a1a" text-anchor="start">보상 흐름</text>
+<text x="40" y="78" font-size="15" font-weight="400" fill="#4a4a4a" text-anchor="start">비율은 비텐서 기본값(100 중). 처음 약 4주는 서브넷 몫 자체가 작습니다(7일 0.6%, 17일 2.5%, 최종 몫 대비).</text>
+<rect x="440" y="110" width="320" height="90" rx="10" fill="#f0ecfa" stroke="#7559b0" stroke-width="2"/>
+<text x="600.0" y="149.4" font-size="18" font-weight="700" fill="#1a1a1a" text-anchor="middle">서브넷이 받는 알파</text>
+<text x="600.0" y="171.8" font-size="16" font-weight="400" fill="#4a4a4a" text-anchor="middle">100</text>
+<rect x="40" y="270" width="340" height="110" rx="10" fill="#fdf3e1" stroke="#b5822a" stroke-width="2"/>
+<text x="210.0" y="319.4" font-size="18" font-weight="700" fill="#1a1a1a" text-anchor="middle">마이너 41</text>
+<text x="210.0" y="341.8" font-size="16" font-weight="400" fill="#4a4a4a" text-anchor="middle">고정 기준선을 넘은 만큼</text>
+<rect x="430" y="270" width="340" height="110" rx="10" fill="#e8f0fb" stroke="#4a74b8" stroke-width="2"/>
+<text x="600.0" y="330.6" font-size="18" font-weight="700" fill="#1a1a1a" text-anchor="middle">밸리데이터 · 스테이커 41</text>
+<rect x="820" y="270" width="340" height="110" rx="10" fill="#f2f2f2" stroke="#888888" stroke-width="2"/>
+<text x="990.0" y="319.4" font-size="18" font-weight="700" fill="#1a1a1a" text-anchor="middle">소유자 18</text>
+<text x="990.0" y="341.8" font-size="16" font-weight="400" fill="#4a4a4a" text-anchor="middle">AI 중계 비용 재원 후보 (미결)</text>
+<path d="M 520 200 L 210 270" fill="none" stroke="#555555" stroke-width="2" marker-end="url(#ah)"/>
+<path d="M 600 200 L 600 270" fill="none" stroke="#555555" stroke-width="2" marker-end="url(#ah)"/>
+<path d="M 680 200 L 990 270" fill="none" stroke="#555555" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="40" y="450" width="340" height="120" rx="10" fill="#fdf3e1" stroke="#b5822a" stroke-width="2"/>
+<text x="210.0" y="504.4" font-size="18" font-weight="700" fill="#1a1a1a" text-anchor="middle">처음: 상위 여럿에 나눔</text>
+<text x="210.0" y="526.8" font-size="16" font-weight="400" fill="#4a4a4a" text-anchor="middle">예: 상위 5명 + 1위 가산</text>
+<rect x="430" y="450" width="340" height="120" rx="10" fill="#ffffff" stroke="#888888" stroke-width="2"/>
+<text x="600.0" y="504.4" font-size="18" font-weight="700" fill="#1a1a1a" text-anchor="middle">경기 사이 순위 유지를 잼</text>
+<text x="600.0" y="526.8" font-size="16" font-weight="400" fill="#4a4a4a" text-anchor="middle">다음 경기에도 순위가 같은지 공개</text>
+<rect x="820" y="450" width="340" height="120" rx="10" fill="#fdf3e1" stroke="#b5822a" stroke-width="2"/>
+<text x="990.0" y="504.4" font-size="18" font-weight="700" fill="#1a1a1a" text-anchor="middle">그 뒤: 1위 쪽으로 모음</text>
+<text x="990.0" y="526.8" font-size="16" font-weight="400" fill="#4a4a4a" text-anchor="middle">순위가 잘 유지될 때만</text>
+<path d="M 210 380 L 210 450" fill="none" stroke="#555555" stroke-width="2" marker-end="url(#ah)"/>
+<path d="M 380 510 L 430 510" fill="none" stroke="#555555" stroke-width="2" marker-end="url(#ah)"/>
+<path d="M 770 510 L 820 510" fill="none" stroke="#555555" stroke-width="2" marker-end="url(#ah)"/>
+<text x="40" y="620" font-size="15" font-weight="400" fill="#4a4a4a" text-anchor="start">가중치를 소유자 UID로 보내면 마이너 몫이 타고, 그 비율만큼 서브넷 몫이 깎입니다. 그래서 첫 주에도 소유자 UID로 보내지 않습니다.</text>
+</svg>
