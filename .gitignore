@@ -18,3 +18,6 @@ data/clawhub/
 
 # P0 trial generated items + raw outputs (validator secrets; never in git)
 data/p0/
+
+# P0 prototype task generator and scoring scripts: validator secret, kept local only
+tools/p0/
