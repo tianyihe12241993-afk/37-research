@@ -1,5 +1,7 @@
 # J Mercury "miners run live deployments" subnet idea — research state
 
+COMPACT-SAFE RESUME (02:2xZ 12-02): user latest (verbatim): "작업하는동안 론문들좀 공부하게 서브넷주제와 관련한 론문들좀 대달라." -> reading list notes/AI_reading_list_20261202.md (51 arXiv links, 60 IDs checked on arxiv.org abs pages; arXiv API 403 from this host, abs pages OK) committed a3235d3; reply Korean. Scoring re-review reply already sent.
+  ClawHub worker a22026ce6816b54a3 ENDED EARLY ("I'll wait") while fetch still runs: PID 2809250 tools/clawhub/fetch_content.py, 2600/5000 at 02:17Z (~25/min, 0 errors) -> ETA ~03:55Z. Waiter bash b5se2tdg5 fires on exit. THEN: SendMessage worker a22026ce6816b54a3 to run build_manifest.py + write SUMMARY.md (see data/clawhub/PROGRESS.txt), review, commit tools/clawhub, report Korean. P0 worker a6c040b351669b533 still running (run2 v2 scan).
 ## COMPACT-SAFE RESUME 2026-12-01T15:34Z (U landed; writing C4 + B4 novelty)
 User latest words (verbatim): "가보구 그래. 실례로 현재까지 공식연구결과나 그런데 없던가 그런 새로운거. 그리고 우리서브넷 이름부터 달아야돼겠다." + name answer "Winnow (추천)". Last reply to user (~15:33Z) gave options 0-3 table + asked: rename public repos 37/37-web now or after draft? (no answer yet).
 RUNNING: nothing (both workers done).
