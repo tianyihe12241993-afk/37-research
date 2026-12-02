@@ -25,7 +25,7 @@
 <rect x="730" y="120" width="200" height="150" rx="10" fill="#e9f5ec" stroke="#3f8a55" stroke-width="2"/>
 <text x="830.0" y="167.0" font-size="18" font-weight="700" fill="#1a1a1a" text-anchor="middle">채점</text>
 <text x="830.0" y="189.4" font-size="16" font-weight="400" fill="#4a4a4a" text-anchor="middle">6–7일</text>
-<text x="830.0" y="211.8" font-size="16" font-weight="400" fill="#4a4a4a" text-anchor="middle">계산식 4단계</text>
+<text x="830.0" y="211.8" font-size="16" font-weight="400" fill="#4a4a4a" text-anchor="middle">정답 확인 → 계산식</text>
 <text x="830.0" y="234.2" font-size="16" font-weight="400" fill="#4a4a4a" text-anchor="middle">반올림 점수 공개</text>
 <path d="M 930 195 L 960 195" fill="none" stroke="#555555" stroke-width="2" marker-end="url(#ah)"/>
 <rect x="960" y="120" width="200" height="150" rx="10" fill="#fdf3e1" stroke="#b5822a" stroke-width="2"/>
