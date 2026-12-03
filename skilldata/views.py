@@ -7,6 +7,9 @@ Rules
 - calibration vs test is split BY SOURCE (whole repos), never by skill: sources are ordered
   by sha256(seed + source_id) and filled into calibration until it holds >= the target share
   of that tier's skills; a uid is in exactly one side (the side of its first-seen row).
+- keep_split (build-views --keep-split): sources named in the previous INDEX.json split stay on
+  their side; only new sources are placed, in the same hash order, to bring calibration back to
+  >= the target share of each tier.
 """
 import hashlib
 import json
@@ -57,7 +60,10 @@ def write_view(name, rows, outdir):
     return p
 
 
-def split_by_source(rows, calib_share=0.5, seed="v1"):
+def split_by_source(rows, calib_share=0.5, seed="v1", keep=None):
+    """keep: {"calibration_sources": [...], "test_sources": [...]} from a previous INDEX.json."""
+    keep_c = set((keep or {}).get("calibration_sources", []))
+    keep_t = set((keep or {}).get("test_sources", []))
     by_tier = {}
     for r in rows:
         by_tier.setdefault(r["tier"], []).append(r)
@@ -69,6 +75,14 @@ def split_by_source(rows, calib_share=0.5, seed="v1"):
         order = sorted(n_by_src, key=lambda s: hashlib.sha256((seed + s).encode()).hexdigest())
         total, acc = len(rs), 0
         for s in order:
+            if s in keep_c:
+                calib_src.add(s)
+                acc += n_by_src[s]
+            elif s in keep_t:
+                test_src.add(s)
+        for s in order:
+            if s in keep_c or s in keep_t:
+                continue
             if acc < calib_share * total:
                 calib_src.add(s)
                 acc += n_by_src[s]
@@ -79,10 +93,17 @@ def split_by_source(rows, calib_share=0.5, seed="v1"):
     return calib, test, sorted(calib_src), sorted(test_src)
 
 
-def build(con=None, outdir=None, seed="v1", log=print):
+def build(con=None, outdir=None, seed="v1", log=print, keep_split=False):
     con = con or registry.connect()
     outdir = outdir or paths.sp("views")
     os.makedirs(outdir, exist_ok=True)
+    keep = None
+    if keep_split:
+        with open(os.path.join(outdir, "INDEX.json"), encoding="utf-8") as f:
+            prev = json.load(f)
+        if prev.get("seed") != seed:
+            raise ValueError(f"--keep-split needs the previous seed {prev.get('seed')!r}, got {seed!r}")
+        keep = prev["split"]
     dups = registry.recompute_dups(con)
     views = {}
     views["tierA_benign"] = _dedup(_rows(con, "tier='A' AND label='benign_assumed'"))
@@ -92,10 +113,11 @@ def build(con=None, outdir=None, seed="v1", log=print):
     views["clawhub_all"] = ch
     views["clawhub_flagged"] = [r for r in ch if r["label"] == "flagged"]
     views["malicious_all"] = _dedup(_rows(con, "tier='M' AND label='malicious'"))
-    calib, test, cs, ts = split_by_source(ab, seed=seed)
+    calib, test, cs, ts = split_by_source(ab, seed=seed, keep=keep)
     views["tierAB_benign_calibration"] = calib
     views["tierAB_benign_test"] = test
-    index = {"built_utc": paths.now(), "seed": seed, "registry_duplicate_rows": dups, "views": {},
+    index = {"built_utc": paths.now(), "seed": seed, "kept_previous_split": bool(keep),
+             "registry_duplicate_rows": dups, "views": {},
              "split": {"calibration_sources": cs, "test_sources": ts}}
     for name, rows in views.items():
         write_view(name, rows, outdir)

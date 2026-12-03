@@ -313,6 +313,24 @@ class TestRegistry(unittest.TestCase):
         self.assertFalse({r["skill_uid"] for r in cal} & {r["skill_uid"] for r in test})
         self.assertGreaterEqual(len(cal), 15)
 
+    def test_split_keep_previous_sides(self):
+        for i in range(4):
+            for j in range(5):
+                registry.upsert_skill(self.con, self.row(f"r{i}/{j}", f"u{i}-{j}", src=f"github:o/r{i}"))
+        rows = views._dedup(views._rows(self.con, "1=1"))
+        _, _, cs0, ts0 = views.split_by_source(rows)
+        for i in range(4, 12):
+            for j in range(5):
+                registry.upsert_skill(self.con, self.row(f"r{i}/{j}", f"u{i}-{j}", src=f"github:o/r{i}"))
+        rows = views._dedup(views._rows(self.con, "1=1"))
+        cal, test, cs, ts = views.split_by_source(rows, keep={"calibration_sources": cs0, "test_sources": ts0})
+        self.assertTrue(set(cs0) <= set(cs) and set(ts0) <= set(ts))
+        self.assertFalse(set(cs) & set(ts))
+        self.assertEqual(len(cal) + len(test), 60)
+        self.assertGreaterEqual(len(cal), 30)
+        # no keep = same as before this option existed
+        self.assertEqual(views.split_by_source(rows)[2:], views.split_by_source(rows, keep=None)[2:])
+
 
 class TestClawhub(unittest.TestCase):
     def test_tag_and_label(self):

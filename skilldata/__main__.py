@@ -2,12 +2,12 @@
 
   init                                  create the store layout and the registry schema
   status [--json] [--no-disk]           counts, ClawHub progress, errors, disk
-  register github --list FILE [--fetch] [--update]
+  register github --list FILE [--fetch] [--update] [--jobs 1|2] [--load-max 20]
   register clawhub-legacy               re-home + register the 12-02 ClawHub run
   register examples                     poc/examples as tier H
   collect clawhub [--min-interval 1.0] [--jitter 0.3] [--limit N] [--reuse-list]
   collect datasets [--only S4,S5] [--list]
-  build-views [--seed v1]
+  build-views [--seed v1] [--keep-split]
   uid DIR                               print skill_uid of a folder
 """
 import argparse
@@ -30,6 +30,8 @@ def main(argv=None):
     rg.add_argument("--list", default=None)
     rg.add_argument("--fetch", action="store_true", help="clone repos missing from the store")
     rg.add_argument("--update", action="store_true", help="git pull --depth 1 existing clones")
+    rg.add_argument("--jobs", type=int, default=1, help="clones at a time (max 2)")
+    rg.add_argument("--load-max", type=float, default=20.0, help="pause clones while load1 is above this")
     co = sub.add_parser("collect")
     co.add_argument("what", choices=["clawhub", "datasets"])
     co.add_argument("--min-interval", type=float, default=1.0)
@@ -41,6 +43,8 @@ def main(argv=None):
     co.add_argument("--list", action="store_true", help="datasets: print the catalog and exit")
     bv = sub.add_parser("build-views")
     bv.add_argument("--seed", default="v1")
+    bv.add_argument("--keep-split", action="store_true",
+                    help="keep sources on their side from the previous INDEX.json; place only new ones")
     u = sub.add_parser("uid")
     u.add_argument("dir")
     a = ap.parse_args(argv)
@@ -58,7 +62,9 @@ def main(argv=None):
             from . import github
             if not a.list:
                 ap.error("register github needs --list FILE")
-            ok, err = github.register(a.list, fetch=a.fetch, update=a.update)
+            if not 1 <= a.jobs <= github.MAX_JOBS:
+                ap.error(f"--jobs must be 1..{github.MAX_JOBS}")
+            ok, err = github.register(a.list, fetch=a.fetch, update=a.update, jobs=a.jobs, load_max=a.load_max)
             print(f"github: {ok} skill rows written/updated, {err} repo errors")
         elif a.what == "clawhub-legacy":
             from . import clawhub
@@ -82,7 +88,7 @@ def main(argv=None):
         datasets.collect(only=a.only.split(",") if a.only else None, min_interval=a.min_interval)
     elif a.cmd == "build-views":
         from . import views
-        idx = views.build(seed=a.seed)
+        idx = views.build(seed=a.seed, keep_split=a.keep_split)
         print(json.dumps({k: v["skills"] for k, v in idx["views"].items()}, indent=1))
     elif a.cmd == "uid":
         from . import uid
