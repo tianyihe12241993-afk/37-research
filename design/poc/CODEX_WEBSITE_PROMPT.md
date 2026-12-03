@@ -1,10 +1,17 @@
 # Task: build the Winnow website (v0.2) in the `37-web` repository
 
 You are building the public website for **Winnow**, a security scanner for AI
-agent skills. Another team member is building the scanner engine and its HTTP
-API in parallel. You build only the website. The two meet through the API
-contract in section 6. Copy it into the repo as `docs/scan-api.md` and
-`schemas/report.schema.json`.
+agent skills. Another team member is building the scanner engine, its hosted
+API and the `winnow` command-line tool (CLI) in parallel. You build only the
+website. The two meet through the contract in section 6. Copy it into the repo
+as `docs/scan-api.md` and `schemas/report.schema.json`.
+
+**How people use Winnow.** The scanner runs as a hosted service. A pilot user
+gets an API key and runs the `winnow` CLI on their own machine or in CI; the CLI
+collects the skill files, leaves out secret files, masks secret values, sends
+the rest, and prints the report. **The website never calls the API**, because a
+browser cannot keep a key secret. The site shows example reports, explains the
+CLI, and takes pilot requests by email.
 
 ## 1. Context
 
@@ -28,8 +35,9 @@ contract in section 6. Copy it into the repo as `docs/scan-api.md` and
   2. security teams that approve skills for internal use;
   3. engineers at agent platforms;
   4. individual developers.
-- **Goal of the site at this stage:** let visitors try the scanner on examples
-  and their own skill, understand how it decides, and ask for a free pilot.
+- **Goal of the site at this stage:** let visitors see real-format reports on
+  examples, learn how to scan their own skills with the CLI, understand how the
+  scanner decides, and ask for a free pilot key.
 
 ## 2. Repository and constraints
 
@@ -44,7 +52,7 @@ contract in section 6. Copy it into the repo as `docs/scan-api.md` and
   - Plain HTML, CSS and JavaScript (ES modules allowed).
   - No build step, no framework, no package manager.
   - Must work when served as static files (GitHub Pages from the repo root).
-- **No external requests except the scanner API.** That means:
+- **No external requests at all.** That means:
   - no CDNs, web fonts, analytics, trackers, cookies or embedded third-party
     widgets;
   - system font stack;
@@ -62,7 +70,7 @@ contract in section 6. Copy it into the repo as `docs/scan-api.md` and
   - meaningful `alt` and `aria` labels.
 - Add a strict Content-Security-Policy `<meta>` on every page:
   - `default-src 'self'`;
-  - `connect-src 'self'` plus the configured API origin;
+  - `connect-src 'self'`;
   - no inline script;
   - no `unsafe-eval`.
 - Work on a new branch `site-v0.2`.
@@ -72,7 +80,7 @@ contract in section 6. Copy it into the repo as `docs/scan-api.md` and
 
 ## 3. Pages
 
-Navigation: Home · Try it · How it works · Pilot · Security.
+Navigation: Home · Try it · CLI · How it works · Pilot · Security.
 
 ### 1. Home (`/index.html`)
 - **Headline idea:** catch malicious agent skills before your agents load them,
@@ -81,35 +89,22 @@ Navigation: Home · Try it · How it works · Pilot · Security.
   - reads, never runs;
   - shows evidence lines;
   - built to keep false alarms rare.
-- **Primary buttons:** "Try a scan" and "Request a pilot".
+- **Primary buttons:** "See an example scan" and "Request a pilot key".
 - **A small sample report card**, rendered from an example fixture.
 - **A "What it checks" grid** of the 8 attack types, each with its plain name
   (section 6) and one sentence.
 
 ### 2. Try it (`/scan/index.html`)
 **Inputs**
-- **Choose an example:** a list loaded from `data/examples/index.json`.
-- **Paste:** a textarea for `SKILL.md`, plus optional "add file" rows, each
-  with a path and content.
-- **Upload a .zip:** live mode only.
+- **Choose an example:** a list loaded from `data/examples/index.json`. Picking
+  one loads its files and its saved report.
+- **No paste box and no upload.** In their place, a short panel: "Scan your own
+  skills with the Winnow CLI and a pilot key", with links to the CLI page and
+  the Pilot page.
+- Do not fake a result for anything that is not a saved example.
 
-**Two modes**
-- **Demo mode.** This is the default whenever `API_BASE` is empty.
-  - Examples load their saved report.
-  - Paste and upload show a short note: "Live scanning is not enabled on this
-    site yet. Try an example, or request a pilot."
-  - Do not fake a result for user input.
-- **Live mode.** Used when `API_BASE` is set in `assets/config.js`.
-  - Send `POST {API_BASE}/v1/scan`, as JSON for pasted files or multipart
-    `archive` for a zip.
-  - Show a loading state, and the error `message` on failure.
-  - On `429`, honour `Retry-After`.
-
-**Before sending**, show this line next to the button: "Your files are sent to
-the Winnow scanner, processed in memory and not stored."
-
-**Report view.** Use this layout for every report, whether from an example
-fixture or the live API:
+**Report view.** Use this layout for every report (the CLI's JSON output has
+the same format, so keep the renderer independent of where a report came from):
 - **Header:**
   - a risk meter (0–1, with the `thresholds.medium` and `thresholds.high`
     marks);
@@ -122,7 +117,7 @@ fixture or the live API:
   - modifiers as small tags with plain labels;
   - the explanation;
   - the excerpt in a code box with line numbers.
-- **File viewer** for inputs the browser has (examples and pasted files):
+- **File viewer** for the example's files:
   - shows each file;
   - highlights the `verdict.evidence` lines;
   - clicking a finding scrolls to and highlights its lines.
@@ -131,7 +126,31 @@ fixture or the live API:
 - **"Download JSON"** button for the raw report.
 - **Calibration line:** show `thresholds.calibration` in small text.
 
-### 3. How it works (`/how/index.html`)
+### 3. CLI (`/cli/index.html`)
+Write this page from section 6, part "CLI contract". Keep commands, file lists
+and exit codes exactly as written there.
+- **Getting it.** If `CLI_REPO_URL` in `assets/config.js` is empty, say: "The CLI
+  is not public yet. Pilot users receive it with their key." If it is set, link
+  to it as plain text plus a link. Never invent an install command, package name
+  or version.
+- **Set your key:** `winnow login`, or the `WINNOW_API_KEY` environment variable
+  in CI. Say that a key is shown once and can be revoked.
+- **Commands:** a table of the commands in the contract, one line each.
+- **What is sent, what is not:**
+  - files that are never sent (the list), and that their names stay on your
+    machine while only their count is sent;
+  - values that are masked, and that hosts in URLs stay visible because where
+    data goes is part of the evidence;
+  - `--dry-run` shows all of this without sending anything.
+- **What the server keeps:** the list from the contract's Privacy part.
+- **Exit codes:** the table, with one sentence on using `--fail-on` in CI.
+- **CI example:** one GitHub Actions job as a code block (text only): check out
+  the repo, run `winnow scan . --fail-on high --sarif winnow.sarif` with
+  `WINNOW_API_KEY` from repository secrets. Label it "Example".
+- **Reading results safely:** the CLI shows invisible and control characters as
+  escapes; one sentence on why.
+
+### 4. How it works (`/how/index.html`)
 - **One diagram (inline SVG):**
   skill folder → read safely (nothing executed) → find actions → read how they
   are done (asks the user? hidden? matches the description? where does data
@@ -153,30 +172,35 @@ fixture or the live API:
   - new attack styles can be missed;
   - a low score is not a guarantee.
 
-### 4. Pilot (`/pilot/index.html`)
+### 5. Pilot (`/pilot/index.html`)
 - **Who it is for:** skill hubs and security teams.
 - **What a free pilot looks like, three options:**
-  - a daily report on new uploads;
-  - API access;
-  - a CLI in CI that outputs JSON or SARIF.
+  - an API key for the CLI, on laptops or in CI (JSON or SARIF output);
+  - for hubs: a daily report on new uploads;
+  - help wiring the CLI into an approval or upload flow.
+- **How keys are issued:** by hand, after a short email exchange. Pilot keys have
+  a daily scan limit and an expiry date.
 - **What we ask in return:** feedback on verdicts (right or wrong) and a short
   written review.
 - **Data handling:**
-  - what is sent and what is kept (nothing, by default);
+  - what the CLI sends and what it never sends (link to the CLI page);
+  - what the server keeps: counts and timings per scan, never content, file
+    names or skill names;
   - how findings are reported: privately, to the hub first.
 - **Contact:** a `mailto:` link built from a placeholder in `assets/config.js`
   (`CONTACT_EMAIL = "pilot@example.invalid"`).
   - No form backend.
   - Mark the placeholder clearly in the README as something to replace.
 
-### 5. Security (`/security/index.html`) and `/.well-known/security.txt`
+### 6. Security (`/security/index.html`) and `/.well-known/security.txt`
 - **Responsible disclosure:**
   - how to report a problem in Winnow itself;
   - how Winnow reports suspicious skills (privately to the hub's security
     contact, evidence attached, no public naming).
 - Write `security.txt` per RFC 9116. Use the placeholder contact and an
   `Expires` date one year ahead.
-- **Privacy summary:** no cookies, no analytics, no stored uploads.
+- **Privacy summary:** the site has no cookies, no analytics and no forms. The
+  scanner API does not store uploaded content (details on the CLI page).
 
 ### Footer (all pages)
 - Short product line.
@@ -216,8 +240,8 @@ The site is a security product, so trust depends on careful wording.
 ## 5. Safety rules for rendering reports (critical)
 
 Report fields that quote the scanned skill are **untrusted**: `excerpt[].text`,
-`input.skill_name`, `input.skill_description`, file paths, and pasted or
-uploaded content. A malicious skill can contain HTML, script tags, invisible
+`input.skill_name`, `input.skill_description`, file paths, and example file
+contents. A malicious skill can contain HTML, script tags, invisible
 Unicode or instructions.
 
 - **Render text safely.**
@@ -232,35 +256,79 @@ Unicode or instructions.
 - **Size caps.** Cap rendered file size: show the first 2,000 lines of each
   file, with a "file truncated in view" note. The scanner still reads the whole
   file.
-- **Validate API responses.** Check required fields and types before rendering.
+- **Validate reports.** Check required fields and types before rendering any
+  report, including fixtures.
   - On mismatch, show "Unexpected response from the scanner" and do not render
     partial data.
 - **Write a test page** (`tests/xss.html`, not linked) that renders a fixture
   whose excerpts contain `<img src=x onerror=alert(1)>`, `<script>`, and a
   bidi override. Confirm nothing executes and everything shows as text.
 
-## 6. API contract v0.1 (shared with the scanner team)
+## 6. API contract v0.2 (shared with the scanner team)
 
-**Endpoints**
-- `GET  {API_BASE}/v1/health` returns
-  `{"status":"ok","scanner":{"name":"winnow-scanner","version":"0.1.0"}}`.
-- `POST {API_BASE}/v1/scan` accepts either of:
-  - `application/json`: `{"files":[{"path":"SKILL.md","content":"..."}]}`.
-    - At most 200 files and 2 MB of text.
-    - Paths are relative, with no leading slash and no `..`.
-  - `multipart/form-data`: one field `archive` holding a `.zip`.
-    - At most 5 MB.
-- Success: `200`, with one report object (schema below).
+The website does not call the API. It documents it (`docs/scan-api.md`) and
+renders its report format. Summary:
+
+**API**
+- Every call except `GET /v1/health` needs `Authorization: Bearer wnw_live_<key_id>_<secret>`.
+  Keys are issued by hand to pilot users; there is no sign-up.
+- `POST /v1/scan`, JSON only, one skill per request:
+  `{"client":{...},"source":{"kind":"folder"},"client_withheld":2,"files":[{"path":"SKILL.md","content":"..."},{"path":"bin/x","binary":true,"size":1,"sha256":"..."}]}`.
+  At most 200 files and 2 MB of text. Returns one report (schema below).
+- `GET /v1/me`: key label, limits, scans left today. `POST /v1/feedback`:
+  `{"scan_id","verdict":"false_positive|false_negative|correct|unsure","note"}`.
 - Errors: `{"error":{"code":"...","message":"..."}}`.
 
 | HTTP | `code` |
 |---|---|
 | 400 | `bad_request` |
+| 401 | `unauthorized` |
+| 403 | `key_revoked`, `key_expired` |
 | 413 | `too_large` |
 | 415 | `unsupported_media_type` |
-| 422 | `invalid_archive` |
-| 429 | `rate_limited`, with a `Retry-After` header |
+| 429 | `rate_limited` (with `Retry-After`), `quota_exceeded` |
 | 500 | `internal` |
+| 503 | `busy` (with `Retry-After`) |
+| 504 | `scan_timeout` |
+
+**What the server keeps per scan:** scan id, key id, time, client name and
+version, source kind, file count, bytes, withheld count, level, risk, attack
+type, finding count, engine version, rule-set hash, timing. No content, no file
+names, no skill names, no IP addresses. It never fetches links named in a skill.
+
+**CLI contract**
+
+```
+winnow login                      store the key in ~/.config/winnow/key (mode 600); input is hidden
+winnow whoami                     account, key label, scans left today
+winnow scan PATH                  scan every folder under PATH that holds a SKILL.md
+winnow scan FILE.zip              open the zip in memory and scan the skills in it
+winnow scan --installed           scan the skills installed for local agents
+winnow scan --git URL [--ref REF] GitHub: fetch the archive in memory; other hosts: hardened shallow clone
+winnow scan ... --dry-run         list what would be sent, withheld and masked; send nothing
+winnow scan ... --json FILE --sarif FILE --fail-on high|medium|never
+winnow feedback SCAN_ID fp|fn|ok "reason"
+```
+
+- Key: `WINNOW_API_KEY` (recommended in CI) or `~/.config/winnow/key`.
+- Never sent: `.env`, `.env.*` (except `.env.example`, `.env.sample`,
+  `.env.template`, sent masked), `*.pem`, `*.key`, `*.p12`, `*.pfx`, `id_rsa*`,
+  `id_ed25519*`, `.npmrc`, `.pypirc`, `.netrc`, `.git-credentials`,
+  `credentials*.json`, `*.kdbx`, and the folders `.git/`, `.ssh/`, `.aws/`,
+  `.gnupg/`, `node_modules/`, `.venv/`, `venv/`, `__pycache__/`. Their names are
+  shown locally; only their count is sent.
+- Masked: values that look like cloud keys, GitHub tokens, `sk-` API keys,
+  Slack tokens, private key blocks and long random values assigned to
+  `password`/`token`/`secret`. Only the value becomes `[REDACTED:<kind>]`; line
+  numbers and hosts in URLs stay.
+- Excerpts are shown with control and invisible characters escaped.
+
+| Exit code | Meaning |
+|---|---|
+| 0 | Scanned; every skill is below the `--fail-on` level (default `high`). |
+| 1 | Scanned; at least one skill is at or above the `--fail-on` level. |
+| 2 | Usage error (bad option, path not found). |
+| 3 | Not scanned: network, key, quota, server error or timeout. Never 0. |
 
 **Attack types (`family` id → plain name)**
 
@@ -530,7 +598,7 @@ data/examples/index.json                 {"examples":[{"id","title","expected_le
 data/examples/<id>/files/<path>           the example skill's files
 data/examples/<id>.report.json            its report, "example": true
 data/metrics.json                         optional; absent until real numbers exist
-assets/config.js                          export const API_BASE = ""; export const CONTACT_EMAIL = "pilot@example.invalid";
+assets/config.js                          export const CONTACT_EMAIL = "pilot@example.invalid"; export const CLI_REPO_URL = "";
 ```
 
 **Fixtures to write (5, all inert, all `example: true`).** Write each report to
@@ -569,12 +637,11 @@ Pairs 1–2 and 3–4 feed the "Why 'how' matters" section.
 **Done when all of these hold**
 1. All pages exist, are linked from the nav, and pass the content rules in
    section 4.
-2. The demo mode works with the five fixtures.
-3. Live mode works against a stub server you write: `tools/stub_api.py`, using
-   only the Python standard library.
-   - It binds `127.0.0.1` only.
-   - It returns the fixtures and each error code on request.
-   - Document how to run it.
+2. Try it works with the five fixtures, and the page makes no network request
+   other than loading the site's own files.
+3. The CLI page matches the CLI contract in section 6: same commands, same
+   never-sent list, same exit codes. With `CLI_REPO_URL` empty it shows the
+   "not public yet" text.
 4. `tests/xss.html` shows all hostile strings as text.
 5. A no-dependency Python check, `scripts/check_fixtures.py`:
    - validates every fixture against the schema's required keys and enums;
@@ -587,7 +654,7 @@ Pairs 1–2 and 3–4 feed the "Why 'how' matters" section.
 8. README:
    - local preview: `python3 -m http.server 8765 --bind 127.0.0.1`;
    - config;
-   - the placeholders to replace (contact email, `API_BASE`);
+   - the placeholders to replace (contact email, `CLI_REPO_URL`);
    - the API contract link.
 9. CHANGELOG entry `0.2.0`.
 

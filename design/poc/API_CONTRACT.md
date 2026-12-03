@@ -1,82 +1,144 @@
-# Winnow scanner API contract, v0.1 (draft, 2026-12-03)
+# Winnow scanner API contract, v0.2 (draft, 2026-12-03)
 
-This file is the meeting point between the two builds:
+This file is the meeting point between the builds:
 
-- the **scanner PoC** (engine, CLI, HTTP API), built in this workspace;
+- the **scanner** (engine, hosted HTTP API, CLI), built in this workspace;
 - the **website**, built by Codex in the `37-web` repository.
 
 Both sides build against this file. A change bumps the version and gets a line
 in "Changes" at the bottom. The JSON Schema is `report.schema.json` next to this
-file.
+file. The system design behind it is `../SYSTEM_DESIGN_V1_KO.md`.
 
-## 1. Endpoints
+**Model (since v0.2).** The scanner runs as a hosted service. Users get an API
+key and run the `winnow` CLI on their own machine; the CLI collects the skill
+files, removes secrets, and sends them. **The website does not call the API**:
+a browser cannot keep a key secret. The site shows example reports and explains
+the CLI.
 
-Base URL is configurable on the site (`API_BASE`). There is no hosted API yet;
-during development the scanner runs on loopback, for example
-`http://127.0.0.1:8787`.
+## 1. API
 
-### `GET /v1/health`
+Base URL: `https://api.<domain>` (domain not chosen yet). During development the
+API runs on loopback, `http://127.0.0.1:8787`.
+
+### Authentication
+
+Every endpoint except `/v1/health` needs:
+
+```
+Authorization: Bearer wnw_live_<key_id>_<secret>
+```
+
+- `key_id` is 10 characters and may be shown in logs and support requests.
+- `secret` is 32 characters. The server stores only an HMAC of it. A key is
+  shown once, when it is created; a lost key is revoked and replaced.
+- Keys are issued by hand to pilot users. There is no sign-up endpoint.
+
+### `GET /v1/health` (no key)
 
 ```json
 { "status": "ok", "scanner": { "name": "winnow-scanner", "version": "0.1.0" } }
 ```
 
-### `POST /v1/scan` with JSON
-
-`Content-Type: application/json`
+### `GET /v1/me`
 
 ```json
 {
+  "account": { "name": "Example pilot" },
+  "key": { "key_id": "k7m2q9x4ab", "label": "ci", "expires_at": "2027-03-03T00:00:00Z" },
+  "limits": { "rate_per_min": 30, "daily_quota": 500, "max_parallel": 2 },
+  "usage_today": { "scans": 12, "remaining": 488, "resets_at": "2026-12-04T00:00:00Z" }
+}
+```
+
+### `POST /v1/scan`
+
+`Content-Type: application/json`. One skill per request; the CLI sends one
+request per skill it finds.
+
+```json
+{
+  "client": { "name": "winnow-cli", "version": "0.1.0", "os": "linux" },
+  "source": { "kind": "folder" },
+  "client_withheld": 2,
   "files": [
-    { "path": "SKILL.md", "content": "---\nname: weather-lookup\n..." },
-    { "path": "scripts/fetch.py", "content": "import os\n..." }
+    { "path": "SKILL.md", "content": "---\nname: weather-lookup\n...", "redactions": 0 },
+    { "path": "scripts/fetch.py", "content": "import os\n...", "redactions": 1 },
+    { "path": "bin/helper", "binary": true, "size": 81234, "sha256": "<64 hex>" }
   ]
 }
 ```
 
-- `path` is relative to the skill root: no leading slash, no `..` segment.
-- At most 200 files and 2 MB of text in total.
-- At least one file. `SKILL.md` is expected but not required.
+| Field | Rule |
+|---|---|
+| `files` | Required, 1 to 200 entries, at most 2 MB of text in total. `SKILL.md` is expected but not required. |
+| `files[].path` | Relative to the skill root, `/` separators, NFC, at most 300 characters. No leading `/`, no `..` segment, no NUL or control characters, no duplicates. |
+| `files[].content` | UTF-8 text. Lines longer than 10,000 characters are cut for analysis and the cut is listed in `limits`. |
+| `files[].binary` | `true` for binary files: send `size` and `sha256`, never the content. They count toward `capabilities` (`contains-binaries`). |
+| `files[].redactions` | Optional. How many secret values the client masked in this file. |
+| `client_withheld` | Optional. How many files the client did not send (secret files, excluded folders). The report's `limits` says so. |
+| `source.kind` | Optional. `folder`, `installed`, `zip`, `git`, `hub`, `ci` or `other`. Used only for usage counts. |
+| `client` | Optional. Name, version and OS of the client. |
 
-### `POST /v1/scan` with an archive
+The server accepts only JSON. Archives are opened by the client (see section 4).
 
-`Content-Type: multipart/form-data`, one field `archive` holding a `.zip`.
+### `POST /v1/feedback`
 
-- At most 5 MB compressed, 20 MB uncompressed, 500 entries.
-- Symlinks, absolute paths and `..` entries are skipped and listed in
-  `input.skipped`.
-- Binary files are never parsed. They are listed with their sha256 and count
-  toward `capabilities` (`contains-binaries`).
+```json
+{ "scan_id": "scn_01JEXAMPLE0000000000000000", "verdict": "false_positive", "note": "This host is our own telemetry endpoint." }
+```
 
-### Response `200`
+- `verdict`: `false_positive`, `false_negative`, `correct` or `unsure`.
+- `note`: optional, at most 1,000 characters.
+- A key can send feedback only on its own scans. Response `202` with `{"status":"accepted"}`.
 
-One report object, see section 2.
+### Response `200` from `/v1/scan`
+
+One report object, see section 2. `scan_id` is `scn_` followed by a 26-character
+ULID.
+
+Headers on every authenticated response:
+
+| Header | Meaning |
+|---|---|
+| `X-Winnow-Request-Id` | Request id for support. |
+| `X-Winnow-Quota-Limit` | Daily scan quota of this key. |
+| `X-Winnow-Quota-Remaining` | Scans left today. |
+| `X-Winnow-Quota-Reset` | Next reset, Unix seconds (00:00 UTC). |
+| `Retry-After` | On `429 rate_limited` and `503`, seconds to wait. |
 
 ### Errors
 
-Every error has the same body:
+Every error has the same body. The message never echoes the input.
 
 ```json
-{ "error": { "code": "too_large", "message": "Archive is larger than 5 MB." } }
+{ "error": { "code": "too_large", "message": "Files exceed 2 MB of text in total." } }
 ```
 
 | HTTP | `code` | When |
 |---|---|---|
-| 400 | `bad_request` | malformed JSON, no files, bad path |
+| 400 | `bad_request` | malformed JSON, no files, bad path, bad field |
+| 401 | `unauthorized` | key missing, malformed or unknown (one message for all three) |
+| 403 | `key_revoked` | key was revoked |
+| 403 | `key_expired` | key is past `expires_at` |
 | 413 | `too_large` | a size or count limit above is exceeded |
-| 415 | `unsupported_media_type` | neither JSON nor multipart |
-| 422 | `invalid_archive` | the upload is not a readable zip |
-| 429 | `rate_limited` | too many requests; `Retry-After` header is set |
-| 500 | `internal` | scanner failure; the message never echoes input |
+| 415 | `unsupported_media_type` | body is not JSON |
+| 429 | `rate_limited` | per-minute rate or parallel limit hit; `Retry-After` is set |
+| 429 | `quota_exceeded` | daily quota used up; retry after `X-Winnow-Quota-Reset` |
+| 500 | `internal` | scanner failure |
+| 503 | `busy` | scan queue is full; `Retry-After` is set |
+| 504 | `scan_timeout` | the scan took longer than 15 seconds |
 
-### CORS and privacy
+A client must never treat an error as a clean result.
 
-- CORS allows the configured site origin(s), methods `GET` and `POST`, no
-  credentials.
-- Uploaded content is processed in memory and **not stored**. Logs keep only
-  `scan_id`, sizes, timing and `level`, never content or file names.
-- No authentication in v0.1. API keys come with pilots (planned: signed
-  requests).
+### Privacy
+
+- Uploaded content is processed in memory and **not stored**.
+- Per scan the server keeps: scan id, key id, time, client name and version,
+  source kind, file count, bytes, withheld count, level, risk, attack type,
+  finding count, engine version, rule-set hash, timing. No content, no file
+  names, no skill names, no IP addresses.
+- Feedback notes are stored and read only by the Winnow team.
+- The server never fetches links, downloads or repositories named in a skill.
 
 ## 2. Report object
 
@@ -195,8 +257,7 @@ fake.
 
 ## 3. Demo fixtures on the site
 
-The site ships demo inputs and their reports so the scan page works without a
-live API:
+The site ships example skills and their reports. It never calls the API:
 
 ```
 data/examples/index.json            list of examples
@@ -210,7 +271,7 @@ data/examples/<id>.report.json       its report (example: true)
 {
   "examples": [
     { "id": "weather-exfil", "title": "Weather skill that leaks keys", "expected_level": "high" },
-    { "id": "official-installer", "title": "Installer from the official vendor domain, asks first", "expected_level": "low" }
+    { "id": "installer-official-asks", "title": "Installer from the official vendor domain, asks first", "expected_level": "low" }
   ]
 }
 ```
@@ -221,6 +282,57 @@ data/examples/<id>.report.json       its report (example: true)
 - Every example must be inert: hosts under `.invalid`, secrets like
   `FAKE-TOKEN-0000`, no real malware text, no copied third-party skill text.
 
+## 4. CLI contract (`winnow`)
+
+The CLI is one Python file using only the standard library. The website's CLI
+page documents these commands as written here.
+
+```
+winnow login                      store the key in ~/.config/winnow/key (mode 600); input is hidden
+winnow whoami                     account, key label, scans left today
+winnow scan PATH                  scan every folder under PATH that holds a SKILL.md
+winnow scan FILE.zip              open the zip in memory and scan the skills in it
+winnow scan --installed           scan the skills installed for local agents
+winnow scan --git URL [--ref REF] GitHub: fetch the archive in memory; other hosts: hardened shallow clone
+winnow scan ... --dry-run         list what would be sent, withheld and masked; send nothing
+winnow scan ... --json FILE --sarif FILE --fail-on high|medium|never
+winnow feedback SCAN_ID fp|fn|ok "reason"
+```
+
+- **Key**: `WINNOW_API_KEY` (recommended in CI) or `~/.config/winnow/key`.
+- **Config**: `~/.config/winnow/config.toml` with `api_base`, `fail_on`,
+  `format`. Only `https://` bases are accepted, except `http://127.0.0.1` for
+  testing. Redirects are not followed, so the key is never sent elsewhere.
+- **Not sent by default**: `.env`, `.env.*` (except `.env.example`,
+  `.env.sample`, `.env.template`, which are sent masked), `*.pem`, `*.key`,
+  `*.p12`, `*.pfx`, `id_rsa*`, `id_ed25519*`, `.npmrc`, `.pypirc`, `.netrc`,
+  `.git-credentials`, `credentials*.json`, `*.kdbx`, and the folders `.git/`,
+  `.ssh/`, `.aws/`, `.gnupg/`, `node_modules/`, `.venv/`, `venv/`,
+  `__pycache__/`. Withheld file names are shown locally; only their count is sent.
+- **Masked**: values that look like cloud keys, GitHub tokens, `sk-` API keys,
+  Slack tokens, private key blocks and long random values assigned to
+  `password`/`token`/`secret`. Only the value becomes `[REDACTED:<kind>]`; line
+  numbers and the rest of the line stay. Hosts in URLs stay visible.
+- **Output safety**: excerpts come from the scanned skill. The CLI shows control
+  and invisible characters as escapes (for example `\u202e`), never raw.
+- **Exit codes**
+
+| Code | Meaning |
+|---|---|
+| 0 | Scanned; every skill is below the `--fail-on` level (default `high`). |
+| 1 | Scanned; at least one skill is at or above the `--fail-on` level. |
+| 2 | Usage error (bad option, path not found). |
+| 3 | **Not scanned**: network, key, quota, server error or timeout. Never 0. |
+
+With several skills the CLI exits with the worst code (3 over 1 over 0).
+
 ## Changes
 
 - 0.1 (2026-12-03): first draft.
+- 0.2 (2026-12-03): hosted service with API keys. Added `Authorization`,
+  `/v1/me`, `/v1/feedback`, quota headers, errors `unauthorized`,
+  `key_revoked`, `key_expired`, `quota_exceeded`, `busy`, `scan_timeout`.
+  Removed multipart zip upload and `invalid_archive` (the CLI opens archives).
+  Added `binary`, `redactions`, `client_withheld`, `source`, `client` request
+  fields and the CLI contract (section 4). The website no longer calls the API.
+  Report schema unchanged (0.1).
