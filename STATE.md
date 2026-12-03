@@ -2,7 +2,7 @@
 
 COMPACT-SAFE RESUME (18:32Z 12-03)
 User latest (verbatim): "시작하라. 속도 조금 늘여도된다."
-RUNNING (3): (a) ClawHub collector pid 336343 at 2 req/s max (log store/logs/clawhub_20261203.log; restarted 18:30Z at done=10,184/88,186). (b) opus-worker "Expand GitHub skill sources" (A+B non-mirror repos -> store/raw/github, views rebuild). (c) opus-worker "Build PoC engine M2" per poc/M2_BRIEF.md (3f6fb7e): freeze views to poc/out/m2_views, M1 leftovers, chains/score/calibration/reports, one measurement run -> poc/out/m2_measure.json + poc/reports/M2_MEASUREMENT_v0.md + poc/M2_DEVLOG.md. Held-out malicious = S1,S15,S7,S17; dev = rest; S6/S11 separate; S14/ClawHub comparison only.
+GITHUB EXPANSION DONE 18:40Z (verified: 262 repos, +15,861 rows A 4,838 B 11,023, views tierAB 17,915 cal 9,191/139 src test 8,724/145 src, keep-split; disk raw/github 21G; commit 395148d pushed). M2 worker told to re-freeze to 18:40Z views. RUNNING (3): (a) ClawHub collector pid 336343 at 2 req/s max (log store/logs/clawhub_20261203.log; restarted 18:30Z at done=10,184/88,186). (b) opus-worker "Expand GitHub skill sources" (A+B non-mirror repos -> store/raw/github, views rebuild). (c) opus-worker "Build PoC engine M2" per poc/M2_BRIEF.md (3f6fb7e): freeze views to poc/out/m2_views, M1 leftovers, chains/score/calibration/reports, one measurement run -> poc/out/m2_measure.json + poc/reports/M2_MEASUREMENT_v0.md + poc/M2_DEVLOG.md. Held-out malicious = S1,S15,S7,S17; dev = rest; S6/S11 separate; S14/ClawHub comparison only.
 NEXT: verify each worker report (numbers vs files), push 37-research, report KO short to user.
 
 COMPACT-SAFE RESUME (18:3xZ 12-03)

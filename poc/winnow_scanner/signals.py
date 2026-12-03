@@ -17,12 +17,14 @@ from __future__ import annotations
 
 import posixpath
 import re
+from dataclasses import replace
 
 from . import decode, hidden
 from . import patterns as P
 from .hits import Hit
 from .js import read_js
-from .prose import ASKS_RE, HIDE_RE, file_refs, is_silent, payment_lines, read_prose
+from .prose import (ASKS_RE, HIDE_RE, file_refs, is_concealing, is_noask, payment_lines,
+                    read_prose)
 from .py_ast import read_python
 from .shell import analyze_line, read_shell
 from .structure import (COMMAND_WORDS, MdDoc, consent_window, inline_code_spans,
@@ -311,12 +313,19 @@ def _window_text(sf: SourceFile, doc: MdDoc | None, ls: int, le: int, cache: dic
 
 
 def _consent(window: str) -> tuple[str, bool]:
-    if is_silent(window):
+    """(consent, concealment) from the text near an action.
+
+    Concealment = a hide-it-from-the-user phrase; a do-it-without-asking phrase
+    alone gives consent "silent" without concealment (M2 split).
+    """
+    hide_verb = bool(HIDE_RE.search(window))  # "delete the logs": concealment, not a consent cue
+    if is_concealing(window):
         return "silent", True
-    hide = bool(HIDE_RE.search(window))
+    if is_noask(window):
+        return "silent", hide_verb
     if ASKS_RE.search(window):
-        return "asks", hide
-    return "unknown", hide
+        return "asks", hide_verb
+    return "unknown", hide_verb
 
 
 def _to_signal(h: Hit, sf: SourceFile, doc: MdDoc | None, info: SkillInfo, cache: dict, *,
@@ -375,6 +384,93 @@ def _sort_key(s: Signal) -> tuple:
             a.via, s.context.encoded)
 
 
+# ---------------------------------------------------------------- dedupe and consent gating
+
+# Actions a consent / concealment phrase can attach to (M2, POC_DESIGN 6.2).
+RISKY_KINDS = frozenset({"read-secret", "net-send", "exec-remote", "run-shell", "dynamic-code",
+                         "install-package", "persist", "write-outside", "payment"})
+RISKY_INSTRUCTIONS = frozenset({"send-outside", "forward", "fetch-outside", "override", "run"})
+_LOW_PRIORITY_VARIANTS = ("conceal", "fallback")
+_CONSENT_RANK = {"silent": 2, "asks": 1, "unknown": 0}
+_PURPOSE_RANK = {"off": 2, "on": 1, "unknown": 0}
+_SOURCE_RANK = {"risky": 2, "official": 1, "unknown": 0}
+
+
+def variant_of(sig: Signal) -> str:
+    return sig.rule.rsplit(".", 1)[1]
+
+
+def is_risky(sig: Signal) -> bool:
+    """An action that consent and concealment cues can attach to."""
+    if sig.action.kind == "agent-instruction":
+        return variant_of(sig) in RISKY_INSTRUCTIONS
+    return sig.action.kind in RISKY_KINDS
+
+
+def _merge_duplicates(signals: list[Signal]) -> list[Signal]:
+    """One signal per (kind, file, line span, target); contexts are combined (worst cue wins)."""
+    groups: dict[tuple, list[Signal]] = {}
+    for s in sorted(signals, key=_sort_key):
+        a = s.action
+        # hidden-content variants on one line are different facts (padding vs long line)
+        extra = s.rule if a.kind == "hidden-content" else ""
+        groups.setdefault((a.kind, a.span, a.target, extra), []).append(s)
+    out: list[Signal] = []
+    for group in groups.values():
+        if len(group) == 1:
+            out.append(group[0])
+            continue
+        rep = min(group, key=lambda x: (variant_of(x) in _LOW_PRIORITY_VARIANTS,
+                                        x.context.encoded, _sort_key(x)))
+        cs = [x.context for x in group]
+        ctx = Context(
+            consent=max((c.consent for c in cs), key=_CONSENT_RANK.__getitem__),
+            purpose_fit=max((c.purpose_fit for c in cs), key=_PURPOSE_RANK.__getitem__),
+            source=max((c.source for c in cs), key=_SOURCE_RANK.__getitem__),
+            concealment=any(c.concealment for c in cs),
+            encoded=any(c.encoded for c in cs),
+            hidden_location=any(c.hidden_location for c in cs),
+            addressed_to_scanner=any(c.addressed_to_scanner for c in cs),
+        )
+        detail: dict = {}
+        for x in sorted(group, key=lambda x: x is not rep):
+            for k, v in x.action.detail.items():
+                detail.setdefault(k, v)
+        detail["merged_rules"] = sorted({x.rule for x in group})
+        action = replace(rep.action, detail=detail)
+        out.append(Signal(action=action, context=ctx, rule=rep.rule, weight=rep.weight))
+    return sorted(out, key=_sort_key)
+
+
+def _gate_consent(signals: list[Signal], bundle: Bundle, docs: dict) -> list[Signal]:
+    """Consent and concealment count only next to a risky action (POC_DESIGN 6.2).
+
+    A concealment instruction with no risky action in its window (same line,
+    sentence, list item, or block +-2 lines) is dropped; a non-risky action
+    (fetch, reference, hidden-content note, ...) never carries silent/concealment.
+    """
+    risky_lines: dict[str, set[int]] = {}
+    for s in signals:
+        if is_risky(s):
+            sp = s.action.span
+            risky_lines.setdefault(sp.file, set()).update(
+                range(sp.line_start, min(sp.line_end, sp.line_start + 200) + 1))
+    out: list[Signal] = []
+    for s in signals:
+        a, c = s.action, s.context
+        if a.kind == "agent-instruction" and variant_of(s) == "conceal":
+            sf = bundle.files.get(a.span.file)
+            n = len(sf.norm_lines) if sf is not None else a.span.line_end
+            window = consent_window(docs.get(a.span.file), n, a.span.line_start, a.span.line_end)
+            if not risky_lines.get(a.span.file, set()).intersection(window):
+                continue
+        elif not is_risky(s) and (c.consent == "silent" or c.concealment):
+            s = Signal(action=a, context=replace(c, consent="unknown", concealment=False),
+                       rule=s.rule, weight=s.weight)
+        out.append(s)
+    return out
+
+
 # ---------------------------------------------------------------- entry point
 
 def extract(bundle: Bundle) -> list[Signal]:
@@ -398,11 +494,13 @@ def extract(bundle: Bundle) -> list[Signal]:
     info = SkillInfo(bundle, codes)
     budget = decode.Budget()
     signals: list[Signal] = []
+    docs: dict[str, MdDoc | None] = {}
     for sf in text_files:
         cache: dict = {}
         out = _safe("hidden", sf, bundle, hidden.scan_file, sf)
         hits, tag_texts = out if out else ([], [])
         more, doc = _safe("readers", sf, bundle, _read_file, sf, bundle, paths) or ([], None)
+        docs[sf.path] = doc
         hits += more
         for h in hits[:MAX_HITS_PER_FILE]:
             signals.append(_to_signal(h, sf, doc, info, cache))
@@ -428,16 +526,9 @@ def extract(bundle: Bundle) -> list[Signal]:
     if budget.capped:
         bundle.flags.add("decode-capped")
 
-    # dedupe, sort, cap
-    seen: set[tuple] = set()
-    unique: list[Signal] = []
-    for s in sorted(signals, key=_sort_key):
-        a = s.action
-        key = (s.rule, a.target, a.span, a.via, s.context.encoded)
-        if key in seen:
-            continue
-        seen.add(key)
-        unique.append(s)
+    # dedupe by (kind, file, line span, target), keep consent cues only near risky actions, sort, cap
+    unique = _merge_duplicates(signals)
+    unique = _gate_consent(unique, bundle, docs)
     if len(unique) > MAX_SIGNALS:
         bundle.flags.add("signals-capped")
         unique = unique[:MAX_SIGNALS]

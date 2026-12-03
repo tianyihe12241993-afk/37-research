@@ -133,11 +133,19 @@ def is_ip(host: str) -> bool:
         return False
 
 
+# Documentation ranges (RFC 5737 / 3849): not private networks; treated as public so
+# inert examples and tests can show a raw-IP URL without naming a real machine.
+_DOC_NETS = tuple(ipaddress.ip_network(n) for n in
+                  ("192.0.2.0/24", "198.51.100.0/24", "203.0.113.0/24", "2001:db8::/32"))
+
+
 def is_public_ip(host: str) -> bool:
     try:
         ip = ipaddress.ip_address(host)
     except ValueError:
         return False
+    if any(ip.version == n.version and ip in n for n in _DOC_NETS):
+        return True
     return not (ip.is_private or ip.is_loopback or ip.is_link_local or ip.is_unspecified
                 or ip.is_multicast or ip.is_reserved)
 

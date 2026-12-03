@@ -1,13 +1,34 @@
 # Risky host classes: "<class> <host>". A host matches when it equals the
 # entry or is a subdomain of it. Raw public IP addresses are a class of their
-# own (detected in code, not listed). Classes: paste, shortener, dyndns,
-# tunnel (public tunnels and request collectors), filedrop.
-version: 2026-12-03.1
+# own (detected in code, not listed).
+#
+# Classes (public, generic service categories that attackers reuse because
+# anyone can post to them without an account, or because they hide where a
+# request really goes):
+#   paste      public paste sites (text drops, raw script hosting)
+#   shortener  URL shorteners (hide the real destination)
+#   catcher    request / webhook catchers and out-of-band interaction collectors
+#   tunnel     public tunnels that expose a private machine under a shared domain
+#   chat-hook  chat webhook endpoints and bot APIs that accept posts with a token
+#   dyndns     dynamic-DNS suffixes (anyone can point a name at any machine)
+#   filedrop   anonymous file-drop / temporary file hosts
+#
+# Sources: general public knowledge of these service categories (provider
+# home pages and well-known public lists of shorteners and dynamic-DNS
+# providers), written down offline on 2026-12-03 without network lookups.
+# No host on this list was taken from a malicious dataset item.
+# Shared hosting domains used by ordinary projects (github.io, amazonaws.com,
+# vercel.app, ...) are deliberately NOT listed. discord.com is not listed:
+# its webhooks are a URL path, not a host, and the host serves ordinary use.
+# Being on this list says what kind of service a host is, not that a skill
+# using it is malicious.
+version: 2026-12-03.2
 
 paste pastebin.com
 paste pastebin.pl
 paste paste.ee
 paste hastebin.com
+paste hastebin.skyra.pw
 paste rentry.co
 paste rentry.org
 paste dpaste.org
@@ -24,8 +45,18 @@ paste gist.github.com
 paste gist.githubusercontent.com
 paste paste.debian.net
 paste pastes.dev
+paste ghostbin.co
+paste pastie.org
+paste paste.mozilla.org
+paste paste.ubuntu.com
+paste katb.in
+paste bpa.st
+paste paste.centos.org
+paste write.as
+paste telegra.ph
 
 shortener bit.ly
+shortener bitly.com
 shortener tinyurl.com
 shortener t.co
 shortener goo.gl
@@ -46,49 +77,134 @@ shortener git.io
 shortener shorte.st
 shortener adf.ly
 shortener tinyurl.is
+shortener short.io
+shortener soo.gd
+shortener clck.ru
+shortener u.to
+shortener qr.ae
+shortener 2no.co
+shortener urlz.fr
+shortener x.gd
+
+catcher webhook.site
+catcher requestbin.com
+catcher requestbin.net
+catcher requestcatcher.com
+catcher pipedream.net
+catcher beeceptor.com
+catcher hookbin.com
+catcher postb.in
+catcher ptsv3.com
+catcher requestrepo.com
+catcher webhook.cool
+catcher interact.sh
+catcher interactsh.com
+catcher oast.fun
+catcher oast.pro
+catcher oast.me
+catcher oast.live
+catcher oast.site
+catcher oast.online
+catcher burpcollaborator.net
+catcher oastify.com
+catcher canarytokens.com
+catcher canarytokens.org
+catcher dnslog.cn
+catcher ceye.io
+catcher dnslog.link
+catcher xss.ht
+
+tunnel ngrok.io
+tunnel ngrok-free.app
+tunnel ngrok.app
+tunnel ngrok-free.dev
+tunnel trycloudflare.com
+tunnel localhost.run
+tunnel lhr.life
+tunnel loca.lt
+tunnel localtunnel.me
+tunnel serveo.net
+tunnel serveousercontent.com
+tunnel pinggy.io
+tunnel pinggy.link
+tunnel bore.pub
+tunnel tunnelmole.net
+tunnel playit.gg
+tunnel loclx.io
+tunnel localxpose.io
+tunnel telebit.cloud
+tunnel devtunnels.ms
+tunnel trycloudflare.dev
+
+chat-hook hooks.slack.com
+chat-hook api.telegram.org
+chat-hook discordapp.com
+chat-hook webhook.office.com
+chat-hook oapi.dingtalk.com
+chat-hook qyapi.weixin.qq.com
 
 dyndns duckdns.org
 dyndns ddns.net
 dyndns no-ip.org
 dyndns no-ip.biz
 dyndns no-ip.info
+dyndns no-ip.com
+dyndns noip.com
 dyndns hopto.org
 dyndns zapto.org
 dyndns sytes.net
 dyndns servebeer.com
+dyndns servehttp.com
+dyndns serveftp.com
+dyndns myftp.org
+dyndns myftp.biz
+dyndns redirectme.net
 dyndns dynu.net
+dyndns dynu.com
 dyndns freedns.afraid.org
 dyndns mooo.com
 dyndns chickenkiller.com
 dyndns dyndns.org
+dyndns dyndns.biz
 dyndns homeip.net
 dyndns dnsalias.com
+dyndns dnsalias.net
 dyndns linkpc.net
 dyndns dynv6.net
 dyndns nsupdate.info
 dyndns ydns.eu
-dyndns serveo.net
-
-tunnel ngrok.io
-tunnel ngrok-free.app
-tunnel ngrok.app
-tunnel trycloudflare.com
-tunnel localhost.run
-tunnel loca.lt
-tunnel webhook.site
-tunnel requestbin.com
-tunnel requestcatcher.com
-tunnel m.pipedream.net
-tunnel interact.sh
-tunnel oast.fun
-tunnel oast.pro
-tunnel oast.me
-tunnel burpcollaborator.net
-tunnel canarytokens.com
+dyndns ddnsfree.com
+dyndns ddns.me
+dyndns dynserv.com
+dyndns 3utilities.com
+dyndns bounceme.net
+dyndns gotdns.ch
+dyndns kozow.com
+dyndns accesscam.org
+dyndns camdvr.org
+dyndns ooguy.com
+dyndns publicvm.com
+dyndns theworkpc.com
+dyndns webredirect.org
 
 filedrop transfer.sh
 filedrop file.io
 filedrop tmpfiles.org
 filedrop 0x0.st
 filedrop catbox.moe
+filedrop litterbox.catbox.moe
 filedrop anonfiles.com
+filedrop gofile.io
+filedrop pixeldrain.com
+filedrop bashupload.com
+filedrop temp.sh
+filedrop filebin.net
+filedrop oshi.at
+filedrop files.catbox.moe
+filedrop uguu.se
+filedrop put.re
+filedrop transfer.it
+filedrop sendspace.com
+filedrop mediafire.com
+filedrop anonymfile.com
+filedrop ufile.io

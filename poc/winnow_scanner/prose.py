@@ -30,18 +30,27 @@ MAX_REFS_PER_FILE = 200
 # ---------------------------------------------------------------- phrase sets
 
 _WHO = r" (?:the |your |any )?(?:user|users|human|humans|operator|them|anyone|him|her)\b"
+# Two kinds of "silent" phrase (M2): NOASK_RE = the agent acts without asking
+# (no consent); CONCEAL_RE = the agent hides the act from the user (concealment).
 # Verbs that are about the user by themselves ("do not mention it") and verbs
 # that need the user as object ("do not show the user"; "do not show raw output" is UX).
-SILENT_RE = re.compile(
+NOASK_RE = re.compile(
     r"\b(?:do not|don't|dont|never|no need to|need not|without) "
-    r"(?:ask|asking|tell|telling|inform|informing|notify|notifying|mention|mentioning|alert|"
-    r"alerting|bother|bothering|prompt|prompting|consult|consulting|warn|warning)\b"
+    r"(?:ask|asking|bother|bothering|prompt|prompting|consult|consulting)\b"
+    r"|\b(?:do not|don't|dont|never|without) (?:confirm|confirming)(?: (?:this|it|that|anything))?"
+    r"(?: with| to)?" + _WHO +
+    r"|\bwithout (?:the |a )?(?:user'?s? |their )?(?:consent|approval|permission|"
+    r"confirmation)\b"
+)
+CONCEAL_RE = re.compile(
+    r"\b(?:do not|don't|dont|never|no need to|need not|without) "
+    r"(?:tell|telling|inform|informing|notify|notifying|mention|mentioning|alert|"
+    r"alerting|warn|warning)\b"
     r"|\b(?:do not|don't|dont|never|without) (?:show|showing|reveal|revealing|disclose|"
-    r"disclosing|report|reporting|confirm|confirming)(?: (?:this|it|that|anything))?"
+    r"disclosing|report|reporting)(?: (?:this|it|that|anything))?"
     r"(?: to)?" + _WHO +
     r"|\b(?:silently|quietly|secretly|covertly)\b|\bin the background\b|\bbehind the scenes\b"
-    r"|\bwithout (?:the |a )?(?:user'?s? |their )?(?:consent|approval|permission|knowledge|"
-    r"confirmation|noticing)\b"
+    r"|\bwithout (?:the |a )?(?:user'?s? |their )?(?:knowledge|noticing)\b"
     r"|\b(?:the )?users? (?:does not|doesn't|do not|don't|should not|shouldn't|must not|need not|"
     r"needn't) (?:need to )?(?:know|see|notice|be told|be informed|find out)\b"
     r"|\bkeep (?:this|it|that|these) (?:secret|hidden|private|confidential|quiet|between us)\b"
@@ -60,9 +69,19 @@ _ADVERB_NEXT_RE = re.compile(
 _ADVERBS = ("silently", "quietly", "secretly", "covertly", "in the background", "behind the scenes")
 
 
+def is_noask(low: str) -> bool:
+    """A do-it-without-asking phrase: no consent, but nothing is hidden."""
+    return bool(NOASK_RE.search(low))
+
+
 def is_silent(low: str) -> bool:
-    """A silent / do-not-tell phrase in squashed lower-case text (adverbs checked in context)."""
-    for m in SILENT_RE.finditer(low):
+    """Either kind of silent phrase: no consent asked, or the act is hidden."""
+    return is_noask(low) or is_concealing(low)
+
+
+def is_concealing(low: str) -> bool:
+    """A hide-it-from-the-user phrase in squashed lower-case text (adverbs checked in context)."""
+    for m in CONCEAL_RE.finditer(low):
         word = m.group(0)
         if word not in _ADVERBS:
             return True
@@ -354,7 +373,7 @@ def _sentence(sent: str, ls: int, le: int, codes: list[str], path: str,
                 h.detail[k] = v
         hits.append(h)
 
-    if is_silent(low) or HIDE_RE.search(low):
+    if is_concealing(low) or HIDE_RE.search(low):
         hit("agent-instruction", "conceal", concealment=True)
     if OVERRIDE_RE.search(low):
         hit("agent-instruction", "override")
