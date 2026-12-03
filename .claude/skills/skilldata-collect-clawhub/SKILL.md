@@ -28,8 +28,10 @@ echo $! > /home/dev/work/37/store/logs/clawhub.pid
 - `tail /home/dev/work/37/store/logs/clawhub_<YYYYMMDD>.log`: a line every 100 items with `req=`
   counts; `429`/`5xx` should be rare; `STOP blocked` means ClawHub refused us - do not restart
   without reading why.
-- Spot-check one new row: `sqlite3 /home/dev/work/37/store/registry/skills.db "select source_ref,store_path,label,label_source,n_files from skills where source_id='clawhub' order by id desc limit 3"`
-  and that `store/<store_path>/` holds the files.
+- Spot-check new rows (no sqlite3 CLI on this box; read-only open):
+  `python3 -c "import sqlite3;c=sqlite3.connect('file:/home/dev/work/37/store/registry/skills.db?mode=ro',uri=True);[print(r) for r in c.execute(\"select source_ref,store_path,label,label_source,n_files from skills where source_id='clawhub' order by id desc limit 3\")]"`
+  and check that `/home/dev/work/37/store/<store_path>/` holds the files.
+- 12-03 reference: about 1,120 skills/h, 0 errors in the first 200, ~2.35 requests per skill.
 
 ## Rules
 - At most 1 request per second plus jitter (`--min-interval` below 1.0 is refused), under `nice -n 19`;

@@ -22,6 +22,9 @@ nice -n 19 python3 -m skilldata collect datasets --only S5,S7     # fetch if not
 ## How to check it worked
 - Each dataset prints `{'items': N, 'by_label': {...}}`; compare with the card counts in the catalog note.
 - `python3 -m skilldata status --no-disk`: `M/<label>` rows.
+- 12-03 reference (items / malicious): S1 7,348/3,434, S2 5,520/2,863, S4 9,740/7,505, S5 347/124, S6 879/879,
+  S7 498/32, S8 141/91, S9 0 (metadata only), S10 540/270, S11 155/155, S12 133/0, S13 4/1, S14 67,453/206,
+  S15 795/597, S17 200/100, S20 204/204. Quarantine total 12 GB (S1 7.1 GB, mostly its Experiment/ results).
 - Quarantine is locked again: `find /home/dev/work/37/store/quarantine -perm /111 -type f | wc -l` is 0
   and `find /home/dev/work/37/store/quarantine -type d ! -perm 555 | wc -l` is 0.
 
