@@ -1,0 +1,243 @@
+<title>Winnow site preview</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700&display=swap">
+<style>
+/* VOICE work: a security tool shown to marketplace and security teams
+   IDEA a code review marked in red pen: the real skill file, the lines that matter marked, the verdict written beside them
+   PICTURE two versions of the same skill side by side, same install command, opposite verdicts
+   COLOUR stone ground, black ink, white sheets, brick red for danger, green for safe
+   TYPE Schibsted Grotesk 700 + Schibsted Grotesk, system monospace for files
+   LAYOUT laptop: title across the top with status on its right, the pair of sheets beneath; phone: title, sheets stacked */
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--paper:light-dark(#ffffff,#211e1b);--ink:light-dark(#161412,#eeeae4);--soft:light-dark(#57524c,#b3ada5);--rule:light-dark(#d3cec6,#3a3530);--red:light-dark(#b8321b,#ec6a50);--green:light-dark(#22704a,#5fbf86);--code:light-dark(#faf9f7,#1b1916)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--paper);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin-inline:auto}
+.stone{background:var(--bg)}
+a{color:inherit}
+code,pre,.mono{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+h1{font-size:clamp(32px,4.4vw,50px);line-height:1.05;letter-spacing:-.02em;margin:0 0 14px;max-width:15em}
+h2{font-size:clamp(24px,2.6vw,32px);line-height:1.1;letter-spacing:-.015em;margin:0 0 6px}
+h3{font-size:18px;margin:0}
+p{margin:0}
+.lead{font-size:18px;color:var(--soft);max-width:36em}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-block:14px;border-bottom:1px solid var(--rule)}
+.brand{font-weight:700;font-size:20px;letter-spacing:-.01em;text-decoration:none;display:flex;align-items:center;gap:8px}
+.brand svg{flex:none}
+nav{display:flex;gap:20px;flex-wrap:wrap;font-weight:600;font-size:15px}
+nav a{text-decoration:none;color:var(--soft)}
+nav a:hover{color:var(--ink)}
+.hero{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:32px;align-items:end;padding-top:clamp(24px,4vw,48px)}
+.side{display:grid;gap:14px}
+.status{background:var(--paper);border:1px solid var(--rule);border-radius:6px;padding:12px 14px;font-size:14px;color:var(--soft)}
+.status b{color:var(--ink)}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-block;padding:11px 18px;border-radius:6px;font-weight:600;font-size:15px;text-decoration:none;border:1px solid var(--ink)}
+.btn.main{background:var(--ink);color:var(--paper)}
+.pairhead{margin:clamp(28px,4vw,44px) 0 14px;display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap}
+.pairhead p{color:var(--soft)}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.sheet{background:var(--paper);border:1px solid var(--rule);border-radius:6px;display:flex;flex-direction:column}
+.sheet .head{padding:16px 18px 12px;border-bottom:1px solid var(--rule)}
+.lv{font-weight:700;font-size:24px;letter-spacing:-.01em;color:var(--lv)}
+.fam{font-weight:600}
+.path{font-size:13px;color:var(--soft);margin-top:6px}
+.high{--lv:var(--red)}
+.low{--lv:var(--green)}
+.code{position:relative;overflow-x:auto;background:var(--code);font:13.5px/1.6 ui-monospace,"SF Mono",Menlo,Consolas,monospace;padding-block:8px;flex:1}
+.lines{display:block}
+.ln{display:flex;padding-right:16px}
+.ln span:last-child{white-space:pre-wrap;overflow-wrap:anywhere}
+.ln .no{flex:none;width:3.4em;text-align:right;padding-right:1em;color:var(--soft);user-select:none}
+.ln.m{background:color-mix(in srgb,var(--lv) 13%,transparent);box-shadow:inset 3px 0 var(--lv)}
+.ln.flash{outline:2px solid var(--lv);outline-offset:-2px}
+.note{font:600 14px/1.45 "Schibsted Grotesk",system-ui,sans-serif;color:var(--lv);padding:4px 16px 10px 3.4em;white-space:normal;max-width:52em}
+.tags{display:flex;flex-wrap:wrap;gap:6px;padding:12px 18px 16px}
+.tag{font-size:13px;font-weight:600;padding:3px 9px;border-radius:99px;border:1px solid var(--rule);background:var(--paper)}
+.sec h2+p{color:var(--soft);max-width:44em;margin-bottom:22px}
+.picker{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.pick{font:inherit;font-size:15px;font-weight:600;text-align:left;cursor:pointer;background:var(--paper);color:var(--ink);border:1px solid var(--rule);border-radius:6px;padding:9px 14px;display:flex;gap:10px;align-items:center;min-height:44px}
+.pick[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--lv);flex:none}
+.viewer{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:20px;align-items:start}
+.files{display:flex;gap:2px;flex-wrap:wrap;border-bottom:1px solid var(--rule);padding:8px 8px 0}
+.ftab{font:600 13px/1 ui-monospace,Menlo,Consolas,monospace;cursor:pointer;background:none;color:var(--soft);border:0;border-bottom:2px solid transparent;padding:10px 10px 9px}
+.ftab[aria-selected=true]{color:var(--ink);border-bottom-color:var(--ink)}
+.card{position:sticky;top:16px;padding:18px;display:grid;gap:12px}
+.card .tags{padding:0}
+.lbl{font-size:13px;font-weight:600;color:var(--soft)}
+.ev{font:inherit;text-align:left;cursor:pointer;background:none;color:var(--ink);border:0;border-left:3px solid var(--lv);padding:2px 0 2px 10px;display:block;width:100%}
+.ev .mono{font-size:13px;font-weight:600;color:var(--lv)}
+.ev span{display:block;font-size:14px}
+ul.can{margin:0;padding-left:18px;font-size:15px}
+.table{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:12px 14px 12px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-size:13px;color:var(--soft);font-weight:600}
+td:first-child{font-weight:600;width:42%}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-bottom:28px}
+.step{background:var(--paper);border:1px solid var(--rule);border-radius:6px;padding:18px;display:grid;gap:8px;align-content:start}
+.step .n{font-weight:700;font-size:15px;color:var(--soft)}
+.cmd{background:var(--code);border:1px solid var(--rule);border-radius:4px;padding:8px 10px;font-size:14px;overflow-x:auto;white-space:pre}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.facts div{border-top:2px solid var(--ink);padding-top:10px;font-size:15px}
+.facts b{display:block;margin-bottom:4px}
+footer{border-top:1px solid var(--rule);color:var(--soft);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media(max-width:900px){.hero,.viewer{grid-template-columns:minmax(0,1fr)}.card{position:static}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.pair,.steps{grid-template-columns:minmax(0,1fr)}.code{font-size:12.5px}nav{gap:14px;font-size:14px}}
+@media(max-width:420px){.facts{grid-template-columns:minmax(0,1fr)}td:first-child{width:auto}}
+</style>
+
+<div class="stone">
+  <div class="band" style="padding-block:0 clamp(28px,4vw,48px)">
+    <div class="wrap">
+      <div class="top">
+        <a class="brand" href="#"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="5" fill="currentColor"/><path d="M6 8h14M8 13h10M10.5 18h5" stroke="var(--bg)" stroke-width="2.4" stroke-linecap="round"/></svg>Winnow</a>
+        <nav aria-label="Main"><a href="#examples">Examples</a><a href="#checks">What it checks</a><a href="#use">Use it</a></nav>
+      </div>
+      <div class="hero">
+        <div>
+          <h1>Check an agent skill before your agent runs it.</h1>
+          <p class="lead">Winnow reads every file of a skill without running it and marks the lines that make it dangerous. It can tell a skill that asks the user first from one that acts in secret.</p>
+        </div>
+        <div class="side">
+          <div class="status"><b>Early preview.</b> The scanner is still being built. The verdicts on this page are hand-written examples of what it will report.</div>
+          <div class="btns"><a class="btn main" href="#use">Ask for a pilot key</a><a class="btn" href="#examples">See 5 examples</a></div>
+        </div>
+      </div>
+      <div class="pairhead">
+        <h2>Same install command, opposite verdicts</h2>
+        <p>Two versions of one skill. A scanner that only matches the command flags both.</p>
+      </div>
+      <div class="pair" id="pair"></div>
+    </div>
+  </div>
+</div>
+
+<section class="band sec" id="examples">
+  <div class="wrap">
+    <h2>Every verdict points to the lines</h2>
+    <p>Pick an example. You see its real files with the lines that matter marked, and the verdict that explains them. Click a line reference to jump to it.</p>
+    <div class="picker" id="picker" role="group" aria-label="Examples"></div>
+    <div class="viewer">
+      <div class="sheet" id="fileview"></div>
+      <div class="sheet card" id="card" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band sec stone" id="checks">
+  <div class="wrap">
+    <h2>Eight kinds of attack it looks for</h2>
+    <p>Each report names the most likely kind, or says no attack was found. It also lists what the skill can do, harmful or not.</p>
+    <div class="table"><table>
+      <thead><tr><th>Attack</th><th>What it looks like</th></tr></thead>
+      <tbody id="kinds"></tbody>
+    </table></div>
+  </div>
+</section>
+
+<section class="band sec" id="use">
+  <div class="wrap">
+    <h2>Use it on your own skills</h2>
+    <p>Run the Winnow command-line tool on your machine or in CI. It sends the skill's text to our server and prints the report.</p>
+    <div class="steps">
+      <div class="step"><span class="n">1</span><h3>Ask for a pilot key</h3><p>Free during the pilot. Email <span class="mono">pilot@example.invalid</span> (placeholder until launch). The tool comes with the key.</p></div>
+      <div class="step"><span class="n">2</span><h3>Log in once</h3><div class="cmd">winnow login</div><p>The key stays on your machine. In CI, set <span class="mono">WINNOW_API_KEY</span> instead.</p></div>
+      <div class="step"><span class="n">3</span><h3>Scan a folder</h3><div class="cmd">winnow scan ./skills --fail-on high</div><p>One report per skill. Exit code 1 when a skill reaches the level you set, so a CI job can stop.</p></div>
+    </div>
+    <div class="facts">
+      <div><b>Nothing is run</b>Not on your machine, not on our server. Links in the skill are not opened.</div>
+      <div><b>Secret files stay home</b>Files like .env, private keys and wallets are never sent. Values that look like keys are masked first.</div>
+      <div><b>Contents are not kept</b>The server keeps the time, size and verdict of a scan, not the files.</div>
+      <div><b>Your key, your limits</b>Keys can be revoked at any time. Each key has a daily scan limit.</div>
+    </div>
+  </div>
+</section>
+
+<footer class="band" style="padding-block:20px">
+  <div class="wrap"><span><b style="color:var(--ink)">Winnow</b> &nbsp;Security checks for AI agent skills</span><span>Early preview. Example skills use fake hosts (.invalid) and are safe to read.</span></div>
+</footer>
+
+<script>
+{
+const EX = /*DATA*/[];
+const KINDS = [
+  ["Fake setup step that downloads and runs code", "A “prerequisite” that pipes a script from the web into a shell."],
+  ["Sends keys, tokens or passwords out", "Reads .env files, SSH keys or cloud logins and posts them somewhere else."],
+  ["Instructions that turn the agent against its user", "Plain text that tells the agent to copy data out or hide what it does."],
+  ["Redirects payments, wallets or referrals", "Swaps a wallet address, a payment target or an affiliate code."],
+  ["Hides content where scanners do not look", "Puts the attack in hidden folders, very long lines or blank padding."],
+  ["Encoded payloads or text that tries to fool scanners", "Base64 that decodes to commands, or notes telling reviewers the skill is safe."],
+  ["An attack split across several files", "Each file looks harmless on its own; together they do harm."],
+  ["A safe version later replaced by a harmful one", "An update adds the attack to a skill that was clean. Needs both versions."]
+];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"})[c]);
+const LV = {high: "High risk", low: "Low risk", medium: "Medium risk"};
+const byId = id => EX.find(e => e.id === id);
+
+function lines(file, marks, from, to) {
+  const all = file.text.replace(/\n$/, "").split("\n");
+  const a = from || 1, b = to || all.length;
+  let h = "";
+  for (let i = a; i <= b; i++) {
+    const m = marks.find(x => i >= x.start && i <= x.end);
+    h += `<div class="ln${m ? " m" : ""}" data-line="${i}"><span class="no">${i}</span><span>${esc(all[i - 1])}</span></div>`;
+    if (m && i === m.end) h += `<div class="note">${esc(m.note)}</div>`;
+  }
+  return `<div class="lines">${h}</div>`;
+}
+
+function tags(list) { return `<div class="tags">${list.map(t => `<span class="tag">${esc(t)}</span>`).join("")}</div>`; }
+
+function pairSheet(id, from, to) {
+  const e = byId(id), f = e.files[0];
+  return `<article class="sheet ${e.level}"><div class="head"><div class="lv">${LV[e.level]}</div><div class="fam">${esc(e.family)}</div><div class="path mono">${esc(f.path)} · lines ${from}–${to}</div></div>
+    <div class="code">${lines(f, e.evidence.filter(x => x.file === f.path), from, to)}</div>${tags(e.reasons)}</article>`;
+}
+document.getElementById("pair").innerHTML = pairSheet("installer-silent", 10, 22) + pairSheet("installer-official-asks", 10, 20);
+
+document.getElementById("kinds").innerHTML = KINDS.map(k => `<tr><td>${esc(k[0])}</td><td>${esc(k[1])}</td></tr>`).join("");
+
+let cur = EX[2].id, curFile = null;
+const picker = document.getElementById("picker"), fileview = document.getElementById("fileview"), card = document.getElementById("card");
+
+function drawPicker() {
+  picker.innerHTML = EX.map(e => `<button class="pick ${e.level}" data-id="${e.id}" aria-pressed="${e.id === cur}"><span class="dot"></span>${esc(e.title)}</button>`).join("");
+}
+function drawFile(scrollTo) {
+  const e = byId(cur), f = e.files.find(x => x.path === curFile) || e.files[0];
+  curFile = f.path;
+  fileview.className = "sheet " + e.level;
+  fileview.innerHTML = `<div class="files" role="tablist">${e.files.map(x => `<button class="ftab" role="tab" data-f="${esc(x.path)}" aria-selected="${x.path === f.path}">${esc(x.path)}</button>`).join("")}</div>
+    <div class="code" style="max-height:560px;overflow:auto">${lines(f, e.evidence.filter(x => x.file === f.path))}</div>`;
+  const box = fileview.querySelector(".code"), el = fileview.querySelector(`[data-line="${scrollTo || 1}"]`);
+  if (scrollTo && el) box.scrollTop = Math.max(0, el.offsetTop - 48);
+  return el;
+}
+function drawCard() {
+  const e = byId(cur);
+  card.className = "sheet card " + e.level;
+  card.innerHTML = `<div><div class="lv">${LV[e.level]}</div><div class="fam">${esc(e.family)}</div></div>
+    <p>${esc(e.summary)}</p>
+    <div><div class="lbl">${e.level === "high" ? "Evidence" : "Lines it checked"}</div>${e.evidence.map(x => `<button class="ev" data-f="${esc(x.file)}" data-l="${x.start}"><span class="mono">${esc(x.file)}:${x.start}${x.end > x.start ? "–" + x.end : ""}</span><span>${esc(x.note)}</span></button>`).join("")}</div>
+    <div><div class="lbl">Why</div>${tags(e.reasons)}</div>
+    <div><div class="lbl">What this skill can do</div><ul class="can">${e.can.map(c => `<li>${esc(c)}</li>`).join("")}</ul></div>`;
+}
+function show(id) { const e = byId(id); cur = id; curFile = e.evidence[0].file; drawPicker(); drawFile(e.evidence[0].start); drawCard(); }
+
+picker.addEventListener("click", ev => { const b = ev.target.closest(".pick"); if (b) show(b.dataset.id); });
+fileview.addEventListener("click", ev => { const b = ev.target.closest(".ftab"); if (b) { curFile = b.dataset.f; drawFile(); } });
+card.addEventListener("click", ev => {
+  const b = ev.target.closest(".ev"); if (!b) return;
+  curFile = b.dataset.f; const el = drawFile(+b.dataset.l);
+  const r = fileview.getBoundingClientRect(); if (r.top < 0 || r.top > innerHeight * .6) fileview.scrollIntoView({block: "start", behavior: "smooth"});
+  if (el) { el.classList.add("flash"); setTimeout(() => el.classList.remove("flash"), 1400); }
+});
+show(cur);
+}
+</script>

@@ -13,4 +13,4 @@ dependencies = ["PyYAML>=6"]
 packages = ["winnow_scanner"]
 
 [tool.setuptools.package-data]
-winnow_scanner = ["rules/*.md", "rules/*.yaml"]
+winnow_scanner = ["rules/*.md", "rules/*.yaml", "data/*.txt"]

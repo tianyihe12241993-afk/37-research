@@ -1,8 +1,11 @@
-"""Local runner: python -m winnow_scanner scan PATH [--json-lines]
+"""Local runner: python -m winnow_scanner scan PATH [--json-lines | --signals]
 
 PATH is a folder or a .zip file. Every folder holding a SKILL.md is scanned as
 one skill. With --json-lines, stdout gets one JSON report per skill per line;
-otherwise one short text line per skill. Skills rejected by intake print
+with --signals, one JSON line per skill with its L2 signal list
+({"skill", "name", "capabilities", "flags", "signals": [{rule, kind, target,
+span, via, context, detail}]}, not part of the report schema); otherwise one
+short text line per skill. Skills rejected by intake print
 {"skill": <relative dir>, "error": {"code", "message"}} and the run continues.
 A summary goes to stderr. Exit codes: 0 done, 1 an internal error happened in
 at least one skill (traceback on stderr), 2 usage error.
@@ -19,7 +22,7 @@ import traceback
 import unicodedata
 from datetime import datetime, timezone
 
-from . import collect, engine
+from . import collect, engine, signals
 from .errors import IntakeError
 
 _CROCKFORD = "0123456789ABCDEFGHJKMNPQRSTVWXYZ"
@@ -64,7 +67,19 @@ def _emit(obj: dict) -> None:
     sys.stdout.write(json.dumps(obj, ensure_ascii=True, sort_keys=False) + "\n")
 
 
-def run_scan(path: str, json_lines: bool) -> int:
+def signals_line(label: str, analysis) -> dict:
+    b = analysis.bundle
+    from .report import CAPABILITY_ORDER
+    return {
+        "skill": label,
+        "name": b.skill_name,
+        "capabilities": [c for c in CAPABILITY_ORDER if c in b.capabilities],
+        "flags": sorted(b.flags),
+        "signals": [signals.signal_to_dict(s) for s in analysis.signals],
+    }
+
+
+def run_scan(path: str, json_lines: bool, show_signals: bool = False) -> int:
     started = time.perf_counter()
     try:
         refs, info = collect.find_skills(path)
@@ -85,14 +100,17 @@ def run_scan(path: str, json_lines: bool) -> int:
         t0 = time.perf_counter()
         try:
             si = ref.load()
-            report = engine.scan(
-                si.files, scan_id=new_scan_id(), created_at=utc_now_rfc3339(),
-                withheld=si.withheld, skipped=si.skipped,
-            )
+            if show_signals:
+                analysis = engine.analyze(si.files, withheld=si.withheld, skipped=si.skipped)
+            else:
+                report = engine.scan(
+                    si.files, scan_id=new_scan_id(), created_at=utc_now_rfc3339(),
+                    withheld=si.withheld, skipped=si.skipped,
+                )
         except IntakeError as e:
             times_ms.append(((time.perf_counter() - t0) * 1000, label))
             errors[e.code] = errors.get(e.code, 0) + 1
-            if json_lines:
+            if json_lines or show_signals:
                 _emit({"skill": label, "error": e.to_dict()})
             else:
                 print(f"ERROR  {e.code:<11} {_terminal_safe(label)}: {e.message}")
@@ -102,12 +120,14 @@ def run_scan(path: str, json_lines: bool) -> int:
             crashes += 1
             print(f"internal error in skill {_terminal_safe(label)}", file=sys.stderr)
             traceback.print_exc(file=sys.stderr)
-            if json_lines:
+            if json_lines or show_signals:
                 _emit({"skill": label, "error": {"code": "internal", "message": "Scanner failure."}})
             continue
         times_ms.append(((time.perf_counter() - t0) * 1000, label))
         reports += 1
-        if json_lines:
+        if show_signals:
+            _emit(signals_line(label, analysis))
+        elif json_lines:
             _emit(report)
         else:
             inp = report["input"]
@@ -136,10 +156,13 @@ def main(argv: list[str] | None = None) -> int:
     sub = parser.add_subparsers(dest="command", required=True)
     p_scan = sub.add_parser("scan", help="scan every skill under a folder or in a .zip")
     p_scan.add_argument("path")
-    p_scan.add_argument("--json-lines", action="store_true", help="one JSON report per line")
+    mode = p_scan.add_mutually_exclusive_group()
+    mode.add_argument("--json-lines", action="store_true", help="one JSON report per line")
+    mode.add_argument("--signals", action="store_true",
+                      help="one JSON line per skill with its signal list (not a report)")
     args = parser.parse_args(argv)
     if args.command == "scan":
-        return run_scan(args.path, args.json_lines)
+        return run_scan(args.path, args.json_lines, args.signals)
     return 2
 
 

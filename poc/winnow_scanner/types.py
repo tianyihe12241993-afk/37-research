@@ -53,6 +53,11 @@ class SourceFile:
     redactions: int = 0
     decoded: list[DecodedBlob] = field(default_factory=list)
     flags: set[str] = field(default_factory=set)
+    # M1: lines for matching (invisible characters removed, NFKC); same count as `lines`
+    norm_lines: list[str] = field(default_factory=list)
+    # M1: line ranges a reader of the rendered file would not see (after padding,
+    # inside HTML comments, whole files under dot-folders), as (start, end) 1-based
+    hidden_regions: list[tuple[int, int]] = field(default_factory=list)
 
 
 @dataclass(frozen=True)
@@ -90,6 +95,7 @@ class Bundle:
     cuts: list[LineCut] = field(default_factory=list)
     flags: set[str] = field(default_factory=set)
     capabilities: set[str] = field(default_factory=set)
+    allowed_tools: list[str] | None = None  # SKILL.md frontmatter `allowed-tools` (M1)
 
 
 @dataclass(frozen=True)
@@ -99,7 +105,9 @@ class Action:
     kind: str
     target: str | None
     span: Span
-    via: str  # python-ast / shell / js / prose
+    via: str  # python-ast / python / shell / js / prose / text
+    # M1: free details, e.g. carries="secret", via="data", variant, encoding.
+    detail: dict = field(default_factory=dict, compare=False, hash=False)
 
 
 @dataclass(frozen=True)
@@ -108,7 +116,7 @@ class Context:
 
     consent: str = "unknown"  # asks / silent / unknown
     purpose_fit: str = "unknown"  # on / off / unknown
-    source: str = "unknown"  # official / unofficial / unknown
+    source: str = "unknown"  # official / risky / unknown (M1: "risky" = paste, shortener, IP, dyn-DNS, tunnel)
     concealment: bool = False
     encoded: bool = False
     hidden_location: bool = False
@@ -121,6 +129,14 @@ class Signal:
     context: Context
     rule: str
     weight: float
+
+
+@dataclass
+class Analysis:
+    """M1: what analyze() returns: the bundle (L0/L1) and its signals (L2)."""
+
+    bundle: Bundle
+    signals: list[Signal] = field(default_factory=list)
 
 
 @dataclass

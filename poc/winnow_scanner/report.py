@@ -11,12 +11,17 @@ SCHEMA_VERSION = "winnow.report/0.1"
 SCANNER_NAME = "winnow-scanner"
 MAX_LIMIT_CHARS = 300  # report.schema.json limits[] maxLength
 
-SUMMARY_SKELETON = (
-    "Skeleton engine: no detection rules are active yet, so this result says nothing about safety."
+SUMMARY_EARLY = (
+    "Early engine: it lists what the skill can do but does not score risk yet, "
+    "so this result says nothing about safety."
 )
 LIMIT_STATIC = "Static analysis only. Nothing in the skill was executed."
 LIMIT_NO_FETCH = "Links and downloads named in the skill were not fetched."
-LIMIT_SKELETON = "Engine skeleton (M0): no detection rules are active yet."
+LIMIT_ENGINE = "Engine M1: signals are collected but not yet scored."
+LIMIT_DECODE_CAP = (
+    "Some encoded text was not decoded because the decoding limit for one skill was reached."
+)
+LIMIT_READER_ERROR = "A reader failed on part of the skill; that part was only partly analysed."
 
 # Schema order of capabilities, so the list is stable.
 CAPABILITY_ORDER = (
@@ -38,7 +43,7 @@ def _limit_with_path(prefix: str, path: str, suffix: str = ".") -> str:
 
 
 def limits_for(bundle: Bundle) -> list[str]:
-    limits = [LIMIT_STATIC, LIMIT_NO_FETCH, LIMIT_SKELETON]
+    limits = [LIMIT_STATIC, LIMIT_NO_FETCH, LIMIT_ENGINE]
     if bundle.withheld:
         n = bundle.withheld
         limits.append(
@@ -52,11 +57,15 @@ def limits_for(bundle: Bundle) -> list[str]:
             f"{_plural(n, 'was', 'were')} cut for analysis; the first is in "
         )
         limits.append(_limit_with_path(prefix, bundle.cuts[0].path))
+    if "decode-capped" in bundle.flags:
+        limits.append(LIMIT_DECODE_CAP)
+    if any(f.startswith("reader-error-") for f in bundle.flags):
+        limits.append(LIMIT_READER_ERROR)
     return limits
 
 
 def summary_for(result: ScoreResult) -> str:
-    return SUMMARY_SKELETON
+    return SUMMARY_EARLY
 
 
 def build(

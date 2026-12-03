@@ -72,16 +72,18 @@ class Examples(unittest.TestCase):
             exp = json.load(fh)
         self.assertEqual(exp["evidence"], contract["verdict"]["evidence"])
 
-    def test_example_reports_are_skeleton_reports(self):
+    def test_example_reports_are_unscored_reports(self):
         for ex in EXAMPLE_IDS:
             rep = scan_example(ex)
             self.assertEqual(rep["verdict"], {"risk": 0.0, "family": "none", "evidence": []})
             self.assertEqual((rep["level"], rep["findings"]), ("low", []))
-            self.assertEqual(rep["summary"], report.SUMMARY_SKELETON)
+            self.assertEqual(rep["summary"], report.SUMMARY_EARLY)
+            self.assertEqual(rep["summary"], "Early engine: it lists what the skill can do but does "
+                             "not score risk yet, so this result says nothing about safety.")
             self.assertEqual(rep["limits"][:3], [
                 "Static analysis only. Nothing in the skill was executed.",
                 "Links and downloads named in the skill were not fetched.",
-                "Engine skeleton (M0): no detection rules are active yet.",
+                "Engine M1: signals are collected but not yet scored.",
             ])
             self.assertEqual(rep["thresholds"]["calibration"],
                              "Placeholder values; real cut-offs will be set so that about 1 in 100 "

@@ -1,0 +1,90 @@
+# Official package registries and well-known vendor install hosts.
+# A host matches an entry when it equals it or is a subdomain of it, so only
+# list domains whose subdomains all belong to the same owner (never shared
+# hosting such as github.io, amazonaws.com or googleapis.com).
+# Being on this list says where a download comes from, not that it is safe.
+version: 2026-12-03.1
+
+# package registries
+pypi.org
+files.pythonhosted.org
+pythonhosted.org
+registry.npmjs.org
+npmjs.com
+registry.yarnpkg.com
+crates.io
+static.crates.io
+rubygems.org
+proxy.golang.org
+pkg.go.dev
+repo.maven.apache.org
+repo1.maven.org
+nuget.org
+packagist.org
+hub.docker.com
+registry-1.docker.io
+ghcr.io
+formulae.brew.sh
+conda.anaconda.org
+repo.anaconda.com
+cran.r-project.org
+hackage.haskell.org
+hex.pm
+pub.dev
+cdn.cocoapods.org
+jsr.io
+
+# operating-system package mirrors
+deb.debian.org
+archive.ubuntu.com
+security.ubuntu.com
+dl-cdn.alpinelinux.org
+dl.fedoraproject.org
+
+# language and tool vendors (official install scripts and downloads)
+brew.sh
+sh.rustup.rs
+rustup.rs
+static.rust-lang.org
+python.org
+nodejs.org
+go.dev
+golang.org
+dl.google.com
+deno.land
+deno.com
+bun.sh
+astral.sh
+get.pnpm.io
+install.python-poetry.org
+docker.com
+get.docker.com
+download.docker.com
+cli.github.com
+packages.microsoft.com
+aka.ms
+awscli.amazonaws.com
+sdk.cloud.google.com
+get.helm.sh
+dl.k8s.io
+releases.hashicorp.com
+apt.releases.hashicorp.com
+get.sdkman.io
+pyenv.run
+mise.run
+starship.rs
+claude.ai
+ollama.com
+fly.io
+supabase.com
+vercel.com
+cloudflare.com
+install.determinate.systems
+nixos.org
+releases.nixos.org
+
+# payment API vendors
+stripe.com
+paypal.com
+coinbase.com
+squareup.com

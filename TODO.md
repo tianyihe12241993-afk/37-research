@@ -159,6 +159,8 @@
 설계: `design/SYSTEM_DESIGN_V1_KO.md`. 서버 정의: `ops/HOSTS.md`. API 약속 v0.2 (키 인증, CLI 약속): `design/poc/API_CONTRACT.md`. Codex 명령문도 v0.2에 맞춤(사이트는 API를 부르지 않음, CLI 페이지 추가).
 - [x] SYS0. 서버 정의(HOSTS.md), 시스템 설계 v1, 약속 v0.2, Codex 명령문 고침 (12-03).
 - [x] SYS0b. M0 엔진 뼈대 (사용자 12-03 "엔진뼈대부터 시작하라"): poc/, 시험 98개 통과, 예시 5개, 정상 3,502개 멈춤 0 (12-03).
+- [x] SYS0c. M1 L0–L2 신호 (poc/M1_BRIEF.md) 끝 12-03 10:0xZ: 시험 151개 통과(3.14, 3.12), 예시 표 일치, 정상 스킬 3,497개 중 오류 0. 남은 것: silent 781개 잡음, risky 0개 → M2 보정.
+- [ ] SYS0d. 회사 웹사이트 v0.3 (37-web 갈래 site-v0.3, 초안 design/web/draft-v03/), worker 실행 중 10:00Z. 공개(GitHub Pages) 여부 사용자 답 대기.
 - [ ] SYS1. M3a: winnow-api + DB + winnow-admin + CLI, 개발 기계 127.0.0.1에서. (M0–M2 엔진 뒤)
 - [ ] SYS2. M3b: 서버에 127.0.0.1로만 설치, SSH 터널 시험, 네트워크 차단 확인, SN24 전후 비교. **사용자 허락 + c4#3 검증 통과 뒤.**
 - [ ] SYS3. M3c: 도메인 + Caddy TLS로 공개. **H1 + 사용자 허락 뒤.**
