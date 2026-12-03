@@ -72,6 +72,11 @@ class Frontmatter(unittest.TestCase):
         n, d, f = parse_frontmatter("---\nname: [unclosed\n---\n")
         self.assertEqual((n, d, f), (None, None, {"frontmatter-invalid"}))
 
+    def test_non_printable_character(self):
+        # the YAML Reader raises in its constructor on C1 control characters
+        n, d, f = parse_frontmatter("---\nname: a\x9f\n---\n")
+        self.assertEqual((n, d, f), (None, None, {"frontmatter-invalid"}))
+
     def test_not_a_mapping(self):
         self.assertEqual(parse_frontmatter("---\n- a\n- b\n---\n"), (None, None, {"frontmatter-invalid"}))
         self.assertEqual(parse_frontmatter("---\n---\n"), (None, None, {"frontmatter-invalid"}))

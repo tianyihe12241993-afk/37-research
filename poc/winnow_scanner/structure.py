@@ -96,7 +96,11 @@ def _load_frontmatter(text: str) -> tuple[dict | None, set[str]]:
     block, flag = extract_frontmatter_block(text)
     if flag:
         return None, {flag}
-    loader = StrictSafeLoader(block)
+    try:
+        # the Reader rejects non-printable characters inside its constructor
+        loader = StrictSafeLoader(block)
+    except Exception:
+        return None, {"frontmatter-invalid"}
     try:
         data = loader.get_single_data()
     except _AliasRejected:
