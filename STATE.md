@@ -1,6 +1,7 @@
 # J Mercury "miners run live deployments" subnet idea — research state
 
-COMPACT-SAFE RESUME (14:0xZ 12-03)
+COMPACT-SAFE RESUME (14:01Z 12-03)
+User latest (verbatim, 12-03): "1. 다 받으라. 천천히 받으라. 2. 악성도 받아놓고 정확히 관리하라. ... 반복되는일들같은것들도 모듈이라 스킬들 같은걸로 정의해놓아서 앞으로도 정상적으로 사용,갱신 하룻있게 해야 한다." RUNNING: ClawHub fetch pid 487326 (store/logs/clawhub_20261203.log); no agents running.
 STORE WORKER DONE, main verified: quarantine/* dirs 0555 files 0444, no exec/symlinks (root quarantine/ 0775 so new sets can be added); ClawHub pid 487326 nice 19 alive, 0.78 req/s measured (918->1138 req in 283 s), 0 err/429/5xx; ETA ~12-06 13Z (88,186 listed, 5,223 done at report). Registry 102,705 rows: A 1,720 / B 1,782 benign_assumed; C flagged 1,861 unknown 3,380 (growing); M malicious 16,461 (2,018 dup) benign_by_dataset 50,894 other 26,602; H 5. 16 datasets fetched, 0 skipped; quarantine 12 GB (S1 Experiment/ 6.6 GB results folder - deletion = user's call). Views: tierA 1,690, tierAB 3,443, cal 2,142 (17 src) / test 1,301 (5 src), clawhub_all 5,144, flagged 1,825, malicious_all 14,447. 26 tests pass; smoke tierA 1,686 analysed 0 crashes. Commits c2788f8..ce47a19 + main's commit of design/notes/AO/tools/sources -> pushed.
 OPEN: S1 counts 3,434/3,910 vs README 3,944/4,000; S8/S15 licence unread (internal-eval-only); cross-dataset label conflicts unchecked; S14 labels are LLM (clean != benign proof).
 NEXT: report KO to user; GitHub expansion = collect-github over A+B non-mirror repos from tools/sources/candidates.csv (slow, sequential) - decide list; then M2 brief using views (cal/test split) + malicious_all for recall.
