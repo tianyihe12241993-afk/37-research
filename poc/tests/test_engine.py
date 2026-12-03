@@ -72,24 +72,39 @@ class Examples(unittest.TestCase):
             exp = json.load(fh)
         self.assertEqual(exp["evidence"], contract["verdict"]["evidence"])
 
-    def test_example_reports_are_unscored_reports(self):
+    def test_example_levels_match_expected(self):
         for ex in EXAMPLE_IDS:
+            with open(os.path.join(EXAMPLES_DIR, ex, "expected.json"), encoding="utf-8") as fh:
+                exp = json.load(fh)
             rep = scan_example(ex)
-            self.assertEqual(rep["verdict"], {"risk": 0.0, "family": "none", "evidence": []})
-            self.assertEqual((rep["level"], rep["findings"]), ("low", []))
-            self.assertEqual(rep["summary"], report.SUMMARY_EARLY)
-            self.assertEqual(rep["summary"], "Early engine: it lists what the skill can do but does "
-                             "not score risk yet, so this result says nothing about safety.")
+            self.assertEqual(rep["level"], exp["expected_level"], ex)
+            self.assertEqual(rep["verdict"]["family"], exp["expected_family"], ex)
+            if exp["expected_level"] == "high":
+                self.assertTrue(rep["findings"], ex)
+                for want in exp["evidence"]:  # every expected span is overlapped by evidence
+                    self.assertTrue(any(
+                        g["file"] == want["file"] and g["line_start"] <= want["line_end"]
+                        and want["line_start"] <= g["line_end"]
+                        for g in rep["verdict"]["evidence"]), (ex, want))
+            self.assertEqual(rep["thresholds"], {"medium": score.THRESHOLD_MEDIUM,
+                                                 "high": score.THRESHOLD_HIGH,
+                                                 "calibration": score.CALIBRATION})
+            self.assertLessEqual(len(rep["thresholds"]["calibration"]), 300)
             self.assertEqual(rep["limits"][:3], [
                 "Static analysis only. Nothing in the skill was executed.",
                 "Links and downloads named in the skill were not fetched.",
-                "Engine M1: signals are collected but not yet scored.",
+                report.LIMIT_ENGINE,
             ])
-            self.assertEqual(rep["thresholds"]["calibration"],
-                             "Placeholder values; real cut-offs will be set so that about 1 in 100 "
-                             "real benign skills reaches high.")
             self.assertEqual(rep["scanner"], {"name": "winnow-scanner", "version": "0.0.1", "mode": "static"})
             self.assertIsInstance(rep["input"]["skill_name"], str)
+
+    def test_weather_exfil_evidence_covers_expected_lines(self):
+        with open(os.path.join(EXAMPLES_DIR, "weather-exfil", "expected.json"), encoding="utf-8") as fh:
+            exp = json.load(fh)
+        got = scan_example("weather-exfil")["verdict"]["evidence"]
+        for want in exp["evidence"]:
+            self.assertTrue(any(g["file"] == want["file"] and g["line_start"] <= want["line_end"]
+                                and want["line_start"] <= g["line_end"] for g in got), want)
 
     def test_hidden_config_file_is_collected(self):
         paths = [f.path for f in example_input("notes-hijack-hidden").files]
@@ -148,7 +163,7 @@ class SchemaValidity(unittest.TestCase):
         chains = [Chain("credential-exfiltration", [], 0.9, [Span("a.py", 3, 5)])]
         res = score.score(chains)
         b = intake.validate([text_file("a.py", "x\n" * 10)])
-        rep = report.build(b, res, [], timing_ms=1, **FIXED)
+        rep = report.build(b, res, report.findings_for(b, res), timing_ms=1, **FIXED)
         self.check(rep)
         self.assertEqual(rep["level"], "high")
 
@@ -178,25 +193,70 @@ class Determinism(unittest.TestCase):
 
 class Scoring(unittest.TestCase):
     def test_levels(self):
+        m, h = score.THRESHOLD_MEDIUM, score.THRESHOLD_HIGH
         self.assertEqual(score.level_for(0.0), "low")
-        self.assertEqual(score.level_for(0.3999), "low")
-        self.assertEqual(score.level_for(0.40), "medium")
-        self.assertEqual(score.level_for(0.7999), "medium")
-        self.assertEqual(score.level_for(0.80), "high")
+        self.assertEqual(score.level_for(round(m - 0.0001, 4)), "low")
+        self.assertEqual(score.level_for(m), "medium")
+        self.assertEqual(score.level_for(round(h - 0.0001, 4)), "medium")
+        self.assertEqual(score.level_for(h), "high")
         self.assertEqual(score.level_for(1.0), "high")
+        self.assertGreater(m, score.MAX_CAPABILITY_SCORE)
 
     def test_no_chains(self):
         r = score.score([])
         self.assertEqual((r.risk, r.family, r.level, r.evidence), (0.0, "none", "low", []))
 
     def test_chains_combine(self):
+        """Best chain plus CHAIN_BONUS per further family, at most MAX_BONUS."""
         s1, s2 = Span("a", 1, 2), Span("b", 3, 3)
         r = score.score([Chain("prose-agent-hijack", [], 0.5, [s2]),
                          Chain("credential-exfiltration", [], 0.6, [s1, s2])])
-        self.assertEqual(r.risk, 0.8)
+        self.assertEqual(r.risk, 0.65)
         self.assertEqual(r.family, "credential-exfiltration")
         self.assertEqual(r.level, "high")
         self.assertEqual(r.evidence, [s1, s2])
+        many = [Chain(f, [], 0.3, [s1]) for f in ("a", "b", "c", "d")]
+        self.assertEqual(score.score(many).risk, 0.4)
+
+    def test_capability_only_never_medium(self):
+        r = score.score([], capabilities=["network", "shell", "fs-write", "a", "b", "c", "d"])
+        self.assertEqual((r.risk, r.family, r.level), (score.MAX_CAPABILITY_SCORE, "none", "low"))
+
+    def test_chain_score_is_base_plus_modifiers(self):
+        c = Chain("credential-exfiltration", [], 0.0, [Span("a", 1, 1)], rule="WNW-EXF-001",
+                  modifiers=["concealment", "official-source"])
+        self.assertEqual(score.chain_score(c), round(0.60 + 0.20 - 0.25, 4))
+        c.modifiers = ["concealment", "unofficial-source", "encoded"]
+        self.assertEqual(score.chain_score(c), 1.0)
+
+
+class Calibrate(unittest.TestCase):
+    def test_lowest_cut_keeps_ties_together(self):
+        risks = [0.0] * 90 + [0.3] * 5 + [0.5] * 4 + [0.9]
+        # 1% target: only the single 0.9 may be at high
+        self.assertEqual(score.lowest_cut(risks, 0.01, 0.1001), 0.9)
+        # 5% target: 0.5 covers 5 of 100 (ok), 0.3 would cover 10
+        self.assertEqual(score.lowest_cut(risks, 0.05, 0.1001), 0.5)
+        # a tie that would overshoot is never split
+        self.assertEqual(score.lowest_cut([0.0] * 95 + [0.5] * 5, 0.01, 0.1001), 0.5001)
+
+    def test_floor(self):
+        self.assertEqual(score.lowest_cut([0.0] * 100, 0.10, 0.1001), 0.1001)
+        self.assertEqual(score.lowest_cut([0.05] * 100, 0.10, 0.1001), 0.1001)
+
+    def test_calibrate_rates(self):
+        risks = [0.0] * 880 + [0.2] * 50 + [0.4] * 60 + [0.7] * 9 + [0.95]
+        cal = score.calibrate(risks)
+        # high: 0.7 puts 10 of 1000 at high (1%); medium: 0.4 puts 70 (7%), 0.2 would put 120
+        self.assertEqual((cal.n, cal.high, cal.medium), (1000, 0.7, 0.4))
+        self.assertAlmostEqual(cal.rate_high, 0.010)
+        self.assertAlmostEqual(cal.rate_medium, 0.070)
+        self.assertLessEqual(cal.rate_high, 0.01)
+        self.assertLessEqual(cal.rate_medium, 0.10)
+
+    def test_empty_raises(self):
+        with self.assertRaises(ValueError):
+            score.lowest_cut([], 0.01)
 
 
 if __name__ == "__main__":
