@@ -23,7 +23,8 @@ for dname in sorted(os.listdir(D)):
     for dp, dns, fns in os.walk(p):
         dns[:] = [x for x in dns if x != ".git"]; n += "SKILL.md" in fns
     rows[dname][0] = n
-with open(D + "/MANIFEST.csv", "w", newline="") as fh:
+OUT = B + "/data/manifests/benign_22repos_MANIFEST.csv"  # moved from data/benign/MANIFEST.csv (12-03)
+with open(OUT, "w", newline="") as fh:
     w = csv.writer(fh)
     w.writerow(["source_dir", "repo_url", "commit_sha", "commit_date_utc", "category", "license_spdx_github_api", "license_note", "stars_2026-12-01", "skill_md_dirs", "unique_skills", "in_corpus", "disk_mb"])
     for dname in sorted(rows):
@@ -33,4 +34,4 @@ with open(D + "/MANIFEST.csv", "w", newline="") as fh:
         cd = subprocess.run(["git", "-C", p, "log", "-1", "--format=%cI"], capture_output=True, text=True).stdout.strip()
         mb = round(int(subprocess.run(["du", "-sk", p], capture_output=True, text=True).stdout.split()[0]) / 1024, 1)
         w.writerow([dname, f"https://github.com/{repo}", sha, cd, cat[repo.lower()], m.get("license"), NOTES.get(repo, ""), m.get("stars"), *rows[dname], mb])
-print(open(D + "/MANIFEST.csv").read())
+print(open(OUT).read())

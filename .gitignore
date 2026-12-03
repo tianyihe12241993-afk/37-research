@@ -1,17 +1,18 @@
 # Local-only research history. Never pushed anywhere (no remote).
 # Large or third-party material stays on disk but out of git.
-data/benign/*
-!data/benign/MANIFEST.csv
+# data/benign and data/clawhub are symlinks into /home/dev/work/37/store (12-03); never in git
+data/benign
+data/clawhub
 ref/
 tools/venv_*/
 tools/.uvcache/
 tools/out/scans/
 tools/home_scan/
-.claude/
+.claude/*
+!.claude/skills/
 __pycache__/
 *.pyc
-# keep Codex prompt files local
-.claude/
+# keep Codex prompt files local (everything in .claude/ except skills/)
 
 # ClawHub download (may contain malicious skills): never in git
 data/clawhub/
