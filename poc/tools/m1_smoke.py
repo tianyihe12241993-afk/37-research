@@ -1,6 +1,9 @@
 """M1 acceptance run 3: benign smoke over ../data/benign (M1_BRIEF section 7).
 
 Usage (from poc/):  nice python3 tools/m1_smoke.py [BENIGN_DIR] [CORPUS_JSONL]
+                    nice python3 tools/m1_smoke.py VIEW.tsv   (a store/views/*.tsv list file:
+                    one skill folder per row, column "path"; folders without a top-level
+                    SKILL.md are counted as no_skill_md)
 
 Prints counts only: crashes, time per skill, skills with at least one signal
 per action kind (out of N), the same under context filters, the 20 most
@@ -77,11 +80,32 @@ def summarize(rows: dict, labels: list[str], title: str) -> dict:
     return out
 
 
+def view_refs(view_tsv: str) -> tuple[list, int]:
+    """SkillRefs for the folders listed in a skilldata view (label = folder path)."""
+    refs, missing = [], 0
+    with open(view_tsv, encoding="utf-8") as fh:
+        head = fh.readline().rstrip("\n").split("\t")
+        col = head.index("path")
+        for line in fh:
+            path = line.rstrip("\n").split("\t")[col]
+            if not os.path.isfile(os.path.join(path, "SKILL.md")):
+                missing += 1
+                continue
+            for r in collect.find_skills(path)[0]:
+                if r.rel_dir == "":
+                    refs.append(collect.SkillRef(rel_dir=path, load=r.load))
+    return refs, missing
+
+
 def main(argv: list[str]) -> int:
     benign = argv[1] if len(argv) > 1 else os.path.join(os.path.dirname(POC), "data", "benign")
     corpus_list = argv[2] if len(argv) > 2 else os.path.join(os.path.dirname(POC), "tools",
                                                              "skills_all.jsonl")
-    refs, _ = collect.find_skills(benign)
+    no_skill_md = None
+    if os.path.isfile(benign) and benign.endswith(".tsv"):
+        refs, no_skill_md = view_refs(benign)
+    else:
+        refs, _ = collect.find_skills(benign)
     rows: dict[str, dict] = {}
     t_all = time.perf_counter()
     for ref in refs:
@@ -123,6 +147,7 @@ def main(argv: list[str]) -> int:
         "corpus_list": os.path.relpath(corpus_list, POC),
         "corpus_rows": len(corpus), "corpus_found": len(corpus_labels),
         "wall_s": round(wall, 1),
+        "view_no_skill_md": no_skill_md,
         "flags": dict(Counter(f for x in labels for f in rows[x].get("flags", [])).most_common()),
         "all": summarize(rows, labels, "all skills under data/benign"),
         "corpus": summarize(rows, corpus_labels, "in_corpus subset"),
