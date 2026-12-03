@@ -67,8 +67,8 @@ def main(argv=None):
             from . import examples
             examples.register()
     elif a.cmd == "collect":
-        if a.min_interval < 1.0:
-            ap.error("--min-interval below 1.0 s is not allowed (spec section 5)")
+        if a.min_interval < 0.5:
+            ap.error("--min-interval below 0.5 s is not allowed (spec section 5; user 12-03 allowed faster)")
         if a.what == "clawhub":
             from . import clawhub
             r = clawhub.collect(min_interval=a.min_interval, jitter=a.jitter, limit=a.limit,

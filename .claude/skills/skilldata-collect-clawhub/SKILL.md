@@ -15,8 +15,8 @@ Start detached (survives the session), from `37-research/`:
 ```bash
 cd /home/dev/work/37/37-research
 L=/home/dev/work/37/store/logs/clawhub_$(date -u +%Y%m%d).log
-setsid nice -n 19 python3 -m skilldata collect clawhub >> "$L" 2>&1 < /dev/null &
-echo $! > /home/dev/work/37/store/logs/clawhub.pid
+setsid -f nice -n 19 python3 -m skilldata collect clawhub --min-interval 0.5 --jitter 0.15 >> "$L" 2>&1 < /dev/null
+sleep 2; ps -eo pid,cmd | grep "[s]killdata collect clawhub" | awk '{print $1}' > /home/dev/work/37/store/logs/clawhub.pid  # $! is NOT the python pid (setsid forks)
 ```
 - Each start crawls a fresh full list (~450 requests) into `raw/clawhub/meta/lists/<YYYYMMDD>/`.
   Add `--reuse-list` to skip that and use the newest complete list.
@@ -34,7 +34,7 @@ echo $! > /home/dev/work/37/store/logs/clawhub.pid
 - 12-03 reference: about 1,120 skills/h, 0 errors in the first 200, ~2.35 requests per skill.
 
 ## Rules
-- At most 1 request per second plus jitter (`--min-interval` below 1.0 is refused), under `nice -n 19`;
+- At most 2 requests per second plus jitter (`--min-interval` below 0.5 is refused; user 12-03 "속도 조금 늘여도된다"; was 1.0), under `nice -n 19`;
   the collector pauses while load1 > 20.
 - Public API only, no login, generic User-Agent. Never curl or wget.
 - Text files only; binaries are recorded (path, size, sha256) in `meta/records/` and never written.
