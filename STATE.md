@@ -1,6 +1,6 @@
 # J Mercury "miners run live deployments" subnet idea — research state
 
-COMPACT-SAFE RESUME (10:24Z 12-03)
+COMPACT-SAFE RESUME (10:18Z 12-03)
 User latest (verbatim): "아직 의문스러운건 실지현실에서 스킬을 에이아이로 검사하는지 아니면 없이 검사하는지야. 어느게 더 효과적이며 우리는 어느 방향으로 나갈지...실지 스캐너들이 에이아이 결합한다면우리도 그걸 결합할거고.. 아니면 먼저 에이아이없이 알고리듬적으로 먼저 해결하고 후에 결합하겠는지.. 이거 연구해보라."
 NOW: deep-research (skill) on AI vs no-AI skill scanning; folder research_notes/스킬 검사 AI 사용과 방향/ (created 10:18Z), report -> reports/스킬 검사 AI 사용과 방향.md. Prior facts already in reports/에이전트 스킬 보안 문헌과 시장.md (ClawHub final verdict = LLM ClawScan, static = evidence; Cisco LLM R92.7/FPR36.6, Snyk 28.7/2.1, VT 21.6/0.1; SkillSieve cascade regex/AST->LLM->3-model jury F1 .929 FPR1.5% $0.006; single LLM call R.688 FPR.6%; 100k blank lines bypassed VT+GPT guard) and design/DESIGN_KO.md 179/188 (frontier LLM 81% vs static 32%; Gemma4 E4B F1 .905; LLM cost needs user OK). Our own experience: subnets give miners an inference proxy with per-run $ cap (ORO $5, Ridges).
 WEB v0.3 DONE + verified by main (screenshots preview/v03-*.png) + COMMITTED LOCALLY on 37-web branch site-v0.3, NOT pushed (public repo; waiting user answer on GitHub Pages). Open nits: pilot page claims SARIF + daily hub reports + private disclosure (check vs contract); contract section 3 old example titles; card has no limits/"Example output" banner.
