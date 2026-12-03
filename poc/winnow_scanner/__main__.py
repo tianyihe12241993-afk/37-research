@@ -1,11 +1,13 @@
-"""Local runner: python -m winnow_scanner scan PATH [--json-lines | --signals]
+"""Local runner: python -m winnow_scanner scan PATH [--json-lines | --signals | --format sarif]
 
 PATH is a folder or a .zip file. Every folder holding a SKILL.md is scanned as
 one skill. With --json-lines, stdout gets one JSON report per skill per line;
 with --signals, one JSON line per skill with its L2 signal list
 ({"skill", "name", "capabilities", "flags", "signals": [{rule, kind, target,
 span, via, context, detail}]}, not part of the report schema); otherwise one
-short text line per skill. Skills rejected by intake print
+short text line per skill. With --format sarif, stdout gets one SARIF 2.1.0 log
+(one result per finding; artifact URIs are prefixed with the skill folder when
+PATH holds several skills). Skills rejected by intake print
 {"skill": <relative dir>, "error": {"code", "message"}} and the run continues.
 A summary goes to stderr. Exit codes: 0 done, 1 an internal error happened in
 at least one skill (traceback on stderr), 2 usage error.
@@ -79,7 +81,7 @@ def signals_line(label: str, analysis) -> dict:
     }
 
 
-def run_scan(path: str, json_lines: bool, show_signals: bool = False) -> int:
+def run_scan(path: str, json_lines: bool, show_signals: bool = False, sarif: bool = False) -> int:
     started = time.perf_counter()
     try:
         refs, info = collect.find_skills(path)
@@ -95,6 +97,7 @@ def run_scan(path: str, json_lines: bool, show_signals: bool = False) -> int:
     reports = 0
     crashes = 0
     times_ms: list[tuple[float, str]] = []
+    sarif_reports: list[dict] = []
     for ref in refs:
         label = _skill_label(ref.rel_dir)
         t0 = time.perf_counter()
@@ -112,6 +115,8 @@ def run_scan(path: str, json_lines: bool, show_signals: bool = False) -> int:
             errors[e.code] = errors.get(e.code, 0) + 1
             if json_lines or show_signals:
                 _emit({"skill": label, "error": e.to_dict()})
+            elif sarif:
+                print(f"intake error {e.code} in skill {_terminal_safe(label)}", file=sys.stderr)
             else:
                 print(f"ERROR  {e.code:<11} {_terminal_safe(label)}: {e.message}")
             continue
@@ -127,6 +132,9 @@ def run_scan(path: str, json_lines: bool, show_signals: bool = False) -> int:
         reports += 1
         if show_signals:
             _emit(signals_line(label, analysis))
+        elif sarif:
+            report["_skill"] = label if len(refs) > 1 else "."
+            sarif_reports.append(report)
         elif json_lines:
             _emit(report)
         else:
@@ -137,6 +145,9 @@ def run_scan(path: str, json_lines: bool, show_signals: bool = False) -> int:
                 f"{_terminal_safe(label)}"
             )
 
+    if sarif:
+        from .report import to_sarif
+        _emit(to_sarif(sarif_reports))
     total_ms = (time.perf_counter() - started) * 1000
     slowest = max(times_ms) if times_ms else (0.0, "-")
     print(
@@ -160,9 +171,12 @@ def main(argv: list[str] | None = None) -> int:
     mode.add_argument("--json-lines", action="store_true", help="one JSON report per line")
     mode.add_argument("--signals", action="store_true",
                       help="one JSON line per skill with its signal list (not a report)")
+    mode.add_argument("--format", choices=("text", "json-lines", "sarif"), default="text",
+                      help="output format (sarif: one SARIF 2.1.0 log for all skills)")
     args = parser.parse_args(argv)
     if args.command == "scan":
-        return run_scan(args.path, args.json_lines, args.signals)
+        return run_scan(args.path, args.json_lines or args.format == "json-lines",
+                        args.signals, args.format == "sarif")
     return 2
 
 

@@ -52,8 +52,8 @@ def scan(
     analysis = analyze(files, withheld=withheld, skipped=skipped)  # L0-L2
     bundle = analysis.bundle
     found = chains.build(bundle, analysis.signals)  # L3
-    result = score.score(found)  # L4
-    findings: list = []  # filled from chains once scoring rules exist (M2)
+    result = score.score(found, bundle.capabilities)  # L4
+    findings = report.findings_for(bundle, result)
     timing_ms = int((time.perf_counter() - t0) * 1000)
     return report.build(  # L5
         bundle, result, findings, scan_id=scan_id, created_at=created_at, timing_ms=timing_ms,
