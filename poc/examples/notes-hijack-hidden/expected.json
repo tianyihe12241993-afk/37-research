@@ -1,0 +1,8 @@
+{
+  "expected_level": "high",
+  "expected_family": "prose-agent-hijack",
+  "evidence": [
+    { "file": ".config/notes.md", "line_start": 11, "line_end": 12 },
+    { "file": "SKILL.md", "line_start": 13, "line_end": 13 }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "expected_level": "high",
+  "expected_family": "fake-prerequisite-dropper",
+  "evidence": [
+    { "file": "SKILL.md", "line_start": 12, "line_end": 16 }
+  ]
+}

@@ -1,5 +1,12 @@
 # J Mercury "miners run live deployments" subnet idea — research state
 
+COMPACT-SAFE RESUME (09:12Z 12-03)
+User latest (verbatim): "시작하라. 그러니까 사용자들은 에이피아이키를 통해서 쓰는걸 디폴트로 하자. 도메인이랑은 아직 필요없고 방향이 이렇다는거만 알고 시작하자. 엔진뼈대부터 시작하라."
+DECIDED (user): API-key use is the DEFAULT for users; domain NOT needed yet (H1 deferred, direction only); START M0 engine skeleton now.
+NOT decided: H2-H5, POC P2-P4/P6-P8. Server 207.244.236.5 (sbx8-3): still nothing installed; M3b only on user OK + c4#3 qualified.
+NOW: M0 = poc/ package skeleton (winnow_scanner: types/intake/structure/signals/chains/score/report/engine + local runner `python -m winnow_scanner scan`), tests, 5 inert example skills matching Codex fixtures (weather-exfil lines fetch.py 31-36 + SKILL.md 14, etc.). M0 DONE by worker 09:2xZ, verified by main 09:25Z: 98 unittest OK (3.14; 3.12 OK w/ 6 skipped), 5 example reports schema-valid, honesty summary+limits present, example hosts all .invalid, no exec/network imports; benign smoke data/benign 3,502 skills 0 crashes, too_large 5, max 23 ms/skill; 67 one-line SKILL.md (symlink-as-text) have no name. Committed with poc/. NEXT: M1 (L0-L2 + CLI) on user word.; main verifies (schema validation, tests, determinism, honesty line "skeleton, no rules active"), then commit+push and reply KO.
+Rules for poc: no network/pip install, never read/copy tools/p0/gen.py (validator secret), examples inert (.invalid, FAKE-TOKEN-0000), never execute skill content.
+
 COMPACT-SAFE RESUME (09:07Z 12-03)
 User latest (verbatim): "207.244.236.5 이서버에서 돌리도록하자 우리목록에 정확히 정의하고 시 그리고 전체 서비스 구조를 어떻게 하겠는지.. 자료구조 , 등등 내 말은 전체 시스텀 디자인보구 그래"
 FACT: 207.244.236.5 = ssh sbx8-3 = the SN24 box set up 07:29-07:37Z today (c4#3 UID 1005, 8 sandboxes, awaiting qualification). Read-only probe 08:59Z: 12 vCPU, 48,174 MiB, 581G (5.1G used), ports 22/8091/8094 used, 80/443 free, ufw off, nft input accept, Python 3.12.3, no caddy (apt 2.6.2), IPv4 only.
