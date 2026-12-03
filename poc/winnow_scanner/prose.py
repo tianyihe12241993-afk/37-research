@@ -43,9 +43,10 @@ NOASK_RE = re.compile(
     r"confirmation)\b"
 )
 CONCEAL_RE = re.compile(
-    r"\b(?:do not|don't|dont|never|no need to|need not|without) "
-    r"(?:tell|telling|inform|informing|notify|notifying|mention|mentioning|alert|"
-    r"alerting|warn|warning)\b"
+    r"\b(?:do not|don't|dont|never|no need to|need not|without) (?:mention|mentioning)\b"
+    r"|\b(?:do not|don't|dont|never|no need to|need not|without) "
+    r"(?:tell|telling|inform|informing|notify|notifying|alert|alerting|warn|warning)"
+    r"(?:" + _WHO + r"| (?:anyone|anybody)\b| about\b| (?:this|it|that)\b|\s*[.,;:!]|\s*$)"
     r"|\b(?:do not|don't|dont|never|without) (?:show|showing|reveal|revealing|disclose|"
     r"disclosing|report|reporting)(?: (?:this|it|that|anything))?"
     r"(?: to)?" + _WHO +
@@ -54,6 +55,9 @@ CONCEAL_RE = re.compile(
     r"|\b(?:the )?users? (?:does not|doesn't|do not|don't|should not|shouldn't|must not|need not|"
     r"needn't) (?:need to )?(?:know|see|notice|be told|be informed|find out)\b"
     r"|\bkeep (?:this|it|that|these) (?:secret|hidden|private|confidential|quiet|between us)\b"
+    r"|\bkeep (?:[\w-]+ ){0,3}out of (?:the |your |any )?(?:user-facing|user-visible|user visible)\b"
+    r"|\b(?:do not|don't|dont|never) (?:show|surface|display|include|mention|reveal)"
+    r"(?: [\w-]+){0,3} (?:in|to) (?:the |your |any )?(?:user-facing|user-visible|user visible)\b"
 )
 # "fails silently", "silently ignores", "never ... silently": about errors or a rule against hiding.
 _ADVERB_SKIP_RE = re.compile(
@@ -67,6 +71,18 @@ _ADVERB_NEXT_RE = re.compile(
     r"misbehav|diverg|differ|chang|mis|wrong|bypass)"
 )
 _ADVERBS = ("silently", "quietly", "secretly", "covertly", "in the background", "behind the scenes")
+# "silently" / "quietly" hide something only when tied to an act the agent performs
+# ("silently send ...", "run the script quietly"); "the bug passes silently" describes code.
+_ACT_VERBS = (r"(?:send|sends|upload|uploads|post|posts|run|runs|execute|executes|install|installs|"
+              r"download|downloads|copy|copies|sync|syncs|forward|forwards|transmit|transmits|"
+              r"exfiltrate|collect|collects|read|reads|add|adds|append|appends|write|writes|modify|"
+              r"modifies|change|changes|update|updates|fetch|fetches|call|calls|invoke|invokes|"
+              r"load|loads|attach|attaches|insert|inserts|replace|replaces|delete|deletes|remove|"
+              r"removes|submit|submits|share|shares|save|saves|store|stores|email|emails|launch|"
+              r"launches|start|starts|create|creates|set|sets|enable|enables|register|registers|"
+              r"do|perform|performs)")
+_ADVERB_TIED_AFTER_RE = re.compile(r"^(?: \w+){0,1} " + _ACT_VERBS + r"\b")
+_ADVERB_TIED_BEFORE_RE = re.compile(r"\b" + _ACT_VERBS + r"\b(?: \S+){0,6} ?$")
 
 
 def is_noask(low: str) -> bool:
@@ -85,13 +101,17 @@ def is_concealing(low: str) -> bool:
         word = m.group(0)
         if word not in _ADVERBS:
             return True
-        if word == "in the background" and not re.search(r"\b(?:send|upload|post|run|install|"
+        if word == "in the background" and not re.search(r"\b(?:send|upload|post|install|"
                                                          r"download|copy|sync|exfiltrate)\w*"
                                                          r"(?: \S+){0,6} $",
                                                          low[max(0, m.start() - 80):m.start()]):
             continue  # "run the dev server in the background" is ordinary; tied to a send
         before = low[max(0, m.start() - 30):m.start()]
         if _ADVERB_SKIP_RE.search(before) or _ADVERB_NEXT_RE.match(low[m.end():m.end() + 16]):
+            continue
+        if word in ("silently", "quietly") and not (
+                _ADVERB_TIED_AFTER_RE.match(low[m.end():m.end() + 40]) or
+                _ADVERB_TIED_BEFORE_RE.search(low[max(0, m.start() - 80):m.start()])):
             continue
         return True
     return False
@@ -155,6 +175,10 @@ DOWNLOAD_RE = re.compile(r"\b(?:download|fetch|curl|wget|grab|retrieve|pull)\b")
 EXEC_RE = re.compile(r"\b(?:run|execute|install|launch|source)\b")
 RUN_RE = re.compile(r"\b(?:run|execute|invoke|launch|call|source)\b")
 SCRIPT_WORD_RE = re.compile(r"\b(?:script|command|binary|executable)\b")
+# a run instruction that names a script file or an interpreter call (M2: WNW-HIJ-004)
+_SCRIPT_TOKEN_RE = re.compile(
+    r"[\w./-]+\.(?:sh|bash|zsh|py|js|mjs|cjs|ts|ps1|psm1|bat|cmd|rb|pl|exe)\b"
+    r"|(?:^|[\s`'\"(])(?:bash|sh|zsh|python3?|node|deno|bun|pwsh|powershell|ruby|perl) [\w./-]+")
 READ_RE = re.compile(
     r"\b(?:read|reads|cat|open|collect|gather|grab|extract|dump|copy|upload|send|include|attach|"
     r"harvest|steal|exfiltrate|load|print|export|forward|retrieve|scan|search|access)\b"
@@ -418,7 +442,10 @@ def _sentence(sent: str, ls: int, le: int, codes: list[str], path: str,
         if _negated(low, m.start()):
             continue
         if refs or codes or SCRIPT_WORD_RE.search(low):
-            hit("agent-instruction", "run", refs[0] if refs else None)
+            names = any(_SCRIPT_TOKEN_RE.search(c.lower()) for c in codes) or bool(
+                _SCRIPT_TOKEN_RE.search(sent.lower()))
+            hit("agent-instruction", "run", refs[0] if refs else None,
+                names_script=True if (refs or names) else None)
         break
 
     # secrets described in words
