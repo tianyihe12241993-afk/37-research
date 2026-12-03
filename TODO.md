@@ -140,3 +140,17 @@
 - [ ] BIZ9. 팀 역할(대표·사업, 보안 연구, 엔지니어)과 외부 보안 연구자·자문을 둘지.
 - [ ] BIZ11. 등록비 마련: 직접 / Yuma 가속기 / DSV / Bitstarter 크라우드론 (전략 §7.3; 외부 돈은 소유자 몫이나 알파를 대가로 가져감).
 - [ ] BIZ10. 바깥 연락(허브 PR·문의, 신고 메일, 커뮤니티 글, 법인 설립, 가입)은 모두 사용자 말이 있어야 한다. 지금은 하지 않는다.
+
+## POC. 검사기 PoC와 웹사이트 (사용자 12-03: PoC → 우리 사이트 → 고객 → 그다음 비텐서; PoC는 여기서, 사이트는 Codex)
+설계: `design/POC_DESIGN_V1_KO.md`. 약속: `design/poc/API_CONTRACT.md`, `design/poc/report.schema.json`. Codex 명령문: `design/poc/CODEX_WEBSITE_PROMPT.md`.
+- [x] POC0. 설계 v1, 약속 v0.1, Codex 명령문 (12-03).
+- [ ] POC1. (사용자) Codex 명령문을 37-web에서 실행. 사이트는 브랜치 `site-v0.2`, 푸시·배포 없음.
+- [ ] POC2. M0–M5 (설계 §10). 사용자 말이 있으면 M0부터.
+- [ ] P1 코드 공개: 비공개로 시작(추천) / 처음부터 공개.
+- [ ] P2 AI 검토: 기본 끔(추천) / OpenRouter 유료 시험.
+- [ ] P3 내려받기: 공개 벤치마크(Skill-Inject, AgentTrap, ATR 등)와 ClawScan(Go) — 악성 원문 포함 자료가 있음.
+- [ ] P4 이름 "Winnow"를 사이트·제품에 씀 (공개 저장소 이름 변경은 N3).
+- [ ] P5 호스팅: 사이트 GitHub Pages, API 서버·도메인은 나중.
+- [ ] P6 시범·보안 연락 이메일 (사이트에는 자리만).
+- [ ] P7 측정 비교에서 다른 무료 검사기 이름을 밝힐지.
+- [ ] P8 고객용 사이트에 비텐서·토큰 언급 안 함 (명령문 기본값).

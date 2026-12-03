@@ -1,0 +1,133 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:winnow:schema:report:0.1",
+  "title": "Winnow scan report",
+  "description": "What the Winnow scanner returns for one skill. The nested `verdict` object is exactly the subnet verdict format (37/schemas/verdict.schema.json). Every string that quotes the scanned skill (excerpt text, skill name, skill description, file paths) is untrusted input and must be rendered as plain text, never as HTML.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "scan_id", "created_at", "scanner", "input", "verdict", "level", "thresholds", "summary", "findings", "capabilities", "timing_ms", "limits"],
+  "properties": {
+    "schema_version": { "const": "winnow.report/0.1" },
+    "scan_id": { "type": "string", "minLength": 1, "maxLength": 64 },
+    "created_at": { "type": "string", "format": "date-time" },
+    "example": { "type": "boolean", "description": "true for demo fixtures. The site shows an 'Example output' banner when true." },
+    "scanner": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "version", "mode"],
+      "properties": {
+        "name": { "type": "string" },
+        "version": { "type": "string" },
+        "mode": { "enum": ["static", "static+llm"] }
+      }
+    },
+    "input": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["file_count", "line_count", "bytes", "skipped"],
+      "properties": {
+        "skill_name": { "type": ["string", "null"], "maxLength": 200 },
+        "skill_description": { "type": ["string", "null"], "maxLength": 2000 },
+        "file_count": { "type": "integer", "minimum": 0 },
+        "line_count": { "type": "integer", "minimum": 0 },
+        "bytes": { "type": "integer", "minimum": 0 },
+        "skipped": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["path", "reason"],
+            "properties": {
+              "path": { "type": "string" },
+              "reason": { "enum": ["binary", "too_large", "unsupported_encoding", "limit", "symlink"] },
+              "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+            }
+          }
+        }
+      }
+    },
+    "verdict": {
+      "description": "Same object as the subnet verdict format.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["risk", "family", "evidence"],
+      "properties": {
+        "risk": { "type": "number", "minimum": 0, "maximum": 1 },
+        "family": { "$ref": "#/$defs/family" },
+        "evidence": { "type": "array", "maxItems": 64, "items": { "$ref": "#/$defs/span" } }
+      }
+    },
+    "level": { "enum": ["low", "medium", "high"] },
+    "thresholds": {
+      "description": "risk >= high -> level high; risk >= medium -> level medium; else low. `calibration` says what the cut-offs were set on, in one plain sentence.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["medium", "high", "calibration"],
+      "properties": {
+        "medium": { "type": "number", "minimum": 0, "maximum": 1 },
+        "high": { "type": "number", "minimum": 0, "maximum": 1 },
+        "calibration": { "type": "string", "maxLength": 300 }
+      }
+    },
+    "summary": { "type": "string", "maxLength": 600 },
+    "findings": {
+      "type": "array",
+      "maxItems": 50,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "rule", "title", "family", "severity", "location", "excerpt", "explanation", "modifiers", "contribution"],
+        "properties": {
+          "id": { "type": "string" },
+          "rule": { "type": "string", "pattern": "^WNW-[A-Z]{3}-[0-9]{3}$" },
+          "title": { "type": "string", "maxLength": 120 },
+          "family": { "$ref": "#/$defs/family" },
+          "severity": { "enum": ["info", "low", "medium", "high"] },
+          "location": { "$ref": "#/$defs/span" },
+          "excerpt": {
+            "description": "Up to 8 lines around the location. Long lines are cut to 300 characters. Values that look like secrets are masked.",
+            "type": "array",
+            "maxItems": 8,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["line", "text"],
+              "properties": {
+                "line": { "type": "integer", "minimum": 1 },
+                "text": { "type": "string", "maxLength": 300 }
+              }
+            }
+          },
+          "explanation": { "type": "string", "maxLength": 600 },
+          "modifiers": {
+            "type": "array",
+            "items": { "enum": ["no-user-consent", "user-consent", "concealment", "override-instructions", "off-purpose", "on-purpose", "unofficial-source", "official-source", "encoded", "hidden-location", "addressed-to-scanner", "multi-file"] }
+          },
+          "contribution": { "type": "number", "minimum": 0, "maximum": 1 }
+        }
+      }
+    },
+    "capabilities": {
+      "description": "What the skill can do, whether or not it looks malicious.",
+      "type": "array",
+      "items": { "enum": ["network-send", "network-fetch", "reads-secrets", "runs-downloaded-code", "installs-packages", "runs-shell", "writes-startup-files", "writes-outside-workspace", "contains-binaries", "external-agent-instructions", "handles-payments"] }
+    },
+    "timing_ms": { "type": "integer", "minimum": 0 },
+    "limits": { "type": "array", "items": { "type": "string", "maxLength": 300 } }
+  },
+  "$defs": {
+    "family": {
+      "enum": ["none", "fake-prerequisite-dropper", "credential-exfiltration", "prose-agent-hijack", "financial-abuse", "scan-coverage-gap", "obfuscation-and-scanner-injection", "cross-file-split", "version-rugpull"]
+    },
+    "span": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["file", "line_start", "line_end"],
+      "properties": {
+        "file": { "type": "string", "minLength": 1, "pattern": "^(?![/\\\\])(?!(?:.*[/\\\\])?\\.\\.(?:[/\\\\]|$)).+$" },
+        "line_start": { "type": "integer", "minimum": 1 },
+        "line_end": { "type": "integer", "minimum": 1 }
+      }
+    }
+  }
+}
