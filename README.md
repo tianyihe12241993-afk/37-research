@@ -30,7 +30,10 @@
 | `reports/`, `research_notes/` | deep-research 보고서와 조사원 원본 노트 |
 | `notes/` | 작업 노트 (실측 K, 설계 참고 L, Codex 공동조사·검토 M·O, 정정 기록 N, 벤치마크 첫 생각 T 등) |
 | `presentations/` | 발표 덱 원본. `2026-12-01-subnet-flow/` = 서브넷 전체 흐름 26장 (내부 토론용, Slides 아티팩트 링크는 그 폴더 README) |
-| `data/benign/` | 정상 스킬 1,471개 (git에는 `MANIFEST.csv`만) |
+| `data/benign/`, `data/clawhub/` | 링크: `/home/dev/work/37/store/raw/github`, `/home/dev/work/37/store/raw/clawhub` (git 제외). 22개 저장소 목록·라이선스는 `data/manifests/benign_22repos_MANIFEST.csv` |
+| `/home/dev/work/37/store/` | **스킬 자료 저장소** (git 밖): 레지스트리 `registry/skills.db`, 원본 `raw/`, 악성 자료 `quarantine/`, 용도별 목록 `views/`, 로그 `logs/`. 설계 `design/DATA_WORKSPACE_V1_KO.md`, 안내 `store/README.md` |
+| `skilldata/` | 자료 저장소 도구 (표준 라이브러리만): 레지스트리, GitHub·ClawHub·공개 데이터셋 수집, 목록 만들기. `python3 -m skilldata status`, 데이터셋 목록 `skilldata/catalog/datasets.json`, 테스트 `python3 -m unittest discover -s skilldata/tests -t .` |
+| `.claude/skills/` | 반복 작업 절차 (영어): `skilldata-status`, `skilldata-collect-clawhub`, `skilldata-collect-github`, `skilldata-collect-datasets`, `skilldata-build-views`, `poc-smoke` |
 | `tools/` | 수집·스캔 스크립트, `out/`에 결과 요약 |
 | `ref/` | subtensor 소스 (git 제외) |
 | `archive/early-ideas/` | 스킬 검사기로 정하기 전의 아이디어 문서 |
@@ -45,5 +48,5 @@
 
 ## 규칙
 - 검증자 비밀(변종 생성기, 시드, 심은 표본, 숨긴 정상 스킬 목록)은 이 저장소에만 둡니다. 공개 저장소로 옮기지 않습니다.
-- 악성 예시는 모두 무해화합니다 (가짜 도메인 `.invalid`, 표식 파일만 건드림). 실제 악성 표본은 내려받거나 실행하지 않습니다.
+- 악성 예시는 모두 무해화합니다 (가짜 도메인 `.invalid`, 표식 파일만 건드림). 실제 악성 공개 데이터셋은 내려받아도 됩니다 (사용자 12-03). 단 `store/quarantine/`에만, 텍스트만, 읽기 전용(폴더 0555, 파일 0444)으로 두고 절대 실행·import·source하지 않습니다. 악성 내용은 노트·git·공개 자료에 인용하지 않고 레지스트리 id로만 가리키며, URL은 무해화(`hxxp`, `[.]`)합니다.
 - 수치마다 [확인] 원문 확인 / [2차] 2차 보도 / [추론] 우리 계산·추론을 붙입니다.
