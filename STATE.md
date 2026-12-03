@@ -1,5 +1,11 @@
 # J Mercury "miners run live deployments" subnet idea — research state
 
+COMPACT-SAFE RESUME (12:5xZ 12-03)
+User latest (verbatim): "같은내용반복되지않게 한번더 수정하고 색갈은 좀 다르게 바꾸라. 그다음에 비공개로 그냥두라.초안은 지우라.대ㅣㅅ보드 되면 계속해서 우리 피오우씨준비계속하자. 현재 상태를 알려다랄"
+DONE: site v0.4.1 committed LOCALLY 37-web 06866f4 (branch site-v0.4): cobalt palette (--blue #2546d8 / dark #8aa2ff, cool mist ground #e8edf5, navy ink #0f1729), repetition cut (viewer only 3 examples w/o installer pair, opens notes-hijack-hidden; header button removed; end CTA "How the pilot works"; footer no "Early preview"; viewer heading "Look inside a scan."). Checks: fixtures 5 OK, hangul 0, xss PASS. Screens /home/dev/work/37/preview/v041-*.png.
+DECIDED by user: site stays PRIVATE (do not push/publish 37-web site branches). Delete artifact draft https://claude.ai/artifact/8BTDuFH58yMqoobRFcLqz8 (doing now).
+NEXT: report status to user (Korean, short), then continue PoC: M2 (L3 chains, L4 scoring v0, calibration; fix silent noise 781 benign, risky-host list, source judgment, duplicate signals; structured evidence records). Read TODO.md M2 + poc/ before briefing opus-worker.
+
 COMPACT-SAFE RESUME (12:41Z 12-03) DONE: site-v0.4 COMMITTED LOCALLY 37-web f9993ac (branch site-v0.4, NOT pushed). Home first screen = full-width canvas scene (assets/hero.js: skills fall onto a floor grid, max 3 caught red with real evidence label; keeps clear of header/pitch/card via Range-measured boxes; colours from page tokens, light stone + dark both checked) + short pitch + scan card replaying 5 examples (first opens already scanned; "Checking N files" status while scanning). Evidence sections below (pair, viewer, 8 kinds, use). Inner nav "What it catches". CHANGELOG 0.4.0 + README hero.js row. Checks: check_fixtures 5 OK, hangul exit 0, xss PASS, no console errors. Screenshots /home/dev/work/37/preview/v04-home-{1440,1440-still,1440-dark,820-still,400-still}.png. Fixed on the way: still-frame catch loop dragged all skills to the floor at narrow widths; narrow layout horizon now under the card. WAITING USER: look at v0.4; GitHub Pages publish (public) or keep private; delete old artifact draft. NEXT after: M2 brief.
 
 COMPACT-SAFE RESUME (12:30Z 12-03)
