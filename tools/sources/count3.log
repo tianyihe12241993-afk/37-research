@@ -1,0 +1,33 @@
+0 jthack/ffuf_claude_skill 1  0.3
+1 user-attachments/assets None error: unable to read askpass response from '/bin/false'
+fatal: could not read Username for 'https://github.com': terminal prompts disabled 0.2
+2 zxkane/aws-skills 6  0.3
+3 Continuum-AI-Corp/OrcaReplay 1  0.4
+4 PleasePrompto/notebooklm-skill 1  1.4
+5 wgwtest/novel-writing 1  0.3
+6 jthack/threat-hunting-with-sigma-rules-skill None error: unable to read askpass response from '/bin/false'
+fatal: could not read Username for 'https://github.com': terminal prompts disabled 0.1
+7 777genius/agent-notifications 2  0.3
+8 Innei/ryugi 37  0.5
+9 KalarisLabs/research-agent-skills 283  0.4
+10 Koloyaaa/academic-translation-toolkit 30  0.4
+11 MSG91/m91-skill 1  0.3
+12 NoizAI/skills 10  0.3
+13 Orkas-AI/Orkas-VideoStudio 15  0.4
+14 PSPDFKit-labs/nutrient-agent-skill 1  0.3
+15 Qiuner/birdview 3  0.3
+16 SHADOWPR0/beautiful_prose 1  0.3
+17 ScrapingBee/scrapingbee-cli 16  0.3
+18 Simon-He95/markstream-vue 12  0.4
+19 Tencent/AI-Infra-Guard 21  0.5
+20 Vladimir-Human/ru-marketplace-mcp 28  0.4
+21 VoltAgent/official-mcp-servers 0  0.3
+22 ZeroPointRepo/youtube-skills 24  0.3
+23 adkit/ads-skills 11  0.3
+24 backtrue/thinkwithblack-skill 744  0.4
+25 buddy/buddy-plugin 3  0.4
+26 coderabbitai/skills 6  0.3
+27 coupler-io/skills 120  0.3
+28 eduardo-sl/go-agent-skills 35  0.3
+29 federicodeponte/opendraft 1  0.3
+done

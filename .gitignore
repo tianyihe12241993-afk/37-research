@@ -22,3 +22,11 @@ data/p0/
 
 # P0 prototype task generator and scoring scripts: validator secret, kept local only
 tools/p0/
+
+# Source survey clones (third-party, blob-less): never in git
+data/survey/
+# Source survey raw intermediates (large, regenerable)
+tools/sources/skill_blobs.tsv
+tools/sources/search_raw.jsonl
+tools/sources/counts.jsonl
+tools/sources/our22_blobs.tsv

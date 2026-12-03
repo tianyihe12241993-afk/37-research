@@ -1,0 +1,24 @@
+topic:agent-skills 52697 remaining 9
+topic:claude-skills 19622 remaining 4
+topic:claude-code-skills 3138 remaining 5
+topic:codex-skills 3186 remaining 9
+topic:agent-skill 8051 remaining 8
+topic:claude-skill 9164 remaining 5
+topic:agentskills 880 remaining 7
+topic:skill-md 2951 remaining 9
+topic:anthropic-skills 147 remaining 6
+topic:skills-sh 1405 remaining 8
+topic:openai-skills 15 remaining 9
+topic:cursor-skills 660 remaining 8
+topic:copilot-skills 121 remaining 6
+topic:gemini-cli-skills 40 remaining 3
+topic:claude-code-plugin 18972 remaining 2
+topic:claude-plugins 454 remaining 6
+SKILL.md in:readme,description 2143426 remaining 6
+"agent skills" in:name,description 83817 remaining 8
+"claude skills" in:name,description 25908 remaining 4
+remaining 0, sleep 1s
+awesome skills claude in:name,description 729 remaining 8
+awesome agent skills in:name,description 1129 remaining 2
+remaining 1, sleep 1s
+done

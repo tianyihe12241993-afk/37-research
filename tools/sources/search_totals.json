@@ -1,0 +1,23 @@
+{
+ "topic:agent-skills": 52697,
+ "topic:claude-skills": 19622,
+ "topic:claude-code-skills": 3138,
+ "topic:codex-skills": 3186,
+ "topic:agent-skill": 8051,
+ "topic:claude-skill": 9164,
+ "topic:agentskills": 880,
+ "topic:skill-md": 2951,
+ "topic:anthropic-skills": 147,
+ "topic:skills-sh": 1405,
+ "topic:openai-skills": 15,
+ "topic:cursor-skills": 660,
+ "topic:copilot-skills": 121,
+ "topic:gemini-cli-skills": 40,
+ "topic:claude-code-plugin": 18972,
+ "topic:claude-plugins": 454,
+ "SKILL.md in:readme,description": 2143426,
+ "\"agent skills\" in:name,description": 83817,
+ "\"claude skills\" in:name,description": 25908,
+ "awesome skills claude in:name,description": 729,
+ "awesome agent skills in:name,description": 1129
+}

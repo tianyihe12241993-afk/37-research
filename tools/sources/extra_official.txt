@@ -1,0 +1,5 @@
+anthropics/claude-plugins-community
+anthropics/knowledge-work-plugins
+anthropics/claude-for-legal
+openai/plugins
+anthropics/claude-code
