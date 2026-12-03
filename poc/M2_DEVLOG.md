@@ -125,3 +125,33 @@ installer-silent 0.60, notes-hijack-hidden 0.85 high; weather-auth-header
 0.04, installer-official-asks 0.02 low). These cuts were pasted into
 `score.py`. The BASE and MODIFIER weights were never changed after the first
 version; only rules (what makes a chain) changed.
+
+## 2026-12-03 - report robustness (no rule or weight change)
+
+`report.py` / `chains.location_of`: a chain made outside `chains.build()` (no
+rule id, no signals) no longer raises; it is left out of findings and the
+summary names it "an attack chain". Found by the M1-era schema test, not by
+any data item. The M1-era tests that expected an unscored engine (risk 0,
+the early summary, placeholder cut-offs 0.40 / 0.80, noisy-or) were rewritten
+for M2 behaviour.
+
+## 2026-12-03 - engine frozen
+
+Engine (`poc/winnow_scanner/`) frozen at commit `236cc51`; measurement
+runner `poc/tools/m2_measure.py` at `38866a4`. The one measurement run
+started 2026-12-03T19:02:36Z on the views frozen at 2026-12-03T18:40:53Z.
+No rule or weight was changed after this point.
+
+## 2026-12-03 - crash fix and the one rerun (no rule or weight change)
+
+The first run (engine `236cc51`, finished 19:24:30Z) ended with 2 crashes
+of 45,427 timed skills, both dev items (S4 dbf863b1b7ec1d11, S2
+da06a2116e8a71a3). Cause: the PyYAML Reader rejects a C1 control character
+in the frontmatter inside its constructor, which ran before the `try` in
+`structure._load_frontmatter`. Fix in `863ab9b`: the constructor is inside
+the guard and such a block is flagged `frontmatter-invalid` (new test
+`test_non_printable_character`). Section 5.6 requires 0 crashes, so the
+measurement was rerun once on `863ab9b`, started 19:25:58Z (finished 19:47:40Z, rc 0, 0 crashes) on the same
+frozen views. The first run's outputs are kept as
+`out/m2_measure_run1_236cc51.json` and `out/m2_measure_items_run1/`. The
+report uses the rerun only.
