@@ -90,6 +90,7 @@ def scan_skill(si) -> dict:
                          for c in res.chains},
         "evidence": [[s.file, s.line_start, s.line_end] for s in res.evidence],
         "caps": sorted(a.bundle.capabilities),
+        "kinds": sorted({s.action.kind for s in a.signals}),
     }
 
 
@@ -132,7 +133,7 @@ def scan_item(job: tuple) -> dict:
         out.update(best)
     else:
         out.update({"risk": None, "family": None, "rule": None, "modifiers": [], "rules": [],
-                    "chain_scores": {}, "evidence": [], "caps": []})
+                    "chain_scores": {}, "evidence": [], "caps": [], "kinds": []})
     return out
 
 
