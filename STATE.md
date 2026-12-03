@@ -1,5 +1,10 @@
 # J Mercury "miners run live deployments" subnet idea — research state
 
+COMPACT-SAFE RESUME (18:32Z 12-03)
+User latest (verbatim): "시작하라. 속도 조금 늘여도된다."
+RUNNING (3): (a) ClawHub collector pid 336343 at 2 req/s max (log store/logs/clawhub_20261203.log; restarted 18:30Z at done=10,184/88,186). (b) opus-worker "Expand GitHub skill sources" (A+B non-mirror repos -> store/raw/github, views rebuild). (c) opus-worker "Build PoC engine M2" per poc/M2_BRIEF.md (3f6fb7e): freeze views to poc/out/m2_views, M1 leftovers, chains/score/calibration/reports, one measurement run -> poc/out/m2_measure.json + poc/reports/M2_MEASUREMENT_v0.md + poc/M2_DEVLOG.md. Held-out malicious = S1,S15,S7,S17; dev = rest; S6/S11 separate; S14/ClawHub comparison only.
+NEXT: verify each worker report (numbers vs files), push 37-research, report KO short to user.
+
 COMPACT-SAFE RESUME (18:3xZ 12-03)
 User latest (verbatim): "시작하라. 속도 조금 늘여도된다." = start GitHub expansion + M2; faster allowed.
 DONE: ClawHub collector restarted 18:30Z at --min-interval 0.5 (2 req/s max; floor in skilldata/__main__.py now 0.5; skill doc + DATA_WORKSPACE §5 updated), --reuse-list; NEW pid 336343 (pid file fixed; setsid forks so $! is wrong - skill doc fixed). At restart done=10,184 / 88,186.
