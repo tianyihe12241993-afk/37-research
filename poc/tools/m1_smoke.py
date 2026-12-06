@@ -26,8 +26,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 POC = os.path.dirname(HERE)
 sys.path.insert(0, POC)
 
-from winnow_scanner import collect, engine, signals  # noqa: E402
-from winnow_scanner.errors import IntakeError  # noqa: E402
+from tamka_scanner import collect, engine, signals  # noqa: E402
+from tamka_scanner.errors import IntakeError  # noqa: E402
 
 KINDS = list(signals.KINDS)
 FILTERS = {

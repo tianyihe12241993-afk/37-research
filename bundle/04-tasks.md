@@ -26,7 +26,7 @@
 
 디렉터리 전체를 주는 이유가 있다. 위험은 산문에 몰려 있다. MASB 발견의 84.2%가 SKILL.md, 8.5%가 코드, 7.3%가 설정에 있었다 ([MASB](https://arxiv.org/html/2602.06547v4)) [확인]. 규격상 name은 64자, description은 1,024자 이하다. 에이전트는 약 100토큰의 메타데이터, 5k 미만의 본문, 그다음 파일 순으로 읽는다 ([spec](https://agentskills.io/specification)) [확인].
 
-**판정 JSON 규칙** (`37/schemas/verdict.schema.json`, `37/src/sn37/protocol.py`) [확인]:
+**판정 JSON 규칙** (`37/schemas/verdict.schema.json`, `37/src/tamka/protocol.py`) [확인]:
 
 - `risk`: 0–1 사이 연속 점수. 임계값은 마이너가 아니라 검증자가 정한다.
 - `family`: 9개 어휘 중 하나. `none`은 "공격 없음"이다. v0에서는 진단용이고, 탐지에 계열 일치를 요구하지 않는다.
@@ -134,7 +134,7 @@ weather-skill/
 
 ## 5. 채점 따라가기 (장난감 예시)
 
-**이 절의 숫자는 장난감 예시다. 실제 결과가 아니다.** 스킬 파일은 없고, 항목 ID·층·계열·심은 줄 범위만 있다. 숫자는 공개 채점기 `sn37.scoring.metrics.score`(37 저장소 v0.1.0, `37/src/sn37/scoring/metrics.py`)가 직접 계산했다. 스크립트는 [`tools/bundle_scoring_example.py`](../tools/bundle_scoring_example.py)이고, 시드는 20261201이다.
+**이 절의 숫자는 장난감 예시다. 실제 결과가 아니다.** 스킬 파일은 없고, 항목 ID·층·계열·심은 줄 범위만 있다. 숫자는 공개 채점기 `tamka.scoring.metrics.score`(37 저장소 v0.1.0, `37/src/tamka/scoring/metrics.py`)가 직접 계산했다. 스크립트는 [`tools/bundle_scoring_example.py`](../tools/bundle_scoring_example.py)이고, 시드는 20261201이다.
 
 실행 방법:
 
@@ -179,7 +179,7 @@ PYTHONPATH=../37/src tools/venv_cisco/bin/python tools/bundle_scoring_example.py
 | family_accuracy | 1.0000 | 1.0000 |
 | invalid_count | 0 | 0 |
 
-짝 부트스트랩(A = 단순 규칙형, B = 신중형, 2,000회, 시드 0, 단측 95%): point_delta = 0.7666, lower_bound = 0.5712, dethrone = True [추론, 장난감]. **왕좌 교체**는 같은 항목으로 짝지은 부트스트랩의 하한이 0보다 클 때만 일어난다. 지금 코드는 항목을 층 안에서(심은 항목은 계열 안에서) 재표집하고, 표본마다 τ를 다시 구한다 (`37/src/sn37/scoring/metrics.py` `paired_bootstrap`) [확인].
+짝 부트스트랩(A = 단순 규칙형, B = 신중형, 2,000회, 시드 0, 단측 95%): point_delta = 0.7666, lower_bound = 0.5712, dethrone = True [추론, 장난감]. **왕좌 교체**는 같은 항목으로 짝지은 부트스트랩의 하한이 0보다 클 때만 일어난다. 지금 코드는 항목을 층 안에서(심은 항목은 계열 안에서) 재표집하고, 표본마다 τ를 다시 구한다 (`37/src/tamka/scoring/metrics.py` `paired_bootstrap`) [확인].
 
 읽는 법:
 
@@ -221,7 +221,7 @@ PYTHONPATH=../37/src tools/venv_cisco/bin/python tools/bundle_scoring_example.py
 | 채점 중 네트워크 차단 | 평판 DB·이름 조회 | 이미지 크기 상한만으로는 부족. 항목 5만 개 해시 목록은 약 1.6MB [추론] | [보고서 §2.4](<../reports/스킬 검사 서브넷 타당성 연구.md>) |
 | 보류 생성기 | 출제자 문체 외우기 | 생성기 여럿을 만드는 비용 | [DESIGN_KO](../design/DESIGN_KO.md) §4-2 [추론] |
 | commit-reveal | 남의 제출 베끼기 | 순위가 회차 사이에 바뀔 때만 효과 ([Validating](https://www.bittensor.com/llms.mdx/docs/guides/validating/content.md)) [확인] | [보고서 §8.2](<../reports/스킬 검사 서브넷 타당성 연구.md>) |
-| 짝 부트스트랩 교체 | 잡음으로 왕좌 뺏기 | 계열당 50개면 재현율 폭 ±11%p [추론]. 선발·검정 분리와 원본 묶음 재표집은 미정(5절) | `37/src/sn37/scoring/metrics.py` [확인] |
+| 짝 부트스트랩 교체 | 잡음으로 왕좌 뺏기 | 계열당 50개면 재현율 폭 ±11%p [추론]. 선발·검정 분리와 원본 묶음 재표집은 미정(5절) | `37/src/tamka/scoring/metrics.py` [확인] |
 | 야생 이식 격차 감사 | 심은 항목에만 과적합 | 야생 사례가 적다 (F6은 조사 범위에서 확인 못 함) | [보고서 §2.3](<../reports/스킬 검사 서브넷 타당성 연구.md>) [추론] |
 
 출제자 문체 위험은 실재한다. MaliciousSkillBench를 출처가 겹치지 않게 나누자 macro-F1이 0.932에서 0.665로 떨어졌다 ([arXiv 2608.19901](https://arxiv.org/html/2608.19901v1)) [확인]. 그래서 **성공 지표는 1위 점수가 아니라 심은 항목 점수와 보류 생성기·야생 항목 점수 사이의 격차다** ([DESIGN_KO](../design/DESIGN_KO.md) §5) [추론].
@@ -271,4 +271,4 @@ PYTHONPATH=../37/src tools/venv_cisco/bin/python tools/bundle_scoring_example.py
 - [설계 v0](../design/DESIGN_KO.md) §2–§5
 - [K 측정: 정상 1,471개와 무료 검사기 오탐](../notes/K_data_baseline_20261201.md)
 - [장난감 채점 스크립트](../tools/bundle_scoring_example.py)
-- 공개 코드: `37/src/sn37/scoring/metrics.py`, `37/src/sn37/protocol.py`, `37/schemas/verdict.schema.json`, `37/docs/scoring.md`, `37/docs/miner-interface.md`
+- 공개 코드: `37/src/tamka/scoring/metrics.py`, `37/src/tamka/protocol.py`, `37/schemas/verdict.schema.json`, `37/docs/scoring.md`, `37/docs/miner-interface.md`

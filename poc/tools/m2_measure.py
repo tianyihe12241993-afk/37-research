@@ -39,8 +39,8 @@ from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor
 
 import m2_lib as L
-from winnow_scanner import collect, score
-from winnow_scanner.types import FileIn
+from tamka_scanner import collect, score
+from tamka_scanner.types import FileIn
 
 REPO = os.path.dirname(L.POC)
 REGISTRY = "file:/home/dev/work/37/store/registry/skills.db?mode=ro"
@@ -117,8 +117,8 @@ def engine_provenance() -> dict:
                               timeout=30).stdout.strip()
     return {
         "head": git("rev-parse", "HEAD"),
-        "engine_commit": git("log", "-1", "--format=%H", "--", "poc/winnow_scanner"),
-        "engine_dirty": bool(git("status", "--porcelain", "--", "poc/winnow_scanner")),
+        "engine_commit": git("log", "-1", "--format=%H", "--", "poc/tamka_scanner"),
+        "engine_dirty": bool(git("status", "--porcelain", "--", "poc/tamka_scanner")),
         "thresholds": {"medium": score.THRESHOLD_MEDIUM, "high": score.THRESHOLD_HIGH},
         "calibration": score.CALIBRATION,
     }

@@ -19,7 +19,7 @@
   37-research/               비공개 연구 + PoC (한국어 가능, git)
     STATE.md TODO.md README.md
     design/ notes/ reports/ research_notes/ bundle/ exports/ presentations/ archive/ ops/
-    poc/                     검사 엔진 winnow_scanner (제품 코드)
+    poc/                     검사 엔진 tamka_scanner (제품 코드)
     skilldata/               [새] 스킬 자료 수집·관리 모듈 (파이썬 패키지, 표준 라이브러리만)
     .claude/skills/          [새] 반복 작업 스킬 (git으로 버전 관리)
     tools/                   지난 일회성 스크립트 (그대로 둠. 새 반복 작업은 skilldata로)

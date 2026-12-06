@@ -22,8 +22,8 @@ POC = os.path.dirname(HERE)
 if POC not in sys.path:
     sys.path.insert(0, POC)
 
-from winnow_scanner import chains, collect, engine, score  # noqa: E402
-from winnow_scanner.errors import IntakeError  # noqa: E402
+from tamka_scanner import chains, collect, engine, score  # noqa: E402
+from tamka_scanner.errors import IntakeError  # noqa: E402
 
 VIEWS = os.path.join(POC, "out", "m2_views")
 ITEM_SECONDS = 120

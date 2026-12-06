@@ -6,7 +6,7 @@
 
 | 지적 | 판정 | 근거 |
 |---|---|---|
-| 1 τ 순번 | **맞음 (문장 오류, 코드 정상)** | `37/src/sn37/scoring/metrics.py` threshold_at_fpr: `tau = sorted_desc[k]`(0부터) = (k+1)번째. 예시 수치는 코드 산출이라 유지 |
+| 1 τ 순번 | **맞음 (문장 오류, 코드 정상)** | `37/src/tamka/scoring/metrics.py` threshold_at_fpr: `tau = sorted_desc[k]`(0부터) = (k+1)번째. 예시 수치는 코드 산출이라 유지 |
 | 2 재정규화 생략 | **맞음** | `ref/subtensor/.../subnet_emissions.rs` get_shares: 정규화 → ×(1−MinerBurned) → 재정규화 → 게이트(h 기본 3, lib.rs) → 재정규화 |
 | 3 블록당 알파 1개 | **맞음** | `get_block_emission_for_issuance(get_alpha_issuance)`: 알파 발행도 발행량에 따라 반감 |
 | 6 38.4% 조건 | **대체로 맞음, 일부 틀림** | 조건 표기는 반영. "벤더 스킬이 더 막혔다"는 분모가 있다(K §4 도구별 공식/커뮤니티 차단율) → 수치를 붙여 유지 |

@@ -7,8 +7,8 @@ import unittest
 
 import helpers
 from helpers import EXAMPLE_IDS, EXAMPLES_DIR, SKILL_MD, needs_jsonschema, text_file
-from winnow_scanner import collect, engine, intake, report, score
-from winnow_scanner.types import Chain, Span
+from tamka_scanner import collect, engine, intake, report, score
+from tamka_scanner.types import Chain, Span
 
 FIXED = {"scan_id": "scn_01M8XK9JM4J5E5AZFEADTXT3PB", "created_at": "2026-12-03T00:00:00Z"}
 VOLATILE = ("scan_id", "created_at", "timing_ms")
@@ -95,7 +95,7 @@ class Examples(unittest.TestCase):
                 "Links and downloads named in the skill were not fetched.",
                 report.LIMIT_ENGINE,
             ])
-            self.assertEqual(rep["scanner"], {"name": "winnow-scanner", "version": "0.0.1", "mode": "static"})
+            self.assertEqual(rep["scanner"], {"name": "tamka-scanner", "version": "0.0.1", "mode": "static"})
             self.assertIsInstance(rep["input"]["skill_name"], str)
 
     def test_weather_exfil_evidence_covers_expected_lines(self):
@@ -130,7 +130,7 @@ class SchemaValidity(unittest.TestCase):
         self.check(helpers.contract_example_report())
 
     def test_report_with_limits_binaries_skips_validates(self):
-        from winnow_scanner.types import Skipped
+        from tamka_scanner.types import Skipped
         files = [
             text_file("SKILL.md", SKILL_MD),
             text_file("long.txt", "x" * 20000),
@@ -223,7 +223,7 @@ class Scoring(unittest.TestCase):
         self.assertEqual((r.risk, r.family, r.level), (score.MAX_CAPABILITY_SCORE, "none", "low"))
 
     def test_chain_score_is_base_plus_modifiers(self):
-        c = Chain("credential-exfiltration", [], 0.0, [Span("a", 1, 1)], rule="WNW-EXF-001",
+        c = Chain("credential-exfiltration", [], 0.0, [Span("a", 1, 1)], rule="TAMKA-EXF-001",
                   modifiers=["concealment", "official-source"])
         self.assertEqual(score.chain_score(c), round(0.60 + 0.20 - 0.25, 4))
         c.modifiers = ["concealment", "unofficial-source", "encoded"]

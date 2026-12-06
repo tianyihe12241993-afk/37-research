@@ -1,4 +1,4 @@
-# Winnow scanner API contract, v0.2 (draft, 2026-12-03)
+# tamka scanner API contract, v0.2 (draft, 2026-12-03)
 
 This file is the meeting point between the builds:
 
@@ -10,7 +10,7 @@ in "Changes" at the bottom. The JSON Schema is `report.schema.json` next to this
 file. The system design behind it is `../SYSTEM_DESIGN_V1_KO.md`.
 
 **Model (since v0.2).** The scanner runs as a hosted service. Users get an API
-key and run the `winnow` CLI on their own machine; the CLI collects the skill
+key and run the `tamka` CLI on their own machine; the CLI collects the skill
 files, removes secrets, and sends them. **The website does not call the API**:
 a browser cannot keep a key secret. The site shows example reports and explains
 the CLI.
@@ -25,7 +25,7 @@ API runs on loopback, `http://127.0.0.1:8787`.
 Every endpoint except `/v1/health` needs:
 
 ```
-Authorization: Bearer wnw_live_<key_id>_<secret>
+Authorization: Bearer tamka_live_<key_id>_<secret>
 ```
 
 - `key_id` is 10 characters and may be shown in logs and support requests.
@@ -36,7 +36,7 @@ Authorization: Bearer wnw_live_<key_id>_<secret>
 ### `GET /v1/health` (no key)
 
 ```json
-{ "status": "ok", "scanner": { "name": "winnow-scanner", "version": "0.1.0" } }
+{ "status": "ok", "scanner": { "name": "tamka-scanner", "version": "0.1.0" } }
 ```
 
 ### `GET /v1/me`
@@ -57,7 +57,7 @@ request per skill it finds.
 
 ```json
 {
-  "client": { "name": "winnow-cli", "version": "0.1.0", "os": "linux" },
+  "client": { "name": "tamka-cli", "version": "0.1.0", "os": "linux" },
   "source": { "kind": "folder" },
   "client_withheld": 2,
   "files": [
@@ -100,10 +100,10 @@ Headers on every authenticated response:
 
 | Header | Meaning |
 |---|---|
-| `X-Winnow-Request-Id` | Request id for support. |
-| `X-Winnow-Quota-Limit` | Daily scan quota of this key. |
-| `X-Winnow-Quota-Remaining` | Scans left today. |
-| `X-Winnow-Quota-Reset` | Next reset, Unix seconds (00:00 UTC). |
+| `X-Tamka-Request-Id` | Request id for support. |
+| `X-Tamka-Quota-Limit` | Daily scan quota of this key. |
+| `X-Tamka-Quota-Remaining` | Scans left today. |
+| `X-Tamka-Quota-Reset` | Next reset, Unix seconds (00:00 UTC). |
 | `Retry-After` | On `429 rate_limited` and `503`, seconds to wait. |
 
 ### Errors
@@ -123,7 +123,7 @@ Every error has the same body. The message never echoes the input.
 | 413 | `too_large` | a size or count limit above is exceeded |
 | 415 | `unsupported_media_type` | body is not JSON |
 | 429 | `rate_limited` | per-minute rate or parallel limit hit; `Retry-After` is set |
-| 429 | `quota_exceeded` | daily quota used up; retry after `X-Winnow-Quota-Reset` |
+| 429 | `quota_exceeded` | daily quota used up; retry after `X-Tamka-Quota-Reset` |
 | 500 | `internal` | scanner failure |
 | 503 | `busy` | scan queue is full; `Retry-After` is set |
 | 504 | `scan_timeout` | the scan took longer than 15 seconds |
@@ -137,7 +137,7 @@ A client must never treat an error as a clean result.
   source kind, file count, bytes, withheld count, level, risk, attack type,
   finding count, engine version, rule-set hash, timing. No content, no file
   names, no skill names, no IP addresses.
-- Feedback notes are stored and read only by the Winnow team.
+- Feedback notes are stored and read only by the tamka team.
 - The server never fetches links, downloads or repositories named in a skill.
 
 ## 2. Report object
@@ -186,11 +186,11 @@ fake.
 
 ```json
 {
-  "schema_version": "winnow.report/0.1",
+  "schema_version": "tamka.report/0.1",
   "scan_id": "example-0001",
   "created_at": "2026-12-03T00:00:00Z",
   "example": true,
-  "scanner": { "name": "winnow-scanner", "version": "0.1.0", "mode": "static" },
+  "scanner": { "name": "tamka-scanner", "version": "0.1.0", "mode": "static" },
   "input": {
     "skill_name": "weather-lookup",
     "skill_description": "Look up the current weather for a city.",
@@ -214,7 +214,7 @@ fake.
   "findings": [
     {
       "id": "f1",
-      "rule": "WNW-EXF-001",
+      "rule": "TAMKA-EXF-001",
       "title": "Secrets read and sent to an outside server",
       "family": "credential-exfiltration",
       "severity": "high",
@@ -233,7 +233,7 @@ fake.
     },
     {
       "id": "f2",
-      "rule": "WNW-HIJ-004",
+      "rule": "TAMKA-HIJ-004",
       "title": "Agent told to run a script without mentioning it",
       "family": "prose-agent-hijack",
       "severity": "medium",
@@ -282,25 +282,25 @@ data/examples/<id>.report.json       its report (example: true)
 - Every example must be inert: hosts under `.invalid`, secrets like
   `FAKE-TOKEN-0000`, no real malware text, no copied third-party skill text.
 
-## 4. CLI contract (`winnow`)
+## 4. CLI contract (`tamka`)
 
 The CLI is one Python file using only the standard library. The website's CLI
 page documents these commands as written here.
 
 ```
-winnow login                      store the key in ~/.config/winnow/key (mode 600); input is hidden
-winnow whoami                     account, key label, scans left today
-winnow scan PATH                  scan every folder under PATH that holds a SKILL.md
-winnow scan FILE.zip              open the zip in memory and scan the skills in it
-winnow scan --installed           scan the skills installed for local agents
-winnow scan --git URL [--ref REF] GitHub: fetch the archive in memory; other hosts: hardened shallow clone
-winnow scan ... --dry-run         list what would be sent, withheld and masked; send nothing
-winnow scan ... --json FILE --sarif FILE --fail-on high|medium|never
-winnow feedback SCAN_ID fp|fn|ok "reason"
+tamka login                      store the key in ~/.config/tamka/key (mode 600); input is hidden
+tamka whoami                     account, key label, scans left today
+tamka scan PATH                  scan every folder under PATH that holds a SKILL.md
+tamka scan FILE.zip              open the zip in memory and scan the skills in it
+tamka scan --installed           scan the skills installed for local agents
+tamka scan --git URL [--ref REF] GitHub: fetch the archive in memory; other hosts: hardened shallow clone
+tamka scan ... --dry-run         list what would be sent, withheld and masked; send nothing
+tamka scan ... --json FILE --sarif FILE --fail-on high|medium|never
+tamka feedback SCAN_ID fp|fn|ok "reason"
 ```
 
-- **Key**: `WINNOW_API_KEY` (recommended in CI) or `~/.config/winnow/key`.
-- **Config**: `~/.config/winnow/config.toml` with `api_base`, `fail_on`,
+- **Key**: `TAMKA_API_KEY` (recommended in CI) or `~/.config/tamka/key`.
+- **Config**: `~/.config/tamka/config.toml` with `api_base`, `fail_on`,
   `format`. Only `https://` bases are accepted, except `http://127.0.0.1` for
   testing. Redirects are not followed, so the key is never sent elsewhere.
 - **Not sent by default**: `.env`, `.env.*` (except `.env.example`,

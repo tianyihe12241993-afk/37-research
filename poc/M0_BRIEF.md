@@ -1,4 +1,4 @@
-# M0 brief: Winnow engine skeleton (2026-12-03)
+# M0 brief: tamka engine skeleton (2026-12-03)
 
 Goal: a package skeleton whose **empty engine already produces schema-valid
 reports**, with a test harness and 5 inert example skills. No detection logic
@@ -7,7 +7,7 @@ yet. Design sources (read these first):
 - `design/SYSTEM_DESIGN_V1_KO.md` sections 1, 5.2, 5.3, 5.7 (data structures), 7.4
 - `design/POC_DESIGN_V1_KO.md` section 4 (5 layers L0-L5) and 9 (safety)
 - `design/poc/API_CONTRACT.md` v0.2 (request rules, limits, error codes, example report)
-- `design/poc/report.schema.json` (the output contract, winnow.report/0.1, do not change it)
+- `design/poc/report.schema.json` (the output contract, tamka.report/0.1, do not change it)
 
 ## Hard rules
 
@@ -25,9 +25,9 @@ yet. Design sources (read these first):
 
 ```
 poc/
-  pyproject.toml            name winnow-scanner, version 0.0.1, requires-python >=3.11, deps: PyYAML
+  pyproject.toml            name tamka-scanner, version 0.0.1, requires-python >=3.11, deps: PyYAML
   README.md                 English: what it is, how to run tests and the local runner
-  winnow_scanner/
+  tamka_scanner/
     __init__.py             __version__
     types.py                dataclasses per SYSTEM_DESIGN 5.7: Span, FileIn, SourceFile, Skipped,
                             Bundle, Action, Context, Signal, Chain, Finding
@@ -40,7 +40,7 @@ poc/
     report.py               L5: build the report dict (schema 0.1)
     engine.py               scan(files, *, scan_id, created_at, withheld=0) -> dict   (pure; no I/O)
     collect.py              disk/zip -> list[FileIn] for the local runner (shared later with the CLI)
-    __main__.py             python -m winnow_scanner scan PATH [--json-lines] : one report per skill
+    __main__.py             python -m tamka_scanner scan PATH [--json-lines] : one report per skill
     rules/README.md         placeholder: rule packs (YAML) arrive in M1/M2
   tests/                    unittest (pytest is not installed): python -m unittest discover -s tests
   examples/<id>/files/...   5 inert skills + examples/<id>/expected.json
@@ -77,7 +77,7 @@ skeleton:
   "Engine skeleton (M0): no detection rules are active yet." plus withheld and
   cut-line lines when they apply.
 - `thresholds.calibration`: "Placeholder values; real cut-offs will be set so that about 1 in 100 real benign skills reaches high."
-- `scanner`: name `winnow-scanner`, version from `__version__`, mode `static`.
+- `scanner`: name `tamka-scanner`, version from `__version__`, mode `static`.
 - `timing_ms` measured; everything else deterministic.
 
 **collect + runner**: `scan PATH` where PATH is a folder or a `.zip`. Every
@@ -125,8 +125,8 @@ exist in the files.
 ## Acceptance run (report the numbers)
 
 1. `python -m unittest discover -s tests` -> all pass (count).
-2. `nice python -m winnow_scanner scan examples --json-lines` -> 5 valid reports.
-3. Smoke: `nice python -m winnow_scanner scan ../data/benign` (real benign skills,
+2. `nice python -m tamka_scanner scan examples --json-lines` -> 5 valid reports.
+3. Smoke: `nice python -m tamka_scanner scan ../data/benign` (real benign skills,
    read only): number of skills found, 0 crashes (any traceback is a failure),
    IntakeError counts by code, total and max time per skill. Do not copy any
    benign text into the repo or the report.

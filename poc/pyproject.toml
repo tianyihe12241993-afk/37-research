@@ -3,14 +3,14 @@ requires = ["setuptools>=61"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "winnow-scanner"
+name = "tamka-scanner"
 version = "0.0.1"
 description = "Static scanner for agent skills: reads skill files as text, never executes them."
 requires-python = ">=3.11"
 dependencies = ["PyYAML>=6"]
 
 [tool.setuptools]
-packages = ["winnow_scanner"]
+packages = ["tamka_scanner"]
 
 [tool.setuptools.package-data]
-winnow_scanner = ["rules/*.md", "rules/*.yaml", "data/*.txt"]
+tamka_scanner = ["rules/*.md", "rules/*.yaml", "data/*.txt"]

@@ -1,4 +1,4 @@
-# Winnow 전체 시스템 설계 v1 (2026-12-03)
+# tamka 전체 시스템 설계 v1 (2026-12-03)
 
 **상태**: 설계 초안입니다. 코드도 없고, 서버에 아무것도 설치하지 않았습니다. 정할 것은 13장과 `TODO.md` 섹션 SYS에 있습니다.
 
@@ -24,24 +24,24 @@
 ```
  사용자 컴퓨터 / 고객 CI                         207.244.236.5 (sbx8-3, SN24와 함께 씀)
 ┌──────────────────────────┐   HTTPS + API 키   ┌──────────────────────────────────────────┐
-│ winnow CLI (공개, 1파일)  │ ─────────────────▶ │ Caddy :443  (TLS 자동, 본문 4 MB 한도)    │
+│ tamka CLI (공개, 1파일)  │ ─────────────────▶ │ Caddy :443  (TLS 자동, 본문 4 MB 한도)    │
 │  · 폴더 / 설치된 스킬 /   │                    │   │ 127.0.0.1:8787                        │
 │    zip / GitHub 주소      │                    │   ▼                                       │
-│  · 비밀 파일 빼기, 가리기 │                    │ winnow-api (파이썬, 비공개)               │
+│  · 비밀 파일 빼기, 가리기 │                    │ tamka-api (파이썬, 비공개)               │
 │  · --dry-run (보낼 것 보기)│                    │  키 확인 → 속도·하루 한도 → 입력 검사     │
 │  · 결과 보기, CI 종료코드 │ ◀───────────────── │   │                                       │
 └──────────────────────────┘   보고서 JSON      │   ▼  검사마다 새 자식 프로세스 (최대 2개)  │
-                                                │ winnow_scanner 엔진 (5층, 실행 안 함)     │
+                                                │ tamka_scanner 엔진 (5층, 실행 안 함)     │
  웹사이트 (GitHub Pages, Codex)                 │  · 네트워크 차단, 메모리·CPU·시간 한도     │
   · 예시 보고서, CLI 안내, 키 신청(메일)         │   │                                       │
   · API를 부르지 않음 (브라우저는 키를 못 숨김)  │   ▼                                       │
                                                 │ SQLite: 계정, 키(해시), 사용량, 검사 기록 │
  관리 (우리 개발 기계에서 ssh)                  │        (내용·파일 이름은 저장 안 함)       │
-  · winnow-admin: 키 발급·폐기, 사용량           └──────────────────────────────────────────┘
+  · tamka-admin: 키 발급·폐기, 사용량           └──────────────────────────────────────────┘
   · 5분마다 상태 확인, 바뀔 때만 알림
 ```
 
-- **사용자가 할 일**: 키를 받는다 → `winnow scan ./my-skill` 또는 `winnow scan --installed` → 결과를 본다.
+- **사용자가 할 일**: 키를 받는다 → `tamka scan ./my-skill` 또는 `tamka scan --installed` → 결과를 본다.
 - **서버가 하는 일**: 키 확인, 한도 확인, 정적 검사, 보고서 반환. 받은 내용은 저장하지 않습니다.
 - **엔진은 서버에만** 있습니다. 공개하는 것은 파일을 모아 보내는 CLI뿐입니다. 그래서 P1(코드 공개)은 "엔진 비공개, CLI 공개"로 정리됩니다.
 - **이 서버는 SN24 채굴기(c4#3, 샌드박스 8개)와 함께 씁니다.** 우리 서비스는 CPU 1.5개, 메모리 2 GiB 안에 묶어 SN24를 방해하지 않게 합니다(2장).
@@ -78,7 +78,7 @@
 **SN24와 나누는 방법**
 - SN24 샌드박스 8개가 다 빌려지면 CPU 약 9개, 메모리 약 34.8 GiB를 씁니다(SN24 설치 기록). 남는 것은 CPU 약 3개, 메모리 약 13 GiB입니다.
 - 우리 몫(systemd로 강제)
-  - winnow-api 전체: CPU 150%(1.5개), 메모리 2 GiB, 우선순위 낮춤(Nice 10).
+  - tamka-api 전체: CPU 150%(1.5개), 메모리 2 GiB, 우선순위 낮춤(Nice 10).
   - Caddy: 메모리 256 MiB.
 - 우리가 쓰는 포트: 443(HTTPS), 80(인증서 발급과 HTTPS로 넘기기), 127.0.0.1:8787(내부).
 - 하지 않는 것: docker 사용, nftables·netplan 변경, apt upgrade, 재부팅, SN24 유닛 재시작.
@@ -94,23 +94,23 @@
 
 | # | 이름 | 어디서 | 공개 | 하는 일 |
 |---|---|---|---|---|
-| C1 | `winnow` CLI | 사용자 컴퓨터, 고객 CI | 공개 (H3) | 파일 모으기, 비밀 빼기·가리기, 보내기, 결과 보기, 종료코드 |
+| C1 | `tamka` CLI | 사용자 컴퓨터, 고객 CI | 공개 (H3) | 파일 모으기, 비밀 빼기·가리기, 보내기, 결과 보기, 종료코드 |
 | C2 | Caddy | 서버 :80/:443 | - | TLS 인증서 자동 발급·갱신, 본문 크기 한도, 127.0.0.1:8787로 넘김 |
-| C3 | `winnow-api` | 서버 127.0.0.1:8787 | 비공개 | 키 확인, 한도, 입력 검사, 엔진 호출, 기록 |
-| C4 | `winnow_scanner` 엔진 | C3의 자식 프로세스 | 비공개 | 5층 정적 검사 → 보고서 (POC_DESIGN §4) |
-| C5 | SQLite DB | 서버 `/var/lib/winnow/winnow.db` | 비공개 | 계정, 키 해시, 사용량, 검사 기록, 의견 |
-| C6 | `winnow-admin` | 서버 (ssh로 실행) | 비공개 | 계정·키 발급/폐기, 사용량, 의견 보기, 백업 |
+| C3 | `tamka-api` | 서버 127.0.0.1:8787 | 비공개 | 키 확인, 한도, 입력 검사, 엔진 호출, 기록 |
+| C4 | `tamka_scanner` 엔진 | C3의 자식 프로세스 | 비공개 | 5층 정적 검사 → 보고서 (POC_DESIGN §4) |
+| C5 | SQLite DB | 서버 `/var/lib/tamka/tamka.db` | 비공개 | 계정, 키 해시, 사용량, 검사 기록, 의견 |
+| C6 | `tamka-admin` | 서버 (ssh로 실행) | 비공개 | 계정·키 발급/폐기, 사용량, 의견 보기, 백업 |
 | C7 | 웹사이트 | GitHub Pages (37-web) | 공개 | 소개, 예시 보고서, CLI 안내, 키 신청(메일), 보안 정책 |
 | C8 | 상태 확인 | 우리 개발 기계 | 비공개 | 5분마다 health와 인증서 만료 확인, 바뀔 때만 알림 |
 
-**관리용 HTTP 주소는 만들지 않습니다.** 키 발급은 ssh로 서버에 들어가 `winnow-admin`으로만 합니다. 밖으로 열린 관리 화면이 없으니 뚫릴 곳도 하나 줄어듭니다.
+**관리용 HTTP 주소는 만들지 않습니다.** 키 발급은 ssh로 서버에 들어가 `tamka-admin`으로만 합니다. 밖으로 열린 관리 화면이 없으니 뚫릴 곳도 하나 줄어듭니다.
 
 ---
 
 ## 4. 요청 한 번의 흐름
 
 ```
-CLI                         Caddy                 winnow-api                        엔진 자식 프로세스
+CLI                         Caddy                 tamka-api                        엔진 자식 프로세스
  │ 1 파일 모으기·비밀 빼기
  │ 2 POST /v1/scan ───────▶ TLS, 본문 ≤4 MB ───▶ 3 키 확인 (없음·틀림 → 401)
  │   Authorization: Bearer                         4 분당 속도, 동시 2개 (→ 429)
@@ -137,7 +137,7 @@ CLI                         Caddy                 winnow-api                    
 ### 5.1 API 키
 
 ```
-wnw_live_k7m2q9x4ab_3fz8w2c0n6p1t5v9r4d7h2j8m3q6s0x1
+tamka_live_<key_id>_<secret>
 └┬┘ └┬─┘ └───┬────┘ └───────────────┬───────────────┘
  │   │       │                       └ 비밀 32자 (base32, 160비트, 무작위)
  │   │       └ key_id 10자 (공개해도 되는 번호, DB 기본키)
@@ -146,7 +146,7 @@ wnw_live_k7m2q9x4ab_3fz8w2c0n6p1t5v9r4d7h2j8m3q6s0x1
 ```
 
 - **서버에는 비밀을 저장하지 않습니다.** `secret_hmac = HMAC-SHA256(pepper, 비밀)`만 저장합니다.
-  - pepper는 서버의 별도 파일(`/etc/winnow/credentials/pepper`, root 600)에 두고 systemd `LoadCredential`로만 넘깁니다. DB만 새어도 키를 만들 수 없습니다.
+  - pepper는 서버의 별도 파일(`/etc/tamka/credentials/pepper`, root 600)에 두고 systemd `LoadCredential`로만 넘깁니다. DB만 새어도 키를 만들 수 없습니다.
   - 비밀이 160비트 무작위라 느린 해시(bcrypt 등)는 필요 없습니다.
 - 확인: key_id로 찾고 → `hmac.compare_digest`로 비교 → 상태(active), 만료 확인.
 - **키는 만들 때 한 번만 보여 줍니다.** 잃어버리면 폐기하고 새로 만듭니다.
@@ -156,7 +156,7 @@ wnw_live_k7m2q9x4ab_3fz8w2c0n6p1t5v9r4d7h2j8m3q6s0x1
 
 ```json
 {
-  "client": { "name": "winnow-cli", "version": "0.1.0", "os": "linux" },
+  "client": { "name": "tamka-cli", "version": "0.1.0", "os": "linux" },
   "source": { "kind": "folder" },
   "client_withheld": 2,
   "files": [
@@ -189,8 +189,8 @@ sha256( 경로 순으로 정렬된 각 파일마다:  path + "\0" + (content의 
 
 - 성공: `200` + 보고서 한 개 (`report.schema.json` 0.1, 바뀌지 않음). `scan_id`는 `scn_` + ULID(시간순 정렬되는 26자).
 - 헤더
-  - `X-Winnow-Request-Id`: 요청 번호 (문의할 때 씀).
-  - `X-Winnow-Quota-Limit`, `X-Winnow-Quota-Remaining`, `X-Winnow-Quota-Reset`(다음 UTC 자정, 유닉스 초).
+  - `X-Tamka-Request-Id`: 요청 번호 (문의할 때 씀).
+  - `X-Tamka-Quota-Limit`, `X-Tamka-Quota-Remaining`, `X-Tamka-Quota-Reset`(다음 UTC 자정, 유닉스 초).
   - 429, 503에는 `Retry-After`.
 
 ### 5.5 오류 표 (v0.1에서 바뀐 것 굵게)
@@ -342,10 +342,10 @@ def scan(files: list[FileIn], *, created_at: str, scan_id: str) -> dict: ...
 ```
 
 - 엔진의 바깥 함수는 `scan()` 하나입니다. 파일·네트워크·시계를 쓰지 않습니다. 시간과 번호도 밖에서 받습니다.
-- **규칙 묶음**은 `winnow_scanner/rules/*.yaml`(비공개)입니다. 한 규칙의 모양:
+- **규칙 묶음**은 `tamka_scanner/rules/*.yaml`(비공개)입니다. 한 규칙의 모양:
 
 ```yaml
-- id: WNW-EXF-001
+- id: TAMKA-EXF-001
   family: credential-exfiltration
   needs: [read-secret, net-send]        # 이 두 행동이
   same_flow: true                       # 같은 함수나 같은 파이프라인 안에 있고
@@ -361,28 +361,28 @@ def scan(files: list[FileIn], *, created_at: str, scan_id: str) -> dict: ...
 
 | 것 | 위치 | 내용 |
 |---|---|---|
-| 키 | 환경변수 `WINNOW_API_KEY` (CI 권장) 또는 `~/.config/winnow/key` (권한 600) | 키 한 줄 |
-| 설정 | `~/.config/winnow/config.toml` | `api_base`, `fail_on`, 기본 출력 형식 |
+| 키 | 환경변수 `TAMKA_API_KEY` (CI 권장) 또는 `~/.config/tamka/key` (권한 600) | 키 한 줄 |
+| 설정 | `~/.config/tamka/config.toml` | `api_base`, `fail_on`, 기본 출력 형식 |
 | 결과 | 표준 출력 또는 `--json FILE`, `--sarif FILE` | 보고서. SARIF는 깃허브 코드 스캐닝에 바로 올릴 수 있는 형식 |
 
 ---
 
 ## 6. CLI 설계 (공개, 영어)
 
-**모양**: 파이썬 표준 라이브러리만 쓰는 **파일 하나**(`winnow.py`). 설치는 `pipx install winnow-cli`(나중에) 또는 파일을 그대로 받아 실행. 의존성이 없어야 보안팀이 몇 분 안에 읽고 믿을 수 있습니다.
+**모양**: 파이썬 표준 라이브러리만 쓰는 **파일 하나**(`tamka.py`). 설치는 `pipx install tamka-cli`(나중에) 또는 파일을 그대로 받아 실행. 의존성이 없어야 보안팀이 몇 분 안에 읽고 믿을 수 있습니다.
 
 **명령**
 
 ```
-winnow login                      # 키를 ~/.config/winnow/key에 저장 (입력은 화면에 안 보임)
-winnow whoami                     # 계정, 키 이름, 오늘 남은 한도  (GET /v1/me)
-winnow scan PATH                  # 폴더 아래의 모든 SKILL.md를 찾아 스킬마다 검사
-winnow scan FILE.zip              # zip을 메모리에서 열어 검사
-winnow scan --installed           # 이 컴퓨터의 에이전트에 설치된 스킬 전부
-winnow scan --git URL [--ref R]   # 깃허브는 zip으로 받아 메모리에서, 다른 곳은 안전 옵션으로 clone
-winnow scan ... --dry-run         # 보낼 파일·뺀 파일·가린 값 수만 보여 주고 보내지 않음
-winnow scan ... --json out.json --sarif out.sarif --fail-on high|medium|never
-winnow feedback SCAN_ID fp|fn|ok "이유"   # 틀렸다/맞다 의견 (POST /v1/feedback)
+tamka login                      # 키를 ~/.config/tamka/key에 저장 (입력은 화면에 안 보임)
+tamka whoami                     # 계정, 키 이름, 오늘 남은 한도  (GET /v1/me)
+tamka scan PATH                  # 폴더 아래의 모든 SKILL.md를 찾아 스킬마다 검사
+tamka scan FILE.zip              # zip을 메모리에서 열어 검사
+tamka scan --installed           # 이 컴퓨터의 에이전트에 설치된 스킬 전부
+tamka scan --git URL [--ref R]   # 깃허브는 zip으로 받아 메모리에서, 다른 곳은 안전 옵션으로 clone
+tamka scan ... --dry-run         # 보낼 파일·뺀 파일·가린 값 수만 보여 주고 보내지 않음
+tamka scan ... --json out.json --sarif out.sarif --fail-on high|medium|never
+tamka feedback SCAN_ID fp|fn|ok "이유"   # 틀렸다/맞다 의견 (POST /v1/feedback)
 ```
 
 **스킬 찾기**: 어떤 폴더든 그 아래 `SKILL.md`가 있는 폴더 하나 = 스킬 하나입니다. `--installed`는 아래 위치를 봅니다(표로 두어 쉽게 고침).
@@ -424,22 +424,22 @@ winnow feedback SCAN_ID fp|fn|ok "이유"   # 틀렸다/맞다 의견 (POST /v1/
 ### 7.1 파일 배치
 
 ```
-/opt/winnow/releases/<버전>/     가상환경 + 엔진·서비스 wheel (버전마다 따로)
-/opt/winnow/current -> releases/<버전>
-/etc/winnow/winnow.toml          한도, 동시 수, 주소 (비밀 없음)
-/etc/winnow/credentials/pepper   root 600
-/var/lib/winnow/winnow.db        SQLite
-/var/lib/winnow/backup/          매일 백업, 14개 보관
+/opt/tamka/releases/<버전>/     가상환경 + 엔진·서비스 wheel (버전마다 따로)
+/opt/tamka/current -> releases/<버전>
+/etc/tamka/tamka.toml          한도, 동시 수, 주소 (비밀 없음)
+/etc/tamka/credentials/pepper   root 600
+/var/lib/tamka/tamka.db        SQLite
+/var/lib/tamka/backup/          매일 백업, 14개 보관
 /etc/caddy/Caddyfile             도메인 → 127.0.0.1:8787
-사용자 winnow (시스템 계정, 로그인 셸 없음)
+사용자 tamka (시스템 계정, 로그인 셸 없음)
 ```
 
 ### 7.2 systemd 유닛 (핵심 줄)
 
 ```ini
 [Service]
-User=winnow
-ExecStart=/opt/winnow/current/bin/uvicorn winnow_service.app:app --host 127.0.0.1 --port 8787 --workers 1 --no-server-header
+User=tamka
+ExecStart=/opt/tamka/current/bin/uvicorn tamka_service.app:app --host 127.0.0.1 --port 8787 --workers 1 --no-server-header
 Nice=10
 CPUQuota=150%
 MemoryMax=2G
@@ -452,8 +452,8 @@ ProtectSystem=strict
 ProtectHome=yes
 PrivateTmp=yes
 PrivateDevices=yes
-ReadWritePaths=/var/lib/winnow
-LoadCredential=pepper:/etc/winnow/credentials/pepper
+ReadWritePaths=/var/lib/tamka
+LoadCredential=pepper:/etc/tamka/credentials/pepper
 SystemCallFilter=@system-service
 RestrictNamespaces=yes
 LockPersonality=yes
@@ -492,7 +492,7 @@ api.<도메인> {
 |---|---|---|
 | T1 | 악성 스킬이 엔진을 공격 (파서 버그, 느린 정규식, 거대한 줄, 압축 폭탄) | 실행 안 함, 크기·줄 길이 한도, 검사마다 새 프로세스 + 메모리·CPU·시간 한도, 네트워크 차단, 읽기 전용 파일시스템. zip은 서버에 오지 않음 |
 | T2 | 악성 스킬이 결과를 보는 사람을 공격 (사이트 XSS, 터미널 제어문자) | 사이트는 글자로만 표시(`textContent`), CLI는 제어문자를 표기로 바꿈 |
-| T3 | 키 도난 | 서버에는 HMAC만, 키별 한도, 즉시 폐기, 시범 키 90일 만료, 접두어 `wnw_`로 깃허브 비밀 검색에 걸리게(등록은 나중, 외부 연락이라 사용자 허락) |
+| T3 | 키 도난 | 서버에는 HMAC만, 키별 한도, 즉시 폐기, 시범 키 90일 만료, 접두어 `tamka_`로 깃허브 비밀 검색에 걸리게(등록은 나중, 외부 연락이라 사용자 허락) |
 | T4 | 서버 침입 | 고객 내용은 원래 없음. DB에는 해시·숫자·연락처만. pepper는 DB와 따로. 매일 백업 |
 | T5 | **검사기를 연습장으로 쓰기** (공격자가 점수가 내려갈 때까지 악성 스킬을 고쳐 가며 보냄) | 키는 확인된 시범 고객에게만, 하루 한도, 같은 키에서 비슷한 묶음이 점수만 내려가며 반복되는지 사용량으로 살핌. 나중에 모르는 키에는 근거를 덜 자세히 보여 주는 등급을 둘 수 있음 |
 | T6 | 서비스 거부 | Caddy 본문 한도, 키 확인 먼저, 대기열 16개 넘으면 503, 401 반복 IP 차단, CPU 1.5개 상한(SN24 보호) |
@@ -507,29 +507,29 @@ api.<도메인> {
 ## 9. 운영
 
 **배포** (개발 기계에서 명령 하나)
-1. 시험 통과 → wheel 묶음 만들기 → 서버 `/opt/winnow/releases/<버전>/`에 복사·설치.
-2. DB 바꿀 것이 있으면 `winnow-admin migrate` (앞으로만 가는 스크립트, 실행 전 백업).
-3. `current` 링크를 새 버전으로 바꾸고 `systemctl restart winnow-api`. 끊김 1–2초, CLI는 연결 실패에 한 번 재시도합니다.
+1. 시험 통과 → wheel 묶음 만들기 → 서버 `/opt/tamka/releases/<버전>/`에 복사·설치.
+2. DB 바꿀 것이 있으면 `tamka-admin migrate` (앞으로만 가는 스크립트, 실행 전 백업).
+3. `current` 링크를 새 버전으로 바꾸고 `systemctl restart tamka-api`. 끊김 1–2초, CLI는 연결 실패에 한 번 재시도합니다.
 4. 되돌리기: 링크를 전 버전으로 돌리고 재시작.
 
 **키 발급** (사람이 함)
 1. 시범 고객이 사이트의 메일로 신청합니다.
 2. **사용자가 허락합니다.**
-3. 제가 ssh로 `winnow-admin account add`, `winnow-admin key create --account … --daily 500 --expires 90d`를 실행합니다. 키는 한 번만 출력됩니다.
+3. 제가 ssh로 `tamka-admin account add`, `tamka-admin key create --account … --daily 500 --expires 90d`를 실행합니다. 키는 한 번만 출력됩니다.
 4. **키를 고객에게 보내는 것은 사용자가 합니다.** 저는 외부에 연락하지 않습니다.
 
-**관리 명령** (`winnow-admin`, 모두 audit_log에 남음)
+**관리 명령** (`tamka-admin`, 모두 audit_log에 남음)
 ```
 account add|list|suspend      key create|list|revoke|limits      usage [--days 7]
 feedback [--since DATE]       migrate      backup
 ```
 
 **상태 확인** (우리 개발 기계, 5분마다)
-- 공개 주소의 `GET /v1/health`, 인증서 남은 날수, ssh로 `systemctl is-active winnow-api caddy`와 메모리 사용.
+- 공개 주소의 `GET /v1/health`, 인증서 남은 날수, ssh로 `systemctl is-active tamka-api caddy`와 메모리 사용.
 - 처음 본 값은 기준일 뿐 알림이 아닙니다. 상태가 **바뀔 때만** 알립니다. 확인 실패는 "바뀜"이 아니라 "모름"으로 둡니다(CLAUDE.md 모니터 규칙).
 - 사용량 요약은 물으실 때 드립니다(실시간 보고 안 함).
 
-**백업**: 서버에서 매일 SQLite 온라인 백업, 14개 보관. 주 1회 우리 개발 기계로 가져옴(`~/winnow-backups`, git에 넣지 않음. 연락처가 들어 있으므로).
+**백업**: 서버에서 매일 SQLite 온라인 백업, 14개 보관. 주 1회 우리 개발 기계로 가져옴(`~/tamka-backups`, git에 넣지 않음. 연락처가 들어 있으므로).
 
 **능력**: 검사 한 번 ≤1초(목표 G5), 동시 2개 → 시간당 최대 약 7,000번. 시범 단계에서 하루 수백~수천 번이면 남습니다. 모자라면 동시 수를 올리기 전에 SN24 몫을 먼저 봅니다.
 
@@ -551,7 +551,7 @@ feedback [--since DATE]       migrate      backup
 ## 11. 나중에 비텐서와 잇는 길 (지금 만들지 않음)
 
 - **계정 = 나중의 결제 단위.** 전략 문서의 Gamma 방식에서는 계정마다 핫키를 두고, 고객이 Gamma로 사용량을 냅니다. `accounts`에 `hotkey` 열을 더하면 됩니다.
-- **엔진 버전 = 나중의 마이너 검사기.** 서브넷에서 이긴 검사기를 `winnow_scanner`와 같은 `scan()` 모양으로 감싸 이 서비스 뒤에 붙입니다. 보고서 안의 `verdict`가 이미 서브넷 판정 형식이라 바꿀 것이 없습니다.
+- **엔진 버전 = 나중의 마이너 검사기.** 서브넷에서 이긴 검사기를 `tamka_scanner`와 같은 `scan()` 모양으로 감싸 이 서비스 뒤에 붙입니다. 보고서 안의 `verdict`가 이미 서브넷 판정 형식이라 바꿀 것이 없습니다.
 - **검증자 쪽 자료는 이 서버와 섞지 않습니다**(T11).
 
 ---
@@ -561,7 +561,7 @@ feedback [--since DATE]       migrate      backup
 | 단계 | 할 일 | 끝나는 조건 | 어디서 | 추정 |
 |---|---|---|---|---|
 | M0–M2 | 엔진 (POC_DESIGN 그대로) | 측정 보고서 v0 | 개발 기계 | 7–9일 |
-| **M3a** | `winnow-api` + DB + `winnow-admin` + CLI. 위 오류 표 전부 시험 | CLI → 127.0.0.1 API → 보고서, 종료코드 0/1/2/3, 401·403·413·429·503·504 재현 | 개발 기계 (127.0.0.1) | 3일 |
+| **M3a** | `tamka-api` + DB + `tamka-admin` + CLI. 위 오류 표 전부 시험 | CLI → 127.0.0.1 API → 보고서, 종료코드 0/1/2/3, 401·403·413·429·503·504 재현 | 개발 기계 (127.0.0.1) | 3일 |
 | **M3b** | 서버에 설치. **127.0.0.1에만 열고** SSH 터널로 시험. Caddy는 아직 안 켬 | 터널로 M3a 시험 통과, 엔진에서 밖으로 연결 시도 → 막힘 확인, SN24 상태판·부하 전후 비교 | 207.244.236.5 | 1일 |
 | **M3c** | 도메인 + Caddy + TLS로 공개, 우리 키 하나로 시험, 상태 확인 켬 | 밖에서 HTTPS로 검사, 인증서 자동 발급 확인 | 207.244.236.5 | 0.5일 |
 | M4–M5 | ClawScan 어댑터, 학습 점수 (POC_DESIGN 그대로) | | | |
@@ -579,7 +579,7 @@ feedback [--since DATE]       migrate      backup
   - (나) 도메인 구입. 해마다 약 10–15달러. 고객에게 보일 때는 이쪽을 권합니다.
   - 추천: M3c는 (가)로 시작하고, 첫 시범 고객 전에 (나).
 - **H2 서버 몫**: SN24와 함께 쓰면서 우리 몫을 CPU 1.5개, 메모리 2 GiB로 묶는 것이 괜찮은지. 그리고 M3b를 c4#3 검증 통과 뒤에 하는 것.
-- **H3 CLI 공개 위치**: 새 공개 저장소(예: `winnow-cli`, Apache-2.0, 영어)로 낼지. 저장소 만들기는 외부 공개라 사용자 허락이 필요합니다. 그 전까지는 37-research의 `poc/cli/`에 둡니다.
+- **H3 CLI 공개 위치**: 새 공개 저장소(예: `tamka-cli`, Apache-2.0, 영어)로 낼지. 저장소 만들기는 외부 공개라 사용자 허락이 필요합니다. 그 전까지는 37-research의 `poc/cli/`에 둡니다.
 - **H4 지문 저장**: `bundle_sha256`을 서버에 남길지. 남기면 재검사·엔진 변경 비교가 되고, 사이트의 개인정보 설명에 한 줄 더 들어갑니다. 추천: 남김(내용이 아니므로).
 - **H5 전용 서버**: 돈 내는 고객이 생기기 전에 SN24와 떨어진 서버로 옮길지. 추천: 옮김.
 

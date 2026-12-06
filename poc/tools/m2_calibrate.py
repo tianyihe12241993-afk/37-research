@@ -17,7 +17,7 @@ import sys
 from collections import Counter
 
 import m2_lib as L
-from winnow_scanner import score
+from tamka_scanner import score
 
 DEV = ("dataset:S2", "dataset:S4", "dataset:S5", "dataset:S8", "dataset:S10", "dataset:S13",
        "dataset:S20")

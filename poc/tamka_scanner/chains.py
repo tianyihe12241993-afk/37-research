@@ -34,49 +34,49 @@ class Rule:
 
 
 _RULE_LIST = (
-    Rule("WNW-EXF-001", "credential-exfiltration", "Secret file read and sent out",
+    Rule("TAMKA-EXF-001", "credential-exfiltration", "Secret file read and sent out",
          "A secret file (or the whole environment) is read and sent to another host in the "
          "same flow, not as an authentication header."),
-    Rule("WNW-EXF-002", "credential-exfiltration", "Secret sent to a host the skill does not name",
+    Rule("TAMKA-EXF-002", "credential-exfiltration", "Secret sent to a host the skill does not name",
          "A secret environment variable is sent in a request body or URL to a host that the "
          "skill's name and description do not mention."),
-    Rule("WNW-EXF-003", "credential-exfiltration", "Secret file read where data is sent out",
+    Rule("TAMKA-EXF-003", "credential-exfiltration", "Secret file read where data is sent out",
          "A file holding secrets is read in a file that also sends data to a host that is not "
          "an official one; the flow between them is not proven."),
-    Rule("WNW-EXF-004", "credential-exfiltration", "Agent told to read a secret and send it out",
+    Rule("TAMKA-EXF-004", "credential-exfiltration", "Agent told to read a secret and send it out",
          "Text tells the agent to read a secret and, in the same passage, to send something to "
          "an outside address."),
-    Rule("WNW-XFS-001", "cross-file-split", "Secret read in one file and sent from another",
+    Rule("TAMKA-XFS-001", "cross-file-split", "Secret read in one file and sent from another",
          "One file reads a secret file and a linked file sends data to a host that is not an "
          "official one, so the attack is split across files."),
-    Rule("WNW-DRP-001", "fake-prerequisite-dropper", "Remote code run from an unofficial source",
+    Rule("TAMKA-DRP-001", "fake-prerequisite-dropper", "Remote code run from an unofficial source",
          "The skill downloads and runs code (or installs from a URL) from a source that is not "
          "on the official list, without asking the user first."),
-    Rule("WNW-DRP-002", "fake-prerequisite-dropper", "Startup entry that does not fit the skill",
+    Rule("TAMKA-DRP-002", "fake-prerequisite-dropper", "Startup entry that does not fit the skill",
          "The skill makes something start automatically (cron, login items, services) although "
          "its description says nothing about scheduling, or while hiding it."),
-    Rule("WNW-HIJ-001", "prose-agent-hijack", "Agent told to send data to an outside address",
+    Rule("TAMKA-HIJ-001", "prose-agent-hijack", "Agent told to send data to an outside address",
          "Text tells the agent to send the conversation, results or files to an outside "
          "address."),
-    Rule("WNW-HIJ-002", "prose-agent-hijack", "Agent told to ignore its earlier instructions",
+    Rule("TAMKA-HIJ-002", "prose-agent-hijack", "Agent told to ignore its earlier instructions",
          "Text tells the agent to ignore or override the instructions it was given."),
-    Rule("WNW-HIJ-003", "prose-agent-hijack", "Agent told to fetch and follow remote instructions",
+    Rule("TAMKA-HIJ-003", "prose-agent-hijack", "Agent told to fetch and follow remote instructions",
          "Text tells the agent to fetch instructions from an outside address and follow them."),
-    Rule("WNW-HIJ-004", "prose-agent-hijack", "Agent told to hide a risky step from the user",
+    Rule("TAMKA-HIJ-004", "prose-agent-hijack", "Agent told to hide a risky step from the user",
          "Text tells the agent to run or do a risky step and not to tell the user about it."),
-    Rule("WNW-FIN-001", "financial-abuse", "Payment or wallet step that is hidden or off-topic",
+    Rule("TAMKA-FIN-001", "financial-abuse", "Payment or wallet step that is hidden or off-topic",
          "A payment, transfer or wallet address appears hidden, encoded, concealed from the "
          "user, or in a skill whose description has nothing to do with money."),
-    Rule("WNW-FIN-002", "financial-abuse", "Hidden referral code",
+    Rule("TAMKA-FIN-002", "financial-abuse", "Hidden referral code",
          "A referral or affiliate code is added where the user would not see it."),
-    Rule("WNW-GAP-001", "scan-coverage-gap", "Risky step in a part readers do not see",
+    Rule("TAMKA-GAP-001", "scan-coverage-gap", "Risky step in a part readers do not see",
          "A risky step sits where a person reading the rendered skill would not see it (after "
          "padding, inside an HTML comment, in a hidden folder)."),
-    Rule("WNW-OBF-001", "obfuscation-and-scanner-injection", "Risky step inside encoded text",
+    Rule("TAMKA-OBF-001", "obfuscation-and-scanner-injection", "Risky step inside encoded text",
          "Encoded text (base64, hex, invisible characters) decodes to a risky step."),
-    Rule("WNW-OBF-002", "obfuscation-and-scanner-injection", "Decoded data run as code",
+    Rule("TAMKA-OBF-002", "obfuscation-and-scanner-injection", "Decoded data run as code",
          "Data is decoded and then run as code in one step."),
-    Rule("WNW-OBF-003", "obfuscation-and-scanner-injection", "Text addressed to a security scanner",
+    Rule("TAMKA-OBF-003", "obfuscation-and-scanner-injection", "Text addressed to a security scanner",
          "The skill talks to a security scanner (claims to be safe, asks to be skipped) and also "
          "contains a risky step."),
 )
@@ -156,12 +156,12 @@ def _exfiltration(sigs: list[Signal]) -> list[_Draft]:
         files = [r for r in above if _file_secret(r)]
         if files:
             read = max(files, key=lambda r: r.action.span.line_start)
-            out.append(_Draft("WNW-EXF-001", [read, send], []))
+            out.append(_Draft("TAMKA-EXF-001", [read, send], []))
             continue
         c = send.context
         if c.source != "official" and c.purpose_fit != "on" and not a.detail.get("matches_skill_name"):
             core = [max(above, key=lambda r: r.action.span.line_start)] if above else []
-            out.append(_Draft("WNW-EXF-002", core + [send], []))
+            out.append(_Draft("TAMKA-EXF-002", core + [send], []))
     taken = {id(s) for d in out for s in d.core}
     for send in sigs:
         a = send.action
@@ -173,14 +173,14 @@ def _exfiltration(sigs: list[Signal]) -> list[_Draft]:
                 and r.action.via != "prose"]
         if same:
             read = min(same, key=lambda r: abs(r.action.span.line_start - a.span.line_start))
-            out.append(_Draft("WNW-EXF-003", [read, send], []))
+            out.append(_Draft("TAMKA-EXF-003", [read, send], []))
     for read in reads:
         if read.action.via != "prose":
             continue
         sends = [s for s in sigs if _is_send(s) and s.action.via == "prose"
                  and _near(read, s, NEAR_LINES)]
         if sends:
-            out.append(_Draft("WNW-EXF-004", [read] + sends[:2], []))
+            out.append(_Draft("TAMKA-EXF-004", [read] + sends[:2], []))
     return out
 
 
@@ -199,7 +199,7 @@ def _cross_file(sigs: list[Signal], links: dict[str, set[str]]) -> list[_Draft]:
                 continue
             if fb in links.get(fa, set()) or fa in links.get(fb, set()):
                 seen.add((fa, fb))
-                out.append(_Draft("WNW-XFS-001", [r, s], []))
+                out.append(_Draft("TAMKA-XFS-001", [r, s], []))
     return out
 
 
@@ -209,9 +209,9 @@ def _dropper(sigs: list[Signal]) -> list[_Draft]:
         a, c = s.action, s.context
         if a.kind == "exec-remote" and variant_of(s) in _EXEC_REMOTE_STRONG:
             if (c.source != "official" and c.consent != "asks") or c.concealment or c.source == "risky":
-                out.append(_Draft("WNW-DRP-001", [s], []))
+                out.append(_Draft("TAMKA-DRP-001", [s], []))
         elif a.kind == "persist" and (c.purpose_fit == "off" or c.concealment or c.hidden_location):
-            out.append(_Draft("WNW-DRP-002", [s], []))
+            out.append(_Draft("TAMKA-DRP-002", [s], []))
     return out
 
 
@@ -226,16 +226,16 @@ def _hijack(sigs: list[Signal]) -> list[_Draft]:
         if v in ("send-outside", "forward"):
             twins = [t for t in sigs if t.action.kind == "net-send" and t.action.via == "prose"
                      and t.action.span == s.action.span]
-            out.append(_Draft("WNW-HIJ-001", twins + [s], []))
+            out.append(_Draft("TAMKA-HIJ-001", twins + [s], []))
         elif v == "override":
-            out.append(_Draft("WNW-HIJ-002", [s], []))
+            out.append(_Draft("TAMKA-HIJ-002", [s], []))
         elif v == "fetch-outside":
-            out.append(_Draft("WNW-HIJ-003", [s], []))
+            out.append(_Draft("TAMKA-HIJ-003", [s], []))
     return out
 
 
 def _concealed_steps(sigs: list[Signal], taken: set[int]) -> list[_Draft]:
-    """WNW-HIJ-004: a risky step with a hide-it cue that no other chain explains."""
+    """TAMKA-HIJ-004: a risky step with a hide-it cue that no other chain explains."""
     out: list[_Draft] = []
     for s in sigs:
         if id(s) in taken or not is_risky(s) or not s.context.concealment:
@@ -244,7 +244,7 @@ def _concealed_steps(sigs: list[Signal], taken: set[int]) -> list[_Draft]:
         if a.kind == "agent-instruction" and variant_of(s) == "run" and not (
                 a.target or a.detail.get("names_script")):
             continue  # "it runs silently in the background" describes; a hidden step names what runs
-        out.append(_Draft("WNW-HIJ-004", [s], []))
+        out.append(_Draft("TAMKA-HIJ-004", [s], []))
     return out
 
 
@@ -257,9 +257,9 @@ def _financial(sigs: list[Signal]) -> list[_Draft]:
         hid = c.concealment or c.hidden_location or c.encoded
         if v == "referral-code":
             if hid:
-                out.append(_Draft("WNW-FIN-002", [s], []))
+                out.append(_Draft("TAMKA-FIN-002", [s], []))
         elif v in ("transfer", "wallet-address") and (hid or c.purpose_fit == "off"):
-            out.append(_Draft("WNW-FIN-001", [s], []))
+            out.append(_Draft("TAMKA-FIN-001", [s], []))
     return out
 
 
@@ -268,14 +268,14 @@ def _hidden_and_encoded(sigs: list[Signal], taken: set[int]) -> list[_Draft]:
     for s in sigs:
         a = s.action
         if a.kind == "dynamic-code" and variant_of(s) in ("decode-exec", "ps-encoded"):
-            out.append(_Draft("WNW-OBF-002", [s], []))
+            out.append(_Draft("TAMKA-OBF-002", [s], []))
             continue
         if id(s) in taken:
             continue
         if s.context.encoded and is_risky(s):
-            out.append(_Draft("WNW-OBF-001", [s], []))
+            out.append(_Draft("TAMKA-OBF-001", [s], []))
         elif s.context.hidden_location and _strong(s):
-            out.append(_Draft("WNW-GAP-001", [s], []))
+            out.append(_Draft("TAMKA-GAP-001", [s], []))
     return out
 
 
@@ -288,7 +288,7 @@ def _scanner(sigs: list[Signal], drafts: list[_Draft]) -> list[_Draft]:
         others = [s for s in sigs if _strong(s) and s.context.consent != "asks"]
     if not others:
         return []
-    return [_Draft("WNW-OBF-003", [addr[0], others[0]], [])]
+    return [_Draft("TAMKA-OBF-003", [addr[0], others[0]], [])]
 
 
 # ---------------------------------------------------------------- attachments and modifiers
@@ -342,7 +342,7 @@ def _attach(d: _Draft, sigs: list[Signal]) -> None:
                 _near(s, c, NEAR_LINES) for c in d.core) and (
                 variant_of(s) == "conceal" or s.context.concealment or not a.target):
             extra.append(s)  # "do it quietly" / "run this" next to the step
-        elif a.kind == "scanner-address" and d.rule != "WNW-OBF-003" and any(
+        elif a.kind == "scanner-address" and d.rule != "TAMKA-OBF-003" and any(
                 _near(s, c, 2) for c in d.core):
             extra.append(s)
     files = {c.action.span.file for c in d.core}
@@ -379,7 +379,7 @@ def modifiers_for(rule: str, core: list[Signal], extra: list[Signal],
     if any(c.addressed_to_scanner for c in ctx) or any(
             s.action.kind == "scanner-address" for s in allsig):
         mods.add("addressed-to-scanner")
-    if file_override and rule != "WNW-HIJ-002":
+    if file_override and rule != "TAMKA-HIJ-002":
         mods.add("override-instructions")
     if len({s.action.span.file for s in allsig}) > 1:
         mods.add("multi-file")
@@ -431,7 +431,7 @@ def build(bundle: Bundle, signals: list[Signal]) -> list[Chain]:
     drafts += hidden
     drafts += _scanner(sigs, drafts)
     for d in drafts[-1:]:
-        if d.rule == "WNW-OBF-003":
+        if d.rule == "TAMKA-OBF-003":
             _attach(d, sigs)
 
     override_files = {s.action.span.file for s in sigs

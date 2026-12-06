@@ -1,4 +1,4 @@
-# Winnow 설계 초안 v1 (2026-12-01)
+# tamka 설계 초안 v1 (2026-12-01)
 
 **상태**: 연구 단계입니다. 서브넷은 등록하지 않았습니다. 이 문서의 "기본안"은 출발점이고 바꿀 수 있습니다. "미결"로 적은 것은 정하지 않았습니다. 선택지와, 근거 문서에 추천이 있으면 그 추천만 적었습니다.
 
@@ -353,7 +353,7 @@ make 슬라이드와 DESIGN §4-2를 따릅니다.
 
 ## 6. 채점 단계
 
-근거: DESIGN §3-1·§3-2, 공개 `37/docs/scoring.md`·`src/sn37/protocol.py`, `bundle/03-feasibility.md` §2.1·§4.1, `bundle/04-tasks.md` §5, AF §2·§3, `notes/K_data_baseline_20261201.md` §3, TODO S1–S2·V4, score·realcheck 슬라이드.
+근거: DESIGN §3-1·§3-2, 공개 `37/docs/scoring.md`·`src/tamka/protocol.py`, `bundle/03-feasibility.md` §2.1·§4.1, `bundle/04-tasks.md` §5, AF §2·§3, `notes/K_data_baseline_20261201.md` §3, TODO S1–S2·V4, score·realcheck 슬라이드.
 
 ![채점 단계](fig/fig4_scoring_stages.svg)
 

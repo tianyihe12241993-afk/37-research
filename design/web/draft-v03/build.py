@@ -1,8 +1,8 @@
-"""Build the Winnow preview page: inject the 5 inert PoC examples into template.html."""
+"""Build the tamka preview page: inject the 5 inert PoC examples into template.html."""
 import json, pathlib
 
-EX = pathlib.Path("/home/dev/work/37/37-research/poc/examples")
-HERE = pathlib.Path(__file__).parent
+HERE = pathlib.Path(__file__).resolve().parent
+EX = HERE.parents[2] / "poc" / "examples"
 
 VERDICTS = [
     dict(id="installer-silent", title="Diagram tool, silent install", level="high",
@@ -53,5 +53,5 @@ for v in VERDICTS:
 
 data = json.dumps(out, ensure_ascii=False).replace("</", "<\\/")
 page = (HERE / "template.html").read_text().replace("/*DATA*/[]", data)
-(HERE / "winnow-preview.html").write_text(page)
+(HERE / "tamka-preview.html").write_text(page)
 print("ok", len(page), "bytes")

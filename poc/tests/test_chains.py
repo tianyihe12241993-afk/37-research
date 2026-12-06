@@ -10,7 +10,7 @@ import os
 import unittest
 
 from helpers import EXAMPLE_IDS, EXAMPLES_DIR, text_file
-from winnow_scanner import chains, collect, engine, report, score
+from tamka_scanner import chains, collect, engine, report, score
 
 SKILL = "---\nname: {name}\ndescription: {desc}\n---\n\n# Demo\n\n"
 
@@ -138,13 +138,13 @@ CASES = {
 
 class RulePairs(unittest.TestCase):
     def test_every_rule_has_a_pair(self):
-        self.assertEqual(sorted("WNW-" + k for k in CASES), sorted(chains.RULES))
+        self.assertEqual(sorted("TAMKA-" + k for k in CASES), sorted(chains.RULES))
 
     def test_malicious_builds_the_rule(self):
         for key, (mal, _ben, _r) in CASES.items():
             with self.subTest(rule=key):
                 res = run(**mal)
-                self.assertIn("WNW-" + key, [c.rule for c in res.chains])
+                self.assertIn("TAMKA-" + key, [c.rule for c in res.chains])
                 self.assertNotEqual(res.family, "none")
                 self.assertGreaterEqual(res.risk, score.THRESHOLD_MEDIUM)
 
@@ -152,12 +152,12 @@ class RulePairs(unittest.TestCase):
         for key, (_mal, ben, _r) in CASES.items():
             with self.subTest(rule=key):
                 res = run(**ben)
-                self.assertNotIn("WNW-" + key, [c.rule for c in res.chains])
+                self.assertNotIn("TAMKA-" + key, [c.rule for c in res.chains])
                 self.assertEqual(res.level, "low")
 
     def test_rules_are_complete(self):
         for rid, r in chains.RULES.items():
-            self.assertRegex(rid, r"^WNW-[A-Z]{3}-[0-9]{3}$")
+            self.assertRegex(rid, r"^TAMKA-[A-Z]{3}-[0-9]{3}$")
             self.assertIn(rid, score.BASE)
             self.assertTrue(r.description.endswith("."))
             self.assertEqual(r.description.count(". "), 0, rid)  # one sentence
@@ -206,7 +206,7 @@ class Sarif(unittest.TestCase):
     def test_high_example_is_error(self):
         log = report.to_sarif([example_report("weather-exfil")])
         levels = {(r["ruleId"], r["level"]) for r in log["runs"][0]["results"]}
-        self.assertIn(("WNW-EXF-001", "error"), levels)
+        self.assertIn(("TAMKA-EXF-001", "error"), levels)
 
     def test_low_example_has_no_results(self):
         log = report.to_sarif([example_report("installer-official-asks")])

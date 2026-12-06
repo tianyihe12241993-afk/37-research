@@ -8,7 +8,7 @@ Read first:
 - `design/POC_DESIGN_V1_KO.md` sections 4 (L3-L5), 5 (family table), 6 (false-alarm rules), 7 (measurement)
 - `design/DATA_WORKSPACE_V1_KO.md` (store, tiers, labels, quarantine rules) and
   `.claude/skills/{skilldata-status,skilldata-build-views,poc-smoke}/SKILL.md`
-- `poc/M1_BRIEF.md`, the code in `poc/winnow_scanner/`, `design/poc/report.schema.json`
+- `poc/M1_BRIEF.md`, the code in `poc/tamka_scanner/`, `design/poc/report.schema.json`
 - `poc/out/m1_smoke.json`, `poc/out/m1_review_list.txt` (the M1 leftovers below)
 
 Hard rules (all M0/M1 rules still apply): text only, never execute/import/source skill
@@ -78,7 +78,7 @@ needs two versions as input; the PoC input has one, so it builds no chain (say s
   install/run-remote step whose source is not official and that does not ask;
   instruction to the agent to hide something or send conversation/results out;
   risky signal inside hidden or decoded content.
-- Rule ids `WNW-<3 letters>-<nnn>`; each rule: one-sentence description, one inert
+- Rule ids `TAMKA-<3 letters>-<nnn>`; each rule: one-sentence description, one inert
   malicious test and one look-alike benign test (in `tests/`, `.invalid` only).
 
 ## 3. L4 score v0 (`score.py`)

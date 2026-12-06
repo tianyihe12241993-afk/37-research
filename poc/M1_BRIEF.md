@@ -6,7 +6,7 @@ L3 chains and L4 scoring are M2. Read first:
 
 - `design/POC_DESIGN_V1_KO.md` section 4 (L0, L1, L2), 5 (per-family table), 6 (false-alarm rules), 9 (safety)
 - `design/SYSTEM_DESIGN_V1_KO.md` 5.7 (engine data structures)
-- the existing code in `poc/winnow_scanner/` and `poc/M0_BRIEF.md` (hard rules still apply:
+- the existing code in `poc/tamka_scanner/` and `poc/M0_BRIEF.md` (hard rules still apply:
   text only, never execute/import skill content, stdlib + PyYAML, Python 3.12 and 3.14,
   no network/pip, never open `tools/p0/gen.py` or `data/p0/`, inert examples, `nice`, no commit)
 
@@ -76,7 +76,7 @@ that have defaults, e.g. `detail: dict`):
 
 `target`: normalised host (lower-case, no port), path, address or email; host
 only for URLs. `Signal.rule` ids: `sig.<kind>.<variant>` (e.g.
-`sig.read-secret.env-file`). Findings ids `WNW-...` stay for M2.
+`sig.read-secret.env-file`). Findings ids `TAMKA-...` stay for M2.
 
 `Context` for every signal:
 - `consent`: look **only near the action** (same line, same list item or
@@ -87,7 +87,7 @@ only for URLs. `Signal.rule` ids: `sig.<kind>.<variant>` (e.g.
 - `purpose_fit`: v0 keyword dictionary: compare the action's category and target
   with the skill's name and description (e.g. a weather skill reading `~/.ssh` is
   `off`; a host named in the description is `on`). Else `unknown`.
-- `source`: offline lists in `winnow_scanner/data/` (plain text, with a version
+- `source`: offline lists in `tamka_scanner/data/` (plain text, with a version
   line): official package registries and well-known vendor install hosts;
   risky classes: paste sites, URL shorteners, raw IP addresses, dynamic-DNS
   suffixes. Also record `detail.matches_skill_name` when the host contains the

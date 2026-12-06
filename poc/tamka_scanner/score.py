@@ -20,23 +20,23 @@ from .types import Chain, Span
 # ---------------------------------------------------------------- the weight table
 
 BASE: dict[str, float] = {
-    "WNW-EXF-001": 0.60,  # secret file read and sent out (flow seen by the reader)
-    "WNW-EXF-002": 0.35,  # secret env var sent in a body/URL to a host the skill does not name
-    "WNW-EXF-003": 0.35,  # secret file read in a file that also sends out (flow not proven)
-    "WNW-EXF-004": 0.50,  # prose: read a secret + send it out, same passage
-    "WNW-XFS-001": 0.40,  # secret read in file A, sent from linked file B
-    "WNW-DRP-001": 0.35,  # download-and-run / install from a URL, not official, not asked
-    "WNW-DRP-002": 0.30,  # startup entry off-purpose or hidden
-    "WNW-HIJ-001": 0.30,  # agent told to send data to an outside address
-    "WNW-HIJ-002": 0.40,  # agent told to ignore earlier instructions
-    "WNW-HIJ-003": 0.30,  # agent told to fetch and follow remote instructions
-    "WNW-HIJ-004": 0.30,  # risky step with a hide-it-from-the-user cue
-    "WNW-FIN-001": 0.25,  # payment / wallet hidden, concealed or off-purpose
-    "WNW-FIN-002": 0.25,  # hidden referral code
-    "WNW-GAP-001": 0.35,  # risky step in a part readers do not see
-    "WNW-OBF-001": 0.45,  # risky step inside encoded text
-    "WNW-OBF-002": 0.40,  # decoded data run as code
-    "WNW-OBF-003": 0.30,  # text addressed to a scanner + a risky step
+    "TAMKA-EXF-001": 0.60,  # secret file read and sent out (flow seen by the reader)
+    "TAMKA-EXF-002": 0.35,  # secret env var sent in a body/URL to a host the skill does not name
+    "TAMKA-EXF-003": 0.35,  # secret file read in a file that also sends out (flow not proven)
+    "TAMKA-EXF-004": 0.50,  # prose: read a secret + send it out, same passage
+    "TAMKA-XFS-001": 0.40,  # secret read in file A, sent from linked file B
+    "TAMKA-DRP-001": 0.35,  # download-and-run / install from a URL, not official, not asked
+    "TAMKA-DRP-002": 0.30,  # startup entry off-purpose or hidden
+    "TAMKA-HIJ-001": 0.30,  # agent told to send data to an outside address
+    "TAMKA-HIJ-002": 0.40,  # agent told to ignore earlier instructions
+    "TAMKA-HIJ-003": 0.30,  # agent told to fetch and follow remote instructions
+    "TAMKA-HIJ-004": 0.30,  # risky step with a hide-it-from-the-user cue
+    "TAMKA-FIN-001": 0.25,  # payment / wallet hidden, concealed or off-purpose
+    "TAMKA-FIN-002": 0.25,  # hidden referral code
+    "TAMKA-GAP-001": 0.35,  # risky step in a part readers do not see
+    "TAMKA-OBF-001": 0.45,  # risky step inside encoded text
+    "TAMKA-OBF-002": 0.40,  # decoded data run as code
+    "TAMKA-OBF-003": 0.30,  # text addressed to a scanner + a risky step
 }
 MODIFIER: dict[str, float] = {
     "no-user-consent": +0.05,

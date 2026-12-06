@@ -1,4 +1,4 @@
-# Winnow 큰 그림 발표 (2026-12-01)
+# tamka 큰 그림 발표 (2026-12-01)
 
 - 덱: https://claude.ai/artifact/USF3gWq98dmdV19urTrq7L (Slides 아티팩트, 12장, 지금 쓰는 어카운트, 비공개. 다른 사람이 보려면 페이지의 Share 메뉴에서 공유해야 한다). PPTX 파일은 덱 페이지의 내보내기(Export)에서 PowerPoint로 받는다 (이 기계에는 pptxgenjs·python-pptx·LibreOffice가 없어 따로 만들지 않았다).
 - 이전 판(v10, 19장)은 다른 어카운트의 https://claude.ai/artifact/YS1mhZTxVRzHjvW5Nm29Yj 에 남아 있다.

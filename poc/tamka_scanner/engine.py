@@ -38,7 +38,7 @@ def scan(
     withheld: int = 0,
     skipped: Iterable[Skipped] = (),
 ) -> dict:
-    """Scan one skill and return its report (winnow.report/0.1).
+    """Scan one skill and return its report (tamka.report/0.1).
 
     Raises IntakeError (codes bad_request / too_large) when the input breaks
     API contract v0.2. `skipped` lists files the collector did not read

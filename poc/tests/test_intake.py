@@ -4,9 +4,9 @@ import hashlib
 import unittest
 
 from helpers import SKILL_MD, binary_file, text_file
-from winnow_scanner import intake
-from winnow_scanner.errors import IntakeError
-from winnow_scanner.types import FileIn
+from tamka_scanner import intake
+from tamka_scanner.errors import IntakeError
+from tamka_scanner.types import FileIn
 
 
 def ok(files, **kw):

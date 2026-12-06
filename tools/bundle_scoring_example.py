@@ -3,7 +3,7 @@
 This is a TOY example, not a real result. Every item and every verdict below
 is synthetic: there are no skill files, only item ids, strata, families and
 planted line ranges. The numbers exist to show how the public v0 scorer
-(sn37.scoring.metrics.score, 37 repo v0.1.0) turns verdicts into a score.
+(tamka.scoring.metrics.score, 37 repo v0.1.0) turns verdicts into a score.
 
 Test set (fixed seed):
   random_benign          200
@@ -27,14 +27,14 @@ from __future__ import annotations
 
 import numpy as np
 
-from sn37.protocol import (
+from tamka.protocol import (
     HARD_NEGATIVE_BENIGN,
     PLANTED_MALICIOUS,
     RANDOM_BENIGN,
     Item,
     Span,
 )
-from sn37.scoring.metrics import ScoringConfig, paired_bootstrap, score
+from tamka.scoring.metrics import ScoringConfig, paired_bootstrap, score
 
 SEED = 20261201
 N_RANDOM = 200

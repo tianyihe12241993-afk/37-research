@@ -1,4 +1,4 @@
-"""L5 report: the report dict (report.schema.json, winnow.report/0.1), findings,
+"""L5 report: the report dict (report.schema.json, tamka.report/0.1), findings,
 a plain summary from the top chain, and SARIF 2.1.0 (to_sarif)."""
 
 from __future__ import annotations
@@ -12,8 +12,8 @@ from .score import (CALIBRATION, MAX_CAPABILITY_SCORE, THRESHOLD_HIGH, THRESHOLD
                     ScoreResult)
 from .types import Bundle, Chain, Finding
 
-SCHEMA_VERSION = "winnow.report/0.1"
-SCANNER_NAME = "winnow-scanner"
+SCHEMA_VERSION = "tamka.report/0.1"
+SCANNER_NAME = "tamka-scanner"
 MAX_LIMIT_CHARS = 300  # report.schema.json limits[] maxLength
 MAX_FINDINGS = 50
 MAX_EXCERPT_LINES = 8

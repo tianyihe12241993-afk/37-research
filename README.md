@@ -1,6 +1,6 @@
-# 37-research — 스킬 보안 검사기 서브넷 연구 (비공개)
+# tamka — 스킬 보안 검사기 서브넷 연구
 
-이 저장소는 **비공개**입니다. 한국어로 씁니다.
+tamka의 비공개 연구 자료입니다. 한국어로 쓸 수 있습니다.
 공개 저장소(`37` 서브넷 코드, `37-web` 대시보드)에는 여기서 정리된 내용 중 공개해도 되는 것만 **영어로** 옮깁니다.
 
 ## 연구 묶음 (`bundle/`) — 팀·고객 설명과 대시보드 첨부용
@@ -24,7 +24,7 @@
 
 | 경로 | 내용 |
 |---|---|
-| `exports/winnow-research-all-in-one.md` | **전체 묶음 한 파일**: 결론 요약 + 정정 사항 + 모든 연구 문서 + 통합 출처. 다시 만들기: `python3 tools/build_all_in_one.py . exports/front_KO.md exports/winnow-research-all-in-one.md` |
+| `exports/tamka-research-all-in-one.md` | **전체 묶음 한 파일**: 결론 요약 + 정정 사항 + 모든 연구 문서 + 통합 출처. 다시 만들기: `python3 tools/build_all_in_one.py . exports/front_KO.md exports/tamka-research-all-in-one.md` |
 | `STATE.md` | 작업 재개용 상태 (맨 위 블록부터) |
 | `design/` | 설계 v0 (`DESIGN_KO.md`), 검사기 상세 |
 | `reports/`, `research_notes/` | deep-research 보고서와 조사원 원본 노트 |

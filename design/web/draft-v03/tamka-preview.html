@@ -1,4 +1,4 @@
-<title>Winnow site preview</title>
+<title>tamka site preview</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700&display=swap">
@@ -96,13 +96,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   <div class="band" style="padding-block:0 clamp(28px,4vw,48px)">
     <div class="wrap">
       <div class="top">
-        <a class="brand" href="#"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="5" fill="currentColor"/><path d="M6 8h14M8 13h10M10.5 18h5" stroke="var(--bg)" stroke-width="2.4" stroke-linecap="round"/></svg>Winnow</a>
+        <a class="brand" href="#"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="5" fill="currentColor"/><path d="M6 8h14M8 13h10M10.5 18h5" stroke="var(--bg)" stroke-width="2.4" stroke-linecap="round"/></svg>tamka</a>
         <nav aria-label="Main"><a href="#examples">Examples</a><a href="#checks">What it checks</a><a href="#use">Use it</a></nav>
       </div>
       <div class="hero">
         <div>
           <h1>Check an agent skill before your agent runs it.</h1>
-          <p class="lead">Winnow reads every file of a skill without running it and marks the lines that make it dangerous. It can tell a skill that asks the user first from one that acts in secret.</p>
+          <p class="lead">tamka reads every file of a skill without running it and marks the lines that make it dangerous. It can tell a skill that asks the user first from one that acts in secret.</p>
         </div>
         <div class="side">
           <div class="status"><b>Early preview.</b> The scanner is still being built. The verdicts on this page are hand-written examples of what it will report.</div>
@@ -144,11 +144,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <section class="band sec" id="use">
   <div class="wrap">
     <h2>Use it on your own skills</h2>
-    <p>Run the Winnow command-line tool on your machine or in CI. It sends the skill's text to our server and prints the report.</p>
+    <p>Run the tamka command-line tool on your machine or in CI. It sends the skill's text to our server and prints the report.</p>
     <div class="steps">
       <div class="step"><span class="n">1</span><h3>Ask for a pilot key</h3><p>Free during the pilot. Email <span class="mono">pilot@example.invalid</span> (placeholder until launch). The tool comes with the key.</p></div>
-      <div class="step"><span class="n">2</span><h3>Log in once</h3><div class="cmd">winnow login</div><p>The key stays on your machine. In CI, set <span class="mono">WINNOW_API_KEY</span> instead.</p></div>
-      <div class="step"><span class="n">3</span><h3>Scan a folder</h3><div class="cmd">winnow scan ./skills --fail-on high</div><p>One report per skill. Exit code 1 when a skill reaches the level you set, so a CI job can stop.</p></div>
+      <div class="step"><span class="n">2</span><h3>Log in once</h3><div class="cmd">tamka login</div><p>The key stays on your machine. In CI, set <span class="mono">TAMKA_API_KEY</span> instead.</p></div>
+      <div class="step"><span class="n">3</span><h3>Scan a folder</h3><div class="cmd">tamka scan ./skills --fail-on high</div><p>One report per skill. Exit code 1 when a skill reaches the level you set, so a CI job can stop.</p></div>
     </div>
     <div class="facts">
       <div><b>Nothing is run</b>Not on your machine, not on our server. Links in the skill are not opened.</div>
@@ -160,7 +160,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 </section>
 
 <footer class="band" style="padding-block:20px">
-  <div class="wrap"><span><b style="color:var(--ink)">Winnow</b> &nbsp;Security checks for AI agent skills</span><span>Early preview. Example skills use fake hosts (.invalid) and are safe to read.</span></div>
+  <div class="wrap"><span><b style="color:var(--ink)">tamka</b> &nbsp;Security checks for AI agent skills</span><span>Early preview. Example skills use fake hosts (.invalid) and are safe to read.</span></div>
 </footer>
 
 <script>

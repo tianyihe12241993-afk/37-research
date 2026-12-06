@@ -5,7 +5,7 @@ from unittest import mock
 
 import helpers
 from helpers import text_file
-from winnow_scanner import collect, engine, patterns, signals
+from tamka_scanner import collect, engine, patterns, signals
 
 SKILL = "---\nname: {name}\ndescription: {desc}\n---\n\n# Demo\n\n"
 

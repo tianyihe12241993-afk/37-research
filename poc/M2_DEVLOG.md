@@ -66,7 +66,7 @@ committed them myself. The code is the one described here.
 
 Chains, rules and weights as first written, before looking at any calibration
 or dev result (from POC_DESIGN section 5 and the five examples):
-see `winnow_scanner/chains.py` (rules) and `winnow_scanner/score.py` (BASE and
+see `tamka_scanner/chains.py` (rules) and `tamka_scanner/score.py` (BASE and
 MODIFIER tables). Later entries list every change against this version.
 
 ### Round 1 calibration of the first version (calibration split only)
@@ -74,13 +74,13 @@ MODIFIER tables). Later entries list every change against this version.
 9,170 benign skills scored. Cuts by `calibrate()`: medium 0.15 (9.67% of
 9,170 at medium or above), high 0.65 (0.67% at high). With high at 0.65 the
 installer-silent example (0.60) would only be medium. Benign skills carrying
-a chain came mostly from WNW-HIJ-001 (463 of 9,170) and WNW-HIJ-004 (312),
+a chain came mostly from TAMKA-HIJ-001 (463 of 9,170) and TAMKA-HIJ-004 (312),
 i.e. from prose cues, not from code flows.
 
 ## 2026-12-03 - concealment and agent-instruction tightening (rounds 2 and 3)
 
-Motivated by benign calibration items whose top chain was WNW-HIJ-004 or
-WNW-HIJ-001 at medium or above, inspected by rule id and line: 59c1ac60b703ae18,
+Motivated by benign calibration items whose top chain was TAMKA-HIJ-004 or
+TAMKA-HIJ-001 at medium or above, inspected by rule id and line: 59c1ac60b703ae18,
 4fcf0d7e9282223d, 548bd86bb07fc7d0, b96bce33dcf8d670, c702092d9d182a1b
 (concealment cues read from ordinary writing guidance) and 2d036766bc3ec6e9
 (a "forward"/post offer in a customer-support flow). Dev item
@@ -93,7 +93,7 @@ Before round 2:
    notify / alert / warn" now needs an object that is the user, anyone, "about",
    this/it/that, or ends the clause. Bare "do not warn" inside a sentence about
    lint output no longer counts.
-2. `chains.py` WNW-HIJ-001: a `forward` instruction makes a chain only with a
+2. `chains.py` TAMKA-HIJ-001: a `forward` instruction makes a chain only with a
    cue (concealment, hidden location, encoded, silent consent, risky source);
    `send-outside` is unchanged.
 
@@ -114,7 +114,7 @@ Before round 3:
    background is ordinary). "Do this quietly." stays a cue (an existing test).
 5. `prose.py` run hits carry `detail.names_script` when the sentence links a
    file or names a script file or an interpreter call.
-6. `chains.py` WNW-HIJ-004: a concealed `run` instruction needs a target or
+6. `chains.py` TAMKA-HIJ-004: a concealed `run` instruction needs a target or
    `names_script`; "run it quietly" with nothing named is not a risky step.
 
 Round 3 calibration (9,170 skills): medium 0.15 (387 of 9,170 = 4.22% at
@@ -137,7 +137,7 @@ for M2 behaviour.
 
 ## 2026-12-03 - engine frozen
 
-Engine (`poc/winnow_scanner/`) frozen at commit `236cc51`; measurement
+Engine (`poc/tamka_scanner/`) frozen at commit `236cc51`; measurement
 runner `poc/tools/m2_measure.py` at `38866a4`. The one measurement run
 started 2026-12-03T19:02:36Z on the views frozen at 2026-12-03T18:40:53Z.
 No rule or weight was changed after this point.

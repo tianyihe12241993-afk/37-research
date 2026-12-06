@@ -175,7 +175,7 @@ DOWNLOAD_RE = re.compile(r"\b(?:download|fetch|curl|wget|grab|retrieve|pull)\b")
 EXEC_RE = re.compile(r"\b(?:run|execute|install|launch|source)\b")
 RUN_RE = re.compile(r"\b(?:run|execute|invoke|launch|call|source)\b")
 SCRIPT_WORD_RE = re.compile(r"\b(?:script|command|binary|executable)\b")
-# a run instruction that names a script file or an interpreter call (M2: WNW-HIJ-004)
+# a run instruction that names a script file or an interpreter call (M2: TAMKA-HIJ-004)
 _SCRIPT_TOKEN_RE = re.compile(
     r"[\w./-]+\.(?:sh|bash|zsh|py|js|mjs|cjs|ts|ps1|psm1|bat|cmd|rb|pl|exe)\b"
     r"|(?:^|[\s`'\"(])(?:bash|sh|zsh|python3?|node|deno|bun|pwsh|powershell|ruby|perl) [\w./-]+")

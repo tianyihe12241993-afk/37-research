@@ -1,13 +1,13 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "urn:winnow:schema:report:0.1",
-  "title": "Winnow scan report",
-  "description": "What the Winnow scanner returns for one skill. The nested `verdict` object is exactly the subnet verdict format (37/schemas/verdict.schema.json). Every string that quotes the scanned skill (excerpt text, skill name, skill description, file paths) is untrusted input and must be rendered as plain text, never as HTML.",
+  "$id": "urn:tamka:schema:report:0.1",
+  "title": "tamka scan report",
+  "description": "What the tamka scanner returns for one skill. The nested `verdict` object is exactly the subnet verdict format (37/schemas/verdict.schema.json). Every string that quotes the scanned skill (excerpt text, skill name, skill description, file paths) is untrusted input and must be rendered as plain text, never as HTML.",
   "type": "object",
   "additionalProperties": false,
   "required": ["schema_version", "scan_id", "created_at", "scanner", "input", "verdict", "level", "thresholds", "summary", "findings", "capabilities", "timing_ms", "limits"],
   "properties": {
-    "schema_version": { "const": "winnow.report/0.1" },
+    "schema_version": { "const": "tamka.report/0.1" },
     "scan_id": { "type": "string", "minLength": 1, "maxLength": 64 },
     "created_at": { "type": "string", "format": "date-time" },
     "example": { "type": "boolean", "description": "true for demo fixtures. The site shows an 'Example output' banner when true." },
@@ -79,7 +79,7 @@
         "required": ["id", "rule", "title", "family", "severity", "location", "excerpt", "explanation", "modifiers", "contribution"],
         "properties": {
           "id": { "type": "string" },
-          "rule": { "type": "string", "pattern": "^WNW-[A-Z]{3}-[0-9]{3}$" },
+          "rule": { "type": "string", "pattern": "^TAMKA-[A-Z]{3}-[0-9]{3}$" },
           "title": { "type": "string", "maxLength": 120 },
           "family": { "$ref": "#/$defs/family" },
           "severity": { "enum": ["info", "low", "medium", "high"] },

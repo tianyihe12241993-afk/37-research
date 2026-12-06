@@ -1,4 +1,4 @@
-"""Local runner: python -m winnow_scanner scan PATH [--json-lines | --signals | --format sarif]
+"""Local runner: python -m tamka_scanner scan PATH [--json-lines | --signals | --format sarif]
 
 PATH is a folder or a .zip file. Every folder holding a SKILL.md is scanned as
 one skill. With --json-lines, stdout gets one JSON report per skill per line;
@@ -163,7 +163,7 @@ def run_scan(path: str, json_lines: bool, show_signals: bool = False, sarif: boo
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(prog="python -m winnow_scanner")
+    parser = argparse.ArgumentParser(prog="python -m tamka_scanner")
     sub = parser.add_subparsers(dest="command", required=True)
     p_scan = sub.add_parser("scan", help="scan every skill under a folder or in a .zip")
     p_scan.add_argument("path")

@@ -147,7 +147,7 @@ class Chain:
     signals: list[Signal]
     score: float
     spans: list[Span]
-    rule: str = ""  # WNW-<3 letters>-<nnn> (M2)
+    rule: str = ""  # TAMKA-<3 letters>-<nnn> (M2)
     modifiers: list[str] = field(default_factory=list)  # report.schema.json modifier names
     core: list[Signal] = field(default_factory=list)  # the attack story; signals = core + attached
 

@@ -1,12 +1,12 @@
 ---
 name: poc-smoke
-description: Use after a change to the winnow_scanner engine to run it over one skilldata view (or a folder) and check crashes, time per skill and signal counts.
+description: Use after a change to the tamka_scanner engine to run it over one skilldata view (or a folder) and check crashes, time per skill and signal counts.
 ---
 
 # poc-smoke
 
 ## When to use
-- After any engine change in `poc/winnow_scanner/`, before committing.
+- After any engine change in `poc/tamka_scanner/`, before committing.
 - To compare signal rates between views (e.g. `tierAB_benign` vs `clawhub_flagged`).
 
 ## Command

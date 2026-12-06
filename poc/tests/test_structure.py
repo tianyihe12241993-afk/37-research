@@ -4,8 +4,8 @@ import time
 import unittest
 
 from helpers import SKILL_MD, binary_file, text_file
-from winnow_scanner import intake, structure
-from winnow_scanner.structure import FRONTMATTER_MAX_BYTES, detect_kind, parse_frontmatter
+from tamka_scanner import intake, structure
+from tamka_scanner.structure import FRONTMATTER_MAX_BYTES, detect_kind, parse_frontmatter
 
 
 def bundle_of(files):

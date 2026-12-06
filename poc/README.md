@@ -1,10 +1,10 @@
-# winnow-scanner (M2: chains, score v0, reports)
+# tamka-scanner (M2: chains, score v0, reports)
 
 Static scanner for agent skills (a folder with a `SKILL.md`). It reads skill
 files as text only: it never executes, imports or installs anything from a
 skill and never fetches links named in it.
 
-**M2 status:** L0-L2 as in M1, plus chains (L3: 17 rules `WNW-<fam>-<nnn>` in
+**M2 status:** L0-L2 as in M1, plus chains (L3: 17 rules `TAMKA-<fam>-<nnn>` in
 `chains.py`, one attack story each), score v0 (L4: hand-set base weight per
 rule plus modifiers, one table in `score.py`) with cut-offs calibrated on real
 benign skills (medium 0.15, high 0.50: 0.94% of 9,170 benign calibration
@@ -13,7 +13,7 @@ version-rugpull is not checked (one version per scan; `limits` says so). Risk
 is an estimate, not proof either way. Briefs: `M1_BRIEF.md`, `M2_BRIEF.md`;
 every rule change: `M2_DEVLOG.md`.
 
-Output contract: `../design/poc/report.schema.json` (`winnow.report/0.1`).
+Output contract: `../design/poc/report.schema.json` (`tamka.report/0.1`).
 Request rules: `../design/poc/API_CONTRACT.md` v0.2.
 
 ## Layout
@@ -49,7 +49,7 @@ nice python3 -m unittest discover -s tests
 ## Local runner
 
 ```
-nice python3 -m winnow_scanner scan PATH [--json-lines | --signals | --format sarif]
+nice python3 -m tamka_scanner scan PATH [--json-lines | --signals | --format sarif]
 ```
 
 `--signals` prints one JSON line per skill: `{"skill", "name", "capabilities",

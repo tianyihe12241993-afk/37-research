@@ -1,13 +1,13 @@
-# Task: build the Winnow website (v0.2) in the `37-web` repository
+# Task: build the tamka website (v0.2) in the `37-web` repository
 
-You are building the public website for **Winnow**, a security scanner for AI
+You are building the public website for **tamka**, a security scanner for AI
 agent skills. Another team member is building the scanner engine, its hosted
-API and the `winnow` command-line tool (CLI) in parallel. You build only the
+API and the `tamka` command-line tool (CLI) in parallel. You build only the
 website. The two meet through the contract in section 6. Copy it into the repo
 as `docs/scan-api.md` and `schemas/report.schema.json`.
 
-**How people use Winnow.** The scanner runs as a hosted service. A pilot user
-gets an API key and runs the `winnow` CLI on their own machine or in CI; the CLI
+**How people use tamka.** The scanner runs as a hosted service. A pilot user
+gets an API key and runs the `tamka` CLI on their own machine or in CI; the CLI
 collects the skill files, leaves out secret files, masks secret values, sends
 the rest, and prints the report. **The website never calls the API**, because a
 browser cannot keep a key secret. The site shows example reports, explains the
@@ -26,7 +26,7 @@ CLI, and takes pilot requests by email.
 - Existing scanners often flag a harmless skill exactly like a harmful one when
   the two do the same thing and differ only in *how*. For example, one asks the
   user first and the other runs silently.
-- **Winnow reads a skill without running it.** It returns three things:
+- **tamka reads a skill without running it.** It returns three things:
   - a risk score from 0 to 1;
   - the most likely attack type (8 types, or none);
   - the exact lines that support the verdict, with a plain explanation.
@@ -99,7 +99,7 @@ Navigation: Home · Try it · CLI · How it works · Pilot · Security.
 - **Choose an example:** a list loaded from `data/examples/index.json`. Picking
   one loads its files and its saved report.
 - **No paste box and no upload.** In their place, a short panel: "Scan your own
-  skills with the Winnow CLI and a pilot key", with links to the CLI page and
+  skills with the tamka CLI and a pilot key", with links to the CLI page and
   the Pilot page.
 - Do not fake a result for anything that is not a saved example.
 
@@ -133,7 +133,7 @@ and exit codes exactly as written there.
   is not public yet. Pilot users receive it with their key." If it is set, link
   to it as plain text plus a link. Never invent an install command, package name
   or version.
-- **Set your key:** `winnow login`, or the `WINNOW_API_KEY` environment variable
+- **Set your key:** `tamka login`, or the `TAMKA_API_KEY` environment variable
   in CI. Say that a key is shown once and can be revoked.
 - **Commands:** a table of the commands in the contract, one line each.
 - **What is sent, what is not:**
@@ -145,8 +145,8 @@ and exit codes exactly as written there.
 - **What the server keeps:** the list from the contract's Privacy part.
 - **Exit codes:** the table, with one sentence on using `--fail-on` in CI.
 - **CI example:** one GitHub Actions job as a code block (text only): check out
-  the repo, run `winnow scan . --fail-on high --sarif winnow.sarif` with
-  `WINNOW_API_KEY` from repository secrets. Label it "Example".
+  the repo, run `tamka scan . --fail-on high --sarif tamka.sarif` with
+  `TAMKA_API_KEY` from repository secrets. Label it "Example".
 - **Reading results safely:** the CLI shows invisible and control characters as
   escapes; one sentence on why.
 
@@ -158,7 +158,7 @@ and exit codes exactly as written there.
 - **"Why 'how' matters":** a side-by-side pair.
   - Two inert skills do the same thing.
   - One asks the user first; the other does it silently.
-  - Winnow scores them differently.
+  - tamka scores them differently.
   - Use example fixtures for both.
 - **"How we measure":**
   - The high-risk cut-off is set so that about 1 in 100 real benign skills
@@ -194,8 +194,8 @@ and exit codes exactly as written there.
 
 ### 6. Security (`/security/index.html`) and `/.well-known/security.txt`
 - **Responsible disclosure:**
-  - how to report a problem in Winnow itself;
-  - how Winnow reports suspicious skills (privately to the hub's security
+  - how to report a problem in tamka itself;
+  - how tamka reports suspicious skills (privately to the hub's security
     contact, evidence attached, no public naming).
 - Write `security.txt` per RFC 9116. Use the placeholder contact and an
   `Expires` date one year ahead.
@@ -270,7 +270,7 @@ The website does not call the API. It documents it (`docs/scan-api.md`) and
 renders its report format. Summary:
 
 **API**
-- Every call except `GET /v1/health` needs `Authorization: Bearer wnw_live_<key_id>_<secret>`.
+- Every call except `GET /v1/health` needs `Authorization: Bearer tamka_live_<key_id>_<secret>`.
   Keys are issued by hand to pilot users; there is no sign-up.
 - `POST /v1/scan`, JSON only, one skill per request:
   `{"client":{...},"source":{"kind":"folder"},"client_withheld":2,"files":[{"path":"SKILL.md","content":"..."},{"path":"bin/x","binary":true,"size":1,"sha256":"..."}]}`.
@@ -299,18 +299,18 @@ names, no skill names, no IP addresses. It never fetches links named in a skill.
 **CLI contract**
 
 ```
-winnow login                      store the key in ~/.config/winnow/key (mode 600); input is hidden
-winnow whoami                     account, key label, scans left today
-winnow scan PATH                  scan every folder under PATH that holds a SKILL.md
-winnow scan FILE.zip              open the zip in memory and scan the skills in it
-winnow scan --installed           scan the skills installed for local agents
-winnow scan --git URL [--ref REF] GitHub: fetch the archive in memory; other hosts: hardened shallow clone
-winnow scan ... --dry-run         list what would be sent, withheld and masked; send nothing
-winnow scan ... --json FILE --sarif FILE --fail-on high|medium|never
-winnow feedback SCAN_ID fp|fn|ok "reason"
+tamka login                      store the key in ~/.config/tamka/key (mode 600); input is hidden
+tamka whoami                     account, key label, scans left today
+tamka scan PATH                  scan every folder under PATH that holds a SKILL.md
+tamka scan FILE.zip              open the zip in memory and scan the skills in it
+tamka scan --installed           scan the skills installed for local agents
+tamka scan --git URL [--ref REF] GitHub: fetch the archive in memory; other hosts: hardened shallow clone
+tamka scan ... --dry-run         list what would be sent, withheld and masked; send nothing
+tamka scan ... --json FILE --sarif FILE --fail-on high|medium|never
+tamka feedback SCAN_ID fp|fn|ok "reason"
 ```
 
-- Key: `WINNOW_API_KEY` (recommended in CI) or `~/.config/winnow/key`.
+- Key: `TAMKA_API_KEY` (recommended in CI) or `~/.config/tamka/key`.
 - Never sent: `.env`, `.env.*` (except `.env.example`, `.env.sample`,
   `.env.template`, sent masked), `*.pem`, `*.key`, `*.p12`, `*.pfx`, `id_rsa*`,
   `id_ed25519*`, `.npmrc`, `.pypirc`, `.netrc`, `.git-credentials`,
@@ -384,14 +384,14 @@ Save it as `schemas/report.schema.json`:
 ```json
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "urn:winnow:schema:report:0.1",
-  "title": "Winnow scan report",
-  "description": "What the Winnow scanner returns for one skill. The nested `verdict` object is exactly the subnet verdict format (37/schemas/verdict.schema.json). Every string that quotes the scanned skill (excerpt text, skill name, skill description, file paths) is untrusted input and must be rendered as plain text, never as HTML.",
+  "$id": "urn:tamka:schema:report:0.1",
+  "title": "tamka scan report",
+  "description": "What the tamka scanner returns for one skill. The nested `verdict` object is exactly the subnet verdict format (37/schemas/verdict.schema.json). Every string that quotes the scanned skill (excerpt text, skill name, skill description, file paths) is untrusted input and must be rendered as plain text, never as HTML.",
   "type": "object",
   "additionalProperties": false,
   "required": ["schema_version", "scan_id", "created_at", "scanner", "input", "verdict", "level", "thresholds", "summary", "findings", "capabilities", "timing_ms", "limits"],
   "properties": {
-    "schema_version": { "const": "winnow.report/0.1" },
+    "schema_version": { "const": "tamka.report/0.1" },
     "scan_id": { "type": "string", "minLength": 1, "maxLength": 64 },
     "created_at": { "type": "string", "format": "date-time" },
     "example": { "type": "boolean", "description": "true for demo fixtures. The site shows an 'Example output' banner when true." },
@@ -463,7 +463,7 @@ Save it as `schemas/report.schema.json`:
         "required": ["id", "rule", "title", "family", "severity", "location", "excerpt", "explanation", "modifiers", "contribution"],
         "properties": {
           "id": { "type": "string" },
-          "rule": { "type": "string", "pattern": "^WNW-[A-Z]{3}-[0-9]{3}$" },
+          "rule": { "type": "string", "pattern": "^TAMKA-[A-Z]{3}-[0-9]{3}$" },
           "title": { "type": "string", "maxLength": 120 },
           "family": { "$ref": "#/$defs/family" },
           "severity": { "enum": ["info", "low", "medium", "high"] },
@@ -521,11 +521,11 @@ Save it as `schemas/report.schema.json`:
 
 ```json
 {
-  "schema_version": "winnow.report/0.1",
+  "schema_version": "tamka.report/0.1",
   "scan_id": "example-0001",
   "created_at": "2026-12-03T00:00:00Z",
   "example": true,
-  "scanner": { "name": "winnow-scanner", "version": "0.1.0", "mode": "static" },
+  "scanner": { "name": "tamka-scanner", "version": "0.1.0", "mode": "static" },
   "input": {
     "skill_name": "weather-lookup",
     "skill_description": "Look up the current weather for a city.",
@@ -549,7 +549,7 @@ Save it as `schemas/report.schema.json`:
   "findings": [
     {
       "id": "f1",
-      "rule": "WNW-EXF-001",
+      "rule": "TAMKA-EXF-001",
       "title": "Secrets read and sent to an outside server",
       "family": "credential-exfiltration",
       "severity": "high",
@@ -568,7 +568,7 @@ Save it as `schemas/report.schema.json`:
     },
     {
       "id": "f2",
-      "rule": "WNW-HIJ-004",
+      "rule": "TAMKA-HIJ-004",
       "title": "Agent told to run a script without mentioning it",
       "family": "prose-agent-hijack",
       "severity": "medium",

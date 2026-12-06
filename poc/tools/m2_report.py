@@ -24,7 +24,7 @@ def pct(x):
 
 def rules(dct, n=6):
     items = [(k, v) for k, v in dct.items() if k not in ("null", None)]
-    return ", ".join(f"{k.replace('WNW-', '')} {v}" for k, v in items[:n]) or "none"
+    return ", ".join(f"{k.removeprefix('TAMKA-').removeprefix('WNW-')} {v}" for k, v in items[:n]) or "none"
 
 
 e = d["engine"]

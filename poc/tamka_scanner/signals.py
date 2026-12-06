@@ -6,7 +6,7 @@ on every text file, then turns each reader Hit into a Signal with a Context:
 - consent: phrases looked for only near the action (structure.consent_window);
   silent phrases win over asks phrases; else "unknown".
 - purpose_fit: v0 keyword dictionary against the skill's name and description.
-- source: offline host lists in winnow_scanner/data/ (official / risky / unknown).
+- source: offline host lists in tamka_scanner/data/ (official / risky / unknown).
 - concealment, encoded, hidden_location, addressed_to_scanner.
 
 Signals carry weight 0.0: nothing is scored in M1. A reader error becomes a

@@ -7,8 +7,8 @@ import unittest
 import zipfile
 
 from helpers import SKILL_MD
-from winnow_scanner import collect
-from winnow_scanner.errors import IntakeError
+from tamka_scanner import collect
+from tamka_scanner.errors import IntakeError
 
 
 def write(root, rel, data):

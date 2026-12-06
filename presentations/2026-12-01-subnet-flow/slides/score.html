@@ -8,7 +8,7 @@
 <div class="step rise" style="--i:4"><div class="dot"><p class="dot-t">4</p></div><p class="step-lab">계열 하한</p><p class="tb">재현율 0.3에 못 미치는 계열의 모자란 양 평균 × 1.0</p></div>
 <div class="step rise" style="--i:5" ><div class="dot-o"><p class="dot-t">5</p></div><p class="step-lab">최종</p><p class="tb">0.9 × clip(주 점수 − 벌점 둘, 0, 1) + 0.1 × 근거 줄 F1</p></div>
 <div class="foot"><p class="foot-l">스킬 검사 서브넷 · 내부 토론용 · 2026-12-01</p><p class="foot-r pg"></p></div>
-<aside>공개 채점기 37 v0.1.0 src/sn37/scoring/metrics.py 그대로다 (docs/scoring.md) [확인].
+<aside>공개 채점기 37 v0.1.0 src/tamka/scoring/metrics.py 그대로다 (docs/scoring.md) [확인].
 
 - τ: 0부터 세어 k번째 값(1부터 세면 k+1번째). 엄격한 초과만 걸린다. 그래서 τ와 같은 점수는 걸리지 않는다. FPR 1%는 보정 목표이고, 관측 FPR은 보정에 쓰지 않은 정상 표본에서 분모·신뢰구간과 함께 따로 보고한다.
 - 주 점수는 macro 재현율: 작은 계열도 큰 계열과 같은 무게.

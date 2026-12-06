@@ -95,8 +95,8 @@ In every product found, a deterministic layer existed first and stayed in place.
   - **Learned-first:** brittle to a cheap adversarial trick (Cylance), or needs static checks bolted on afterwards (Datadog).
   - **LLM-only:** mostly false positives (78–88% in Semgrep's IDOR studies) and unstable across runs (Ullah; Semgrep docs).
   - **Rules-only:** cannot reach some classes (GitHub generic passwords; SkillSieve static-only FPR 0.316). It also needs a permanent rule-writing staff (SpamAssassin).
-- For Winnow, the class rules cannot express is prose-only attacks (instruction override, goal hijack, consent abuse with no code). The prior report notes they are hard even for dynamic analysis. That is where an LLM would earn its place, and it would see the structured evidence Winnow already extracts. The SkillLite 0.071 → 0.807 jump suggests that the *evidence pipeline being built now* is what makes a later small model useful. It is not wasted work if an LLM is added.
-- Two products built the evaluation set before trusting the AI layer, and both report that user perception overstated accuracy (Semgrep: ~55% real against >90% perceived). Winnow's next step after chaining and scoring should therefore be a frozen, labelled evaluation harness. That harness is also what the subnet validator will need.
+- For tamka, the class rules cannot express is prose-only attacks (instruction override, goal hijack, consent abuse with no code). The prior report notes they are hard even for dynamic analysis. That is where an LLM would earn its place, and it would see the structured evidence tamka already extracts. The SkillLite 0.071 → 0.807 jump suggests that the *evidence pipeline being built now* is what makes a later small model useful. It is not wasted work if an LLM is added.
+- Two products built the evaluation set before trusting the AI layer, and both report that user perception overstated accuracy (Semgrep: ~55% real against >90% perceived). tamka's next step after chaining and scoring should therefore be a frozen, labelled evaluation harness. That harness is also what the subnet validator will need.
 
 ### Gaps
 - No primary source gives Semgrep's, Snyk's or Socket's internal timeline ("we deliberately waited N years before adding ML"). The order is visible from launch dates, but the stated reasons are not.
@@ -178,11 +178,11 @@ Prompt injection aimed at the scanner is now seen in the wild. One small study, 
   The arbiter would reject verdicts that cite nothing, and treat a refusal or parse failure as "suspicious".
 
   This bounds cost (SkillSieve's ~14% escalation, $0.006 per skill), limits what injected text can reach, and keeps the final number reproducible, because only the escalated band carries LLM noise.
-- Feeding the LLM extracted evidence instead of raw files is also a prompt-injection control. The scanned prose reaches the model only as quoted evidence, and Winnow's hidden-content detector can strip or flag hidden spans first. JFrog's "treat injection as a signal" fits what Winnow already does. This is an inference: no source measured injection resistance of evidence-only prompting. SkillLite explicitly did not test it.
+- Feeding the LLM extracted evidence instead of raw files is also a prompt-injection control. The scanned prose reaches the model only as quoted evidence, and tamka's hidden-content detector can strip or flag hidden spans first. JFrog's "treat injection as a signal" fits what tamka already does. This is an inference: no source measured injection resistance of evidence-only prompting. SkillLite explicitly did not test it.
 - Voting or juries are worth their cost only if a disagreement between models is itself treated as a "suspicious" signal (SkillSieve holds a 2-of-3 SAFE split as malicious). Voting does not buy precision (GitHub).
 
 ### Gaps
-- No source measured how robust "LLM judges only extracted evidence" is against injection, compared with "LLM reads the raw file". This would be a cheap, useful experiment for Winnow.
+- No source measured how robust "LLM judges only extracted evidence" is against injection, compared with "LLM reads the raw file". This would be a cheap, useful experiment for tamka.
 - The PkgScanArena numbers are unverified (no paper found).
 - No published per-skill cost/latency comparison runs one local small model against a frontier API on the same evidence-grounded pipeline.
 
@@ -272,11 +272,11 @@ I found no subnet where the validator hosts a local open model for miner code. R
   No precedent was found that controls temperature or seeds. Every operator treats LLM nondeterminism as part of the score noise.
 - Why provider logging must be off (my reading; neither ORO nor Ridges states the reason): when miners bring their own provider account, the hidden test items pass through an account the miner controls. Logging would let a miner harvest the hidden set. ORO's "race inputs stay private" rule points the same way.
 
-  For Winnow's hidden benign/malicious skills this is the decisive argument. The choice is either a validator-hosted model, or a platform-held key with logging off.
+  For tamka's hidden benign/malicious skills this is the decisive argument. The choice is either a validator-hosted model, or a platform-held key with logging off.
 - Dollar caps turn cost into a hidden scoring lever, and they fail abruptly (ORO: 55 of 180 tasks lost). The race distribution can differ from qualifying, so a cap tuned in qualifying can bite only in the race.
 
   A *token* cap per skill on a fixed local model would be more predictable than a dollar cap on miner-chosen APIs. That is an inference, and it fits section 7 of the design doc.
-- Where LLMs enter *judging* (Harnyx pairwise judge, Apex and RedTeam LLM reviews, SOMA manual review), the recorded problems are lotteries and opaque bans. Winnow's design of deterministic labels with no LLM judge avoids this class of problem. Allowing LLMs *inside miner code* does not require an LLM judge.
+- Where LLMs enter *judging* (Harnyx pairwise judge, Apex and RedTeam LLM reviews, SOMA manual review), the recorded problems are lotteries and opaque bans. tamka's design of deterministic labels with no LLM judge avoids this class of problem. Allowing LLMs *inside miner code* does not require an LLM judge.
 
 ### Gaps
 - **No subnet was found where validators host a local open model that miner code must use.** Every case found uses a proxied commercial API (OpenRouter, Chutes, Targon) or validator-proxied tools. Validator GPU cost and determinism for that design have no Bittensor precedent.

@@ -13,7 +13,7 @@ from helpers import EXAMPLES_DIR, POC_DIR, SCAN_ID, SKILL_MD
 
 def run(*args):
     proc = subprocess.run(
-        [sys.executable, "-m", "winnow_scanner", *args],
+        [sys.executable, "-m", "tamka_scanner", *args],
         cwd=POC_DIR, capture_output=True, text=True, timeout=120,
     )
     return proc
@@ -79,13 +79,13 @@ class Runner(unittest.TestCase):
 
 class Ulid(unittest.TestCase):
     def test_reference_value(self):
-        from winnow_scanner.__main__ import new_ulid
+        from tamka_scanner.__main__ import new_ulid
         # Reference from the ULID spec: timestamp 1469918176385 -> 01ARYZ6S41
         self.assertEqual(new_ulid(1469918176385, bytes(10)), "01ARYZ6S41" + "0" * 16)
         self.assertEqual(new_ulid(0, b"\xff" * 10), "0000000000" + "Z" * 16)
 
     def test_scan_id_shape(self):
-        from winnow_scanner.__main__ import new_scan_id, utc_now_rfc3339
+        from tamka_scanner.__main__ import new_scan_id, utc_now_rfc3339
         self.assertRegex(new_scan_id(), SCAN_ID)
         self.assertRegex(utc_now_rfc3339(), helpers.RFC3339_UTC)
 

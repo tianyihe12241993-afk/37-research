@@ -1,6 +1,6 @@
 # Attack taxonomies and synthetic attack designs in public malicious-agent-skill benchmarks (2025-2026), paper by paper
 
-Written 2026-12-03 for the 37 (Winnow) research track. Research only: WebFetch/WebSearch, nothing downloaded, no dataset files opened. Builds on `/home/dev/work/37/37-research/notes/U_public_benchmarks_20261201.md` (the "U note") and `/home/dev/work/37/37-research/research_notes/에이전트 스킬 보안 문헌과 시장/datasets_taxonomy.md`. Those notes cover sizes, licences and access, so this one is about the categories themselves: what each one is, how it was built, how real it is, and how detectors scored on it.
+Written 2026-12-03 for the 37 (tamka) research track. Research only: WebFetch/WebSearch, nothing downloaded, no dataset files opened. Builds on `/home/dev/work/37/37-research/notes/U_public_benchmarks_20261201.md` (the "U note") and `/home/dev/work/37/37-research/research_notes/에이전트 스킬 보안 문헌과 시장/datasets_taxonomy.md`. Those notes cover sizes, licences and access, so this one is about the categories themselves: what each one is, how it was built, how real it is, and how detectors scored on it.
 
 Evidence tags:
 - **[verified from full text]**: read in this session from the primary source (arXiv HTML full text, dataset card, or repository README). WebFetch returns a small-model summary of the page, so individual numbers were not checked against the PDFs. Where the summary flagged a garbled or truncated table, the tag says so.
